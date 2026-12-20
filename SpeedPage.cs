@@ -47,7 +47,6 @@ namespace V3Studio
             meterTick.Interval=TimeSpan.FromMilliseconds(500);
             meterTick.Tick+=ReadMeter;
             StopSpeed.Click+=(s,e)=>StopAcceleration();
-            StopSpeed.ToolTip="立即恢复原速，保留角色编辑草稿";
             Closed+=(s,e)=>ReleaseClock();
         }
         private void ResetSpeedView()
@@ -63,10 +62,10 @@ namespace V3Studio
             {
                 pendingResume.IsChecked=false;
                 pendingResume.IsEnabled=false;
-                pendingResume.Content="倍速已关闭，本次操作后保持 1×";
+                pendingResume.Content=Locale.T("倍速已关闭，本次操作后保持 1×");
             }
             StopSpeed.Visibility=active?Visibility.Visible:Visibility.Collapsed;
-            StopSpeed.Content=active?Rate(clock.Target)+"  ·  恢复原速":"恢复原速";
+            StopSpeed.Content=active?Rate(clock.Target)+Locale.T("  ·  恢复原速"):Locale.T("恢复原速");
         }
         private void ReleaseClock()
         {
@@ -99,8 +98,8 @@ namespace V3Studio
             {
                 bool was=StopSpeed.Visibility==Visibility.Visible;
                 ReleaseClock();
-                clockError="计时连接已断开。"+Detail(ex);
-                if(was)message="游戏倍速已停止";
+                clockError=Locale.T("计时连接已断开。")+Detail(ex);
+                if(was)message=Locale.T("游戏倍速已停止");
                 if(tab==Tab.Speed && !InOverlay)Draw(true);else UpdateFooter();
             }
         }
@@ -132,15 +131,15 @@ namespace V3Studio
         }
         private string SpeedNotice()
         {
-            if(clock?.IsRunning==true)return "写入时会暂停本窗口的倍速。";
-            return Live && Clock.HasController(connection.ProcessId)?"另一个工坊窗口正在控制倍速，请先在原窗口恢复 1×。":"";
+            if(clock?.IsRunning==true)return Locale.T("写入时会暂停本窗口的倍速。");
+            return Live && Clock.HasController(connection.ProcessId)?Locale.T("另一个工坊窗口正在控制倍速，请先在原窗口恢复 1×。"):"";
         }
         private CheckBox ResumeChoice()
         {
             double rate=clock?.Target??1;
             if(rate<=1 || !clock.Matches(connection))return null;
-            pendingResume=new CheckBox{Content="本次核对成功后恢复 "+Rate(rate)+" 倍速",IsChecked=resumeAfterEdit}
-                .With("仅对本次操作生效。取消勾选后，完成操作时保持 1×。");
+            pendingResume=new CheckBox{Content=Locale.T("本次核对成功后恢复 ")+Rate(rate)+Locale.T(" 倍速"),IsChecked=resumeAfterEdit}
+                .With(Locale.T("仅对本次操作生效。取消勾选后，完成操作时保持 1×。"));
             return pendingResume;
         }
         // Read the running target at confirmation. The highlighted preset might not be active.
@@ -162,30 +161,30 @@ namespace V3Studio
             try{state=edit();}
             catch(Exception ex) when(prior>1)
             {
-                throw new System.IO.IOException(Detail(ex)+" 倍速已关闭，请先核对游戏状态。",ex);
+                throw new System.IO.IOException(Detail(ex)+Locale.T(" 倍速已关闭，请先核对游戏状态。"),ex);
             }
             // Both Apply and Revert return only after the full read-back succeeds.
             // A clock failure here must not be reported as a failed edit or retry the write.
-            bindings.Clear();session.Reset(state);StartMonitor();
+            ResetDrawBaseline();bindings.Clear();session.Reset(state);StartMonitor();
             if(resume && problem==null)
             {
                 try
                 {
                     GameData.Check(controller==clock && link==connection && controller.EditFrame(link)>=frame,
-                        "计时连接已变化或帧计数已重置。");
+                        Locale.T("计时连接已变化或帧计数已重置。"));
                     controller.Set(prior);
                     clockError="";
                 }
                 catch(Exception ex){problem=Detail(ex);}
             }
-            string speed=prior<=1?"":problem!=null?"倍速未恢复":resume?"已恢复 "+Rate(prior)+" 倍速":"已恢复原速 1×";
+            string speed=prior<=1?"":problem!=null?Locale.T("倍速未恢复"):resume?Locale.T("已恢复 ")+Rate(prior)+Locale.T(" 倍速"):Locale.T("已恢复原速 1×");
             message=result+(speed==""?"":" · "+speed);
             Draw(details!=null);
             if(details!=null || problem!=null)
             {
                 string note=speed==""?"":speed+"。";
-                if(problem!=null)note+=problem+" 请在画面稳定后手动启用倍速。";
-                Alert(details!=null?"已应用到游戏":"已撤回上次实时写入",note+(details??""));
+                if(problem!=null)note+=problem+Locale.T(" 请在画面稳定后手动启用倍速。");
+                Alert(details!=null?Locale.T("已应用到游戏"):Locale.T("已撤回上次实时写入"),note+(details??""));
             }
         }
         private void RefreshRate()
@@ -195,27 +194,27 @@ namespace V3Studio
             bool active=clock?.IsRunning==true;
             var target=clock?.Target??1;
             bool another=!active && clock!=null && Clock.HasController(clock.ProcessId);
-            rateText.Text=clock==null?"—":another?"未启用":Rate(target);
+            rateText.Text=clock==null?"—":another?Locale.T("未启用"):Rate(target);
             rateText.Foreground=Paint(active?Accent:Ink);
             observedText.Text=observedFps<0?"—":actual.ToString("0.00")+"×";
             fpsText.Text=observedFps<0?"—":observedFps.ToString("0.0");
             if(another)
             {
-                clockHint.Text="另一个工坊窗口正在控制倍速。请先在左下角显示「恢复原速」的窗口关闭倍速，再在这里启用。";
+                clockHint.Text=Locale.T("另一个工坊窗口正在控制倍速。请先在左下角显示「恢复原速」的窗口关闭倍速，再在这里启用。");
                 clockHint.Foreground=Paint("#956416");
             }
             else if(active && observedFps>=0 && actual<target*0.83)
             {
-                clockHint.Text="实测速度低于目标，可能受显卡负载、垂直同步或当前场景限制。";
+                clockHint.Text=Locale.T("实测速度低于目标，可能受显卡负载、垂直同步或当前场景限制。");
                 clockHint.Foreground=Paint("#956416");
             }
             else
             {
-                clockHint.Text=clock==null?"读取游戏计时后显示实际速度。":active?"正在调速。返回游戏即可生效，切换到其他页面也会继续运行。":"仅在读取计时。点击启用后才会调整游戏速度。";
+                clockHint.Text=clock==null?Locale.T("读取游戏计时后显示实际速度。"):active?Locale.T("正在调速。返回游戏即可生效，切换到其他页面也会继续运行。"):Locale.T("仅在读取计时。点击启用后才会调整游戏速度。");
                 clockHint.Foreground=Paint(active?Green:Muted);
             }
-            clockTarget.Text="目标  "+Rate(selectedRate)+"   ·   约 "+(selectedRate*60).ToString("0")+" 帧/秒";
-            enableSpeed.Content=active?(target==selectedRate?"加速中":"切换至 "+Rate(selectedRate)):"启用倍速";
+            clockTarget.Text=Locale.T("目标  ")+Rate(selectedRate)+Locale.T("   ·   约 ")+(selectedRate*60).ToString("0")+Locale.T(" 帧/秒");
+            enableSpeed.Content=active?(target==selectedRate?Locale.T("加速中"):Locale.T("切换至 ")+Rate(selectedRate)):Locale.T("启用倍速");
             enableSpeed.IsEnabled=clock!=null && !another && (!active || target!=selectedRate);
             restoreSpeed.IsEnabled=active;
             if(graph==null)return;
@@ -226,7 +225,7 @@ namespace V3Studio
                 var value=pos<0?-1:samples[pos%bars.Length];
                 bar.Height=value<0?3:Math.Max(3,Math.Min(50,value/240*50));
                 bar.Background=Paint(value<0?"#E7EAF3":value>=72?"#EA3675":"#269A88");
-                bar.ToolTip=value<0?null:value.ToString("0.0")+" 帧/秒";
+                bar.ToolTip=value<0?null:value.ToString("0.0")+Locale.T(" 帧/秒");
             }
         }
         private void DisableShortcut()
@@ -244,7 +243,7 @@ namespace V3Studio
             if(shortcutSource==null || !RegisterHotKey(shortcutWindow,SpeedKey,0x4001,0x77))
             {
                 option.IsChecked=false;
-                Alert("快捷键不可用","Alt + F8 已被其他程序占用或系统拒绝了注册。仍可使用倍速页按钮。");return;
+                Alert(Locale.T("快捷键不可用"),Locale.T("Alt + F8 已被其他程序占用或系统拒绝了注册。仍可使用倍速页按钮。"));return;
             }
             hotkeyOn=true;
             shortcutSource.AddHook(SpeedShortcut);
@@ -264,11 +263,11 @@ namespace V3Studio
         {
             if(Live && clock==null && string.IsNullOrEmpty(clockError))BeginMeter();
             bool linked=clock!=null;
-            Subheading.Text="Steam 2186010   /   只调整游戏运行速度，存档保持不变";
+            Subheading.Text=Locale.T("Steam 2186010   /   只调整游戏运行速度，存档保持不变");
             if(linked)
-                HeadActions.Add(Badge("已连接 · PID "+clock.ProcessId).Gap(0,0,10),
-                    ButtonFor("断开计时",()=>{ReleaseClock();clockError="本窗口已断开计时。";Draw(true);}));
-            else HeadActions.Add(ButtonFor("读取游戏帧率",()=>{BeginMeter();Draw(true);},"dark"));
+                HeadActions.Add(Badge(Locale.T("已连接 · PID ")+clock.ProcessId).Gap(0,0,10),
+                    ButtonFor(Locale.T("断开计时"),()=>{ReleaseClock();clockError=Locale.T("本窗口已断开计时。");Draw(true);}));
+            else HeadActions.Add(ButtonFor(Locale.T("读取游戏帧率"),()=>{BeginMeter();Draw(true);},"dark"));
 
             FrameworkElement Value(string caption,out TextBlock value,string sub,string tint)
             {
@@ -277,9 +276,9 @@ namespace V3Studio
                 return Col(Txt(caption,12.5,Muted,true),value,Txt(sub,11.5,Muted));
             }
             var meter=Tiles(3,
-                Value("本窗口设定",out rateText,"1× 为游戏原速",Ink),
-                Value("实测倍率",out observedText,"按每秒 60 个逻辑帧估算",Green),
-                Value("逻辑帧 / 秒",out fpsText,"每 0.5 秒更新",Ink));
+                Value(Locale.T("本窗口设定"),out rateText,Locale.T("1× 为游戏原速"),Ink),
+                Value(Locale.T("实测倍率"),out observedText,Locale.T("按每秒 60 个逻辑帧估算"),Green),
+                Value(Locale.T("逻辑帧 / 秒"),out fpsText,Locale.T("每 0.5 秒更新"),Ink));
             var band=Tiles(bars.Length).High(52);
             for(int i=0;i<bars.Length;i++)
             {
@@ -310,22 +309,22 @@ namespace V3Studio
             }
             Highlight();
             clockTarget=Txt("",12.5,Muted);
-            enableSpeed=ButtonFor("启用倍速",EnableAcceleration,"primary").Wide(136);
-            restoreSpeed=ButtonFor("恢复 1×",StopAcceleration).Wide(100);
-            var hotkey=new CheckBox{Content="Alt + F8 切换倍速与原速",IsChecked=hotkeyOn,IsEnabled=linked,VerticalAlignment=VerticalAlignment.Center}
-                .With("可选全局快捷键，仅在游戏或工坊位于前台时响应。断开或退出后释放。");
+            enableSpeed=ButtonFor(Locale.T("启用倍速"),EnableAcceleration,"primary").Wide(136);
+            restoreSpeed=ButtonFor(Locale.T("恢复 1×"),StopAcceleration).Wide(100);
+            var hotkey=new CheckBox{Content=Locale.T("Alt + F8 切换倍速与原速"),IsChecked=hotkeyOn,IsEnabled=linked,VerticalAlignment=VerticalAlignment.Center}
+                .With(Locale.T("可选全局快捷键，仅在游戏或工坊位于前台时响应。断开或退出后释放。"));
             hotkey.Checked+=(s,e)=>ActivateShortcut(hotkey);
             hotkey.Unchecked+=(s,e)=>DisableShortcut();
-            var autoResume=new CheckBox{Content="修改或回退成功后恢复倍速",IsChecked=resumeAfterEdit}
-                .With("仅在操作前已开启倍速时恢复。可在确认窗口单独取消，本设置只对当前窗口有效。");
+            var autoResume=new CheckBox{Content=Locale.T("修改或回退成功后恢复倍速"),IsChecked=resumeAfterEdit}
+                .With(Locale.T("仅在操作前已开启倍速时恢复。可在确认窗口单独取消，本设置只对当前窗口有效。"));
             autoResume.Checked+=(s,e)=>resumeAfterEdit=true;
             autoResume.Unchecked+=(s,e)=>resumeAfterEdit=false;
             clockHint=Note("");
             var action=Pair(Col(hotkey,autoResume.Gap(0,8)),Row(restoreSpeed.Gap(0,0,9),enableSpeed));
-            var settings=Box(Col(Pair(Subtitle("选择倍率"),clockTarget),choices.Gap(-4,14,-4,14),action,
+            var settings=Box(Col(Pair(Subtitle(Locale.T("选择倍率")),clockTarget),choices.Gap(-4,14,-4,14),action,
                 Rule(12),clockHint),18);
-            var notice=linked?null:Info(string.IsNullOrEmpty(clockError)?"启动游戏后点「读取游戏帧率」。可以直接使用倍速，无需打开存档。":clockError,!string.IsNullOrEmpty(clockError)).Gap(0,0,0,12);
-            var warning=Info("建议从 1.5× 开始。即时操作和动画也会加快，遇到判定、过场或保存时先恢复 1×。断开计时或关闭工坊会停止加速。");
+            var notice=linked?null:Info(string.IsNullOrEmpty(clockError)?Locale.T("启动游戏后点「读取游戏帧率」。可以直接使用倍速，无需打开存档。"):clockError,!string.IsNullOrEmpty(clockError)).Gap(0,0,0,12);
+            var warning=Info(Locale.T("建议从 1.5× 开始。即时操作和动画也会加快，遇到判定、过场或保存时先恢复 1×。断开计时或关闭工坊会停止加速。"));
             RefreshRate();
             return Scroll(Col(notice,settings,history.Gap(0,12),warning.Gap(0,12)));
         }

@@ -53,7 +53,7 @@ namespace V3Studio
         {
             int id=data.HandId(slot),state=data.HandState(slot),effect=data.HandEffect(slot);
             Check(data.Board!=null && ValidCard(id,state) && ValidCard(effect,state) && (state==0 || state==1),
-                "只能添加或替换可用手牌。");
+                Locale.T("只能添加或替换可用手牌。"));
             byte[] bytes=new byte[CardSize];
             Buffer.BlockCopy(BitConverter.GetBytes(id),0,bytes,0,4);
             Buffer.BlockCopy(BitConverter.GetBytes(state),0,bytes,4,4);
@@ -85,10 +85,10 @@ namespace V3Studio
                 if(IsHandRecord(offset))
                 {
                     int slot=(offset-Hand)/4;
-                    Check(field.Length==CardSize && Cards[slot]!=0,"当前手牌无法核对。");
+                    Check(field.Length==CardSize && Cards[slot]!=0,Locale.T("当前手牌无法核对。"));
                     return Cards[slot];
                 }
-                Check(field.Length==4,"棋盘数据宽度不匹配。");
+                Check(field.Length==4,Locale.T("棋盘数据宽度不匹配。"));
                 if(offset==MonthIndex)return Task+0x38;
                 if(offset>=Shards && offset<Shards+12 && (offset-Shards)%4==0)
                     return Actor+FragmentValue+(offset-Shards)*2;
@@ -98,7 +98,7 @@ namespace V3Studio
                     if(delta==4 || delta==8)return Actor+StudentKey+delta;
                     if(delta>=56)return Actor+StudentStats+delta-56;
                 }
-                throw new InvalidDataException("此字段不能在当前棋盘中修改。");
+                throw new InvalidDataException(Locale.T("此字段不能在当前棋盘中修改。"));
             }
         }
 
@@ -113,9 +113,9 @@ namespace V3Studio
               && Pointer(h,expected.Actor+StudentObject)==image+StudentTable
               && IntAt(h,expected.Actor+StudentKey)==expected.Id && IntAt(h,expected.Actor+StudentKey+12)==-1
               && IntAt(h,expected.Task+0x34)==expected.Year && Pointer(h,expected.Actor+0x1D88)==expected.Position,
-              "当前棋盘或角色已经切换，请按 F5 重新读取。");
+              Locale.T("当前棋盘或角色已经切换，请按 F5 重新读取。"));
             if(field==null || !IsHandRecord(field.Offset))return;
-            const string changed="手牌已变化，请停在掷骰菜单后按 F5 重新读取。";
+            string changed=Locale.T("手牌已变化，请停在掷骰菜单后按 F5 重新读取。");
             Check(Pointer(h,expected.Task+0xA0)==expected.Deck && ReadyDeck(h,expected.Deck),changed);
             var table=Read(h,expected.Deck,8*HandSlots);
             for(int i=0;i<HandSlots;i++)Check(BitConverter.ToInt64(table,i*8)==expected.Cards[i],changed);

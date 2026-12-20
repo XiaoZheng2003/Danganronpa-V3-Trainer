@@ -23,7 +23,7 @@ namespace V3Studio
         }
         internal bool Apply(string label,Action<GameData> operation)
         {
-            GameData.Check(Current.Ready,"请先打开包含育成进度的存档。");
+            GameData.Check(Current.CanEdit,Locale.T("请先打开可编辑的存档。"));
             var next=Current.Copy();
             operation(next);
             next.Validate();
@@ -57,7 +57,7 @@ namespace V3Studio
         internal readonly byte[] Old, Value;
         internal FieldEdit(int pos,byte[] oldRecord,byte[] newRecord)
         {
-            GameData.Check(oldRecord.Length==newRecord.Length,"字段长度不一致。");
+            GameData.Check(oldRecord.Length==newRecord.Length,Locale.T("字段长度不一致。"));
             Offset=pos;Length=oldRecord.Length;Old=oldRecord;Value=newRecord;
         }
         internal FieldEdit(int pos,int count, byte[] before,byte[] after)
@@ -74,7 +74,7 @@ namespace V3Studio
         public string Before {get;set;}
         public string After {get;set;}
     }
-    internal static class Changes
+    internal static partial class Changes
     {
         internal static bool Equal(byte[] a,byte[] b)
         {
@@ -84,15 +84,17 @@ namespace V3Studio
         }
         internal static List<FieldEdit> Fields(GameData a,GameData b)
         {
-            GameData.Check(a.Live==b.Live && a.Ready && b.Ready && ReferenceEquals(a.LiveSession,b.LiveSession)
-                && GameLink.DungeonBinding.Same(a.Dungeon,b.Dungeon) && GameLink.BoardBinding.Same(a.Board,b.Board),"编辑源不一致。");
+            GameData.Check(a.Live==b.Live && a.CanEdit && b.CanEdit && a.Ready==b.Ready && ReferenceEquals(a.LiveSession,b.LiveSession)
+                && GameLink.DungeonBinding.Same(a.Dungeon,b.Dungeon) && GameLink.BoardBinding.Same(a.Board,b.Board)
+                && GameLink.GachaBinding.Same(a.Gacha,b.Gacha),Locale.T("编辑源不一致。"));
             var fields=new List<FieldEdit>();
-            for(int i=0;i<GameData.FileSize;)
+            StoryFields(a,b,fields);
+            for(int i=GameLink.Origin;i<GameData.FileSize;)
             {
                 int n=i>=GameData.CardFlags && i<GameData.CardFlags+56?1:4;
                 if (n==1 ? a.Data[i]!=b.Data[i] : a.N(i)!=b.N(i))
                 {
-                    GameData.Check(Allowed(a,b,i),"拒绝修改未确认字段 0x"+i.ToString("X")+"。");
+                    GameData.Check(a.Ready && Allowed(a,b,i),Locale.T("拒绝修改未确认字段 0x")+i.ToString("X")+"。");
                     fields.Add(new FieldEdit(i,n,a.Data,b.Data));
                 }
                 i+=n;
@@ -101,7 +103,11 @@ namespace V3Studio
         }
         private static bool Allowed(GameData a,GameData b,int i)
         {
-            if(i==GameData.Gold)return b.N(i)>=0 && b.N(i)<=GameData.GoldCap;
+            if(i==GameData.Gold || i==GameData.LiveWallet || i==GameData.LiveDisplay)
+            {
+                if(!a.InGacha && i!=GameData.Gold)return false;
+                return (!a.InGacha || (a.Gacha.Ready && !b.GoldMismatch)) && b.N(i)>=0 && b.N(i)<=GameData.GoldCap;
+            }
             if(i>=GameData.CardFlags && i<GameData.CardFlags+53)
                 return (a.Data[i]&b.Data[i])==a.Data[i] && (a.Data[i]^b.Data[i])<=7;
             if(i>=GameData.Roster+3*GameData.Stride && i<GameData.Roster+162*GameData.Stride)
@@ -154,13 +160,15 @@ namespace V3Studio
             {
                 if(!Equals(before,after)) list.Add(new ReviewRow { Group=group,Detail=label,Before=before.ToString(),After=after.ToString() });
             }
+            StoryReport(a,b,Line);
+            if(!a.Ready)return list;
             void Character(int p,string group)
             {
                 if(b.N(p)==0)return;
-                if(a.N(p)==0)Line(group,"新建育成栏","空位",b.Label(p));
+                if(a.N(p)==0)Line(group,Locale.T("新建育成栏"),Locale.T("空位"),b.Label(p));
                 string title=group+b.Label(p);
-                Line(title,"等级",a.N(p+4),b.N(p+4));
-                Line(title,"稀有度",Catalog.Ranks[a.N(p+8)],Catalog.Ranks[b.N(p+8)]);
+                Line(title,Locale.T("等级"),a.N(p+4),b.N(p+4));
+                Line(title,Locale.T("稀有度"),Catalog.Ranks[a.N(p+8)],Catalog.Ranks[b.N(p+8)]);
                 for(int j=0;j<8;j++)
                 {
                     int pos=p+GameData.BaseAt(j);
@@ -170,32 +178,36 @@ namespace V3Studio
                         Line(title,Catalog.Stats[j], ChangeDetail(a),ChangeDetail(b));
                     }
                 }
-                Line(title,"当前发言力",a.N(p+56),b.N(p+56));
-                Line(title,"当前集中力",a.N(p+68),b.N(p+68));
+                Line(title,Locale.T("当前发言力"),a.N(p+56),b.N(p+56));
+                Line(title,Locale.T("当前集中力"),a.N(p+68),b.N(p+68));
                 for(int i=0;i<5;i++)
                 {
                     int at=p+16+8*i;
-                    string Eq(GameData x)=>x.N(at+4)==0?"未装备":Catalog.ItemName(x.N(at+4))+" #"+x.N(at);
+                    string Eq(GameData x)=>x.N(at+4)==0?Locale.T("未装备"):Catalog.ItemName(x.N(at+4))+" #"+x.N(at);
                     Line(title,Catalog.Slots[i+1],Eq(a),Eq(b));
                     int sk=p+128+i*4;
-                    Line(title,"技能 "+(i+1),Catalog.SkillName(a.N(sk)),Catalog.SkillName(b.N(sk)));
+                    Line(title,Locale.T("技能 ")+(i+1),Catalog.SkillName(a.N(sk)),Catalog.SkillName(b.N(sk)));
                 }
             }
-            Line("迷宫","持有 G",a.N(GameData.Gold),b.N(GameData.Gold));
-            foreach(int p in b.Graduates())Character(p,b.InDungeon?"毕业 · ":"");
+            string Money(GameData g)=>g.GoldMismatch?
+                Locale.T("可用 ")+g.N(GameData.Gold).ToString("N0")+Locale.T(" / 钱包 ")+g.N(GameData.LiveWallet).ToString("N0")
+                +Locale.T(" / 显示 ")+g.N(GameData.LiveDisplay).ToString("N0"):g.N(GameData.Gold).ToString("N0");
+            if(a.InGacha)Line(Locale.T("抽卡"),Locale.T("持有 G"),Money(a),Money(b));
+            else Line(Locale.T("迷宫"),Locale.T("持有 G"),a.N(GameData.Gold),b.N(GameData.Gold));
+            foreach(int p in b.Graduates())Character(p,b.InDungeon?Locale.T("毕业 · "):"");
             foreach(int p in b.Party())
             {
                 int ix=(p-GameData.Team)/GameData.Stride+1;
                 int n=Enumerable.Range(p,GameData.Stride).Count(i=>a.Data[i]!=b.Data[i]);
                 if(n==0)continue;
                 if(a.N(p)!=b.N(p) || a.N(p+12)!=b.N(p+12))
-                    Line("迷宫编队","第 "+ix+" 位",a.Label(p),b.Label(p));
-                else if(b.InDungeon || b.Master(p)==p) Character(p,"队员 "+ix+" · ");
-                else Line("队伍同步","第 "+ix+" 位 · "+b.Label(p),"原队员数据","随角色更新");
+                    Line(Locale.T("迷宫编队"),Locale.T("第 ")+ix+Locale.T(" 位"),a.Label(p),b.Label(p));
+                else if(b.InDungeon || b.Master(p)==p) Character(p,Locale.T("队员 ")+ix+" · ");
+                else Line(Locale.T("队伍同步"),Locale.T("第 ")+ix+Locale.T(" 位 · ")+b.Label(p),Locale.T("原队员数据"),Locale.T("随角色更新"));
             }
             if(b.HasBoard)
             {
-                Character(GameData.Student,"育成 · ");
+                Character(GameData.Student,Locale.T("育成 · "));
                 int number=0;
                 foreach(int ix in b.OccupiedHand())
                 {
@@ -203,20 +215,20 @@ namespace V3Studio
                     if(a.HandId(ix)==b.HandId(ix) && a.HandState(ix)==b.HandState(ix) && a.HandEffect(ix)==b.HandEffect(ix))continue;
                     string Face(GameData g)
                     {
-                        if(g.HandState(ix)==0)return "空位";
+                        if(g.HandState(ix)==0)return Locale.T("空位");
                         var name=Catalog.BoardCards[g.HandId(ix)];
-                        return g.EffectMismatch(ix)?name+"（效果为"+Catalog.BoardCards[g.HandEffect(ix)]+"）":name;
+                        return g.EffectMismatch(ix)?name+Locale.T("（效果为")+Catalog.BoardCards[g.HandEffect(ix)]+"）":name;
                     }
-                    Line("育成手牌","手牌 "+number+(a.HandId(ix)==b.HandId(ix)?" · 修复效果":""),Face(a),Face(b));
+                    Line(Locale.T("育成手牌"),Locale.T("手牌 ")+number+(a.HandId(ix)==b.HandId(ix)?Locale.T(" · 修复效果"):""),Face(a),Face(b));
                 }
-                for(int i=0;i<3;i++)Line("育成",Catalog.Shards[i],a.N(GameData.Shards+4*i),b.N(GameData.Shards+4*i));
-                Line("育成","月份",Month(a.BoardTurn),Month(b.BoardTurn));
+                for(int i=0;i<3;i++)Line(Locale.T("育成"),Catalog.Shards[i],a.N(GameData.Shards+4*i),b.N(GameData.Shards+4*i));
+                Line(Locale.T("育成"),Locale.T("月份"),Month(a.BoardTurn),Month(b.BoardTurn));
             }
             foreach(var person in Catalog.Cards)
             {
                 int o=GameData.CardFlags+person.Index-1;
-                string Flags(int f)=> (f&7)==0?"未持有":string.Join(" / ",Catalog.Ranks.Where((x,j)=>(f&(1<<j))!=0));
-                Line("卡片",person.Name,Flags(a.Data[o]),Flags(b.Data[o]));
+                string Flags(int f)=> (f&7)==0?Locale.T("未持有"):string.Join(" / ",Catalog.Ranks.Where((x,j)=>(f&(1<<j))!=0));
+                Line(Locale.T("卡片"),person.Name,Flags(a.Data[o]),Flags(b.Data[o]));
             }
             for(int i=1;i<=6;i++)
             {
@@ -229,6 +241,11 @@ namespace V3Studio
             }
             return list;
         }
-        internal static string Month(int v)=> "第 "+(v/12+1)+" 学年 · "+((v+3)%12+1)+" 月";
+        internal static string Month(int v)
+        {
+            int year=v/12+1,month=(v+3)%12+1;
+            if(Locale.Index==2)return "Year "+year+" · "+System.Globalization.CultureInfo.GetCultureInfo("en-US").DateTimeFormat.GetMonthName(month);
+            return Locale.T("第 ")+year+Locale.T(" 学年 · ")+month+Locale.T(" 月");
+        }
     }
 }

@@ -23,6 +23,9 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\Model\Catalog.tsv" LogicalName="V3Studio.Catalog"/>
+    <EmbeddedResource Include="..\Model\Story.tsv" LogicalName="V3Studio.Story"/>
+    <EmbeddedResource Include="..\Model\Names.tsv" LogicalName="V3Studio.Names"/>
+    <EmbeddedResource Include="..\Model\Text.tsv" LogicalName="V3Studio.Text"/>
     <Compile Include="..\Model\*.cs;..\Storage\*.cs;..\Live\*.cs" />
   </ItemGroup>
 </Project>

@@ -54,6 +54,7 @@ namespace V3Studio
             try
             {
                 long slot=start+GameLink.Length+32;
+                Marshal.WriteInt64(new IntPtr(slot+104),0);Marshal.WriteInt64(new IntPtr(slot+112),0);
                 Marshal.WriteInt64(new IntPtr(slot),start);
                 Marshal.Copy(data,GameLink.Origin,storage,GameLink.Length);
                 for(int j=0;j<3;j++)
@@ -142,6 +143,8 @@ namespace V3Studio
                     Command("repair");Ok(link.Snapshot().N(Gold)==23001,"backlink repaired");
                     VerifyActiveBoard(link,Command);
                     VerifyDungeon(link,Command);
+                    VerifyGacha(link,Command);
+                    VerifyStoryLive(link,Command);
                     SpeedTest(child,address,Command);
                     Command("detach");Reject(()=>link.Snapshot(),"mode exited");
                     Console.WriteLine("Independent test process: read, write, rollback, stale state and mode checks passed.");

@@ -1,0 +1,1013 @@
+育成角色	育成角色	Graduates	育成キャラ
+角色卡片	角色卡片	Character cards	キャラカード
+本局育成	本局育成	Current board	育成中
+绝望迷宫	絕望迷宮	Despair Dungeon	絶望のダンジョン
+素材仓库	素材倉庫	Materials	素材倉庫
+装备仓库	裝備倉庫	Equipment	装備倉庫
+实时连接	即時連線	Live connection	リアルタイム接続
+游戏倍速	遊戲倍速	Game speed	ゲーム速度
+备份与恢复	備份與還原	Backups	バックアップ
+抽卡统计	抽卡統計	Draw history	ガチャ履歴
+本篇与审判	本篇與審判	Story & trials	本編と学級裁判
+礼物背包	禮物背包	Presents	プレゼント
+红鲑鱼模式	紅鮭魚模式	Salmon Mode	紅鮭団
+已取消当前页面尚未暂存的输入	已取消當前頁面尚未暫存的輸入	Discarded uncommitted input on this page	このページの未確定の入力を取り消しました
+请重新载入数据后再试。	請重新載入資料后再試。	Reload the data and try again.	再読み込みしてからお試しください。
+操作未完成	操作未完成	Could not complete the action	操作を完了できません
+取消	取消	Cancel	キャンセル
+知道了	知道了	OK	閉じる
+放弃尚未写入的修改？	放棄尚未寫入的修改？	Discard pending edits?	未反映の変更を破棄しますか？
+当前草稿还没有写入	當前草稿還沒有寫入	The draft has not been applied to the\s	変更はまだ反映されていません。対象は
+游戏内存。	遊戲記憶體。	game.	ゲーム内データです。
+存档。	存檔。	save file.	セーブデータです。
+原队伍或场景已变化。继续将清除草稿，旧修改不会应用到新角色。	原隊伍或場景已變化。繼續將清除草稿，舊修改不會應用到新角色。	The party or scene changed. Continuing discards the draft. No changes will be applied to the new characters.	パーティーか場面が変わりました。続行すると下書きを破棄します。新しいキャラには適用されません。
+继续后会清除本次草稿与撤销历史。需要保留修改时，请先预览并写入	繼續后會清除本次草稿與撤銷歷史。需要保留修改時，請先預覽并寫入	Continuing clears the draft and undo history. To keep your edits, first review and apply them	続行すると下書きと取り消し履歴が消えます。残すには先にプレビューして適用してください
+，或导出副本。	，或導出副本。	, or export a copy.	。コピーの書き出しもできます。
+返回编辑	返回編輯	Back to editor	編集に戻る
+放弃草稿	放棄草稿	Discard draft	下書きを破棄
+请打开或拖入一个 .dat 存档文件。	請打開或拖入一個 .dat 存檔檔案。	Open or drop a .dat save file.	.dat ファイルを開くかドロップしてください。
+打开 V3 存档	打開 V3 存檔	Open a V3 save	V3 セーブを開く
+V3 存档 (*.dat)|*.dat	V3 存檔 (*.dat)|*.dat	V3 saves (*.dat)|*.dat	V3 セーブ (*.dat)|*.dat
+\s需要填写整数。	\s需要填寫整數。	\srequires a whole number.	\sは整数で入力してください。
+调整	調整	Edit\s	編集 ·\s
+已暂存 ·\s	已暫存 ·\s	Staged ·\s	一時反映 ·\s
+数值已符合目标	數值已符合目標	Values already match	値は変更されていません
+已撤销 ·\s	已撤銷 ·\s	Undid ·\s	取り消し ·\s
+已重做 ·\s	已重做 ·\s	Redid ·\s	やり直し ·\s
+育成工坊	育成工坊	Studio	育成工房
+恢复原速	恢復原速	Normal speed	等速に戻す
+培育计划	培育計劃	Development	育成計画
+黑白熊的考验	黑白熊的考驗	Monokuma's Test	モノクマの試練
+才囚学园	才囚學園	Ultimate Academy	才囚学園
+工具	工具	Tools	ツール
+实时数据	即時資料	Live data	ゲーム
+当前存档	當前存檔	Save file	セーブ
+\s读取	\s讀取	\sread	\s読込
+当前只编辑内存快照，不会自动写入存档。	當前只編輯記憶體快照，不會自動寫入存檔。	Working on a live snapshot. Save files stay unchanged.	メモリのスナップショットを編集中です。自動保存はしません。
+未找到存档，可手动打开或拖入文件	未找到存檔，可手動打開或拖入檔案	No saves found. Open or drop a file.	セーブが見つかりません。ファイルを開いてください。
+实时模式  ·  测试版	即時模式  ·  測試版	Live · Beta	リアルタイム · β
+离线存档	離線存檔	Offline save	オフライン
+未载入数据	未載入資料	No data loaded	未読み込み
+\s\s/  按 F5 刷新	\s\s/  按 F5 重新整理	\s\s/ F5 to refresh	\s\s/ F5 で更新
+重新读取	重新讀取	Refresh	再読込
+F5 · 刷新数据	F5 · 重新整理資料	F5 · Refresh data	F5 · データ更新
+打开存档	打開存檔	Open save	開く
+Ctrl+O · 也可以直接拖入 .dat 文件	Ctrl+O · 也可以直接拖入 .dat 檔案	Ctrl+O · You can also drop a .dat file here	Ctrl+O · .dat ファイルをドロップすることもできます
+断开连接	斷開連線	Disconnect	切断
+连接游戏	連線遊戲	Connect	接続
+撤销上一步 · Ctrl+Z	撤銷上一步 · Ctrl+Z	Undo · Ctrl+Z	元に戻す · Ctrl+Z
+重做 · Ctrl+Y	重做 · Ctrl+Y	Redo · Ctrl+Y	やり直し · Ctrl+Y
+重置	重置	Reset	リセット
+已丢弃全部草稿	已丟棄全部草稿	All edits discarded	下書きを破棄しました
+丢弃当前的全部草稿	丟棄當前的全部草稿	Discard all pending edits	変更をすべて破棄
+预览并应用	預覽并應用	Review & apply	確認して適用
+预览并写入	預覽并寫入	Review & save	確認して保存
+Ctrl+S · 写入前会再次确认	Ctrl+S · 寫入前會再次確認	Ctrl+S · Review before applying	Ctrl+S · 書き込み前に確認します
+导出副本	導出副本	Export copy	コピーを出力
+生成一个新的 .dat 文件，原存档保持不变	生成一個新的 .dat 檔案，原存檔保持不變	Create a new .dat file and keep the original intact	元のファイルを残したまま新しい .dat ファイルを作成します
+应用后仅修改游戏内存，保存进度需在游戏内进行。	應用后僅修改遊戲記憶體，保存進度需在遊戲內進行。	Edits affect memory only. Save in the game to keep them.	メモリにのみ反映します。残すにはゲーム内で保存してください。
+支持 Steam 正式版的 SAVE-DATAxx.dat。	支持 Steam 正式版的 SAVE-DATAxx.dat。	Supports retail Steam saves named SAVE-DATAxx.dat.	Steam 製品版の SAVE-DATAxx.dat に対応しています。
+写入前将自动备份原档。也可以直接导出独立副本。	寫入前將自動備份原檔。也可以直接導出獨立副本。	A backup is created before writing. You can also export a copy.	保存前にバックアップします。コピーの出力も可能です。
+有未提交的输入  ·  回车暂存	有未提交的輸入  ·  回車暫存	Pending input · Press Enter to stage	未確定の入力 · Enter で確定
+有待写入的修改	有待寫入的修改	Pending changes	未反映の変更があります
+已读取游戏快照，未写入	已讀取遊戲快照，未寫入	Live snapshot loaded. No writes made.	読み込み完了。未書き込みです。
+尚未修改	尚未修改	No changes	変更なし
+\s名角色   /\s\s\s	\s名角色   /\s\s\s	\scharacters   /\s\s\s	\s人   /\s\s\s
+\s张卡片	\s張卡片	\scards	\s枚
+上次读取	上次讀取	Last read	前回の読込
+原游戏已退出 · 已停止同步	原遊戲已退出 · 已停止同步	Game closed · Sync stopped	ゲーム終了 · 同期停止
+等待游戏数据 · 正在重试	等待遊戲資料 · 正在重試	Waiting for game data · Retrying	ゲームデータを再取得中
+游戏数据已变化 · 已暂停写入	遊戲資料已變化 · 已暫停寫入	Game data changed · Writes paused	データ変更 · 書き込み停止
+新游戏读档后按 F5 重新连接。	新遊戲讀檔后按 F5 重新連線。	Load your save and press F5 to reconnect.\s	ロード後に F5 で再接続してください。
+草稿已保留。	草稿已保留。	Your draft is safe.	下書きは保持されます。
+保留原输入，不会应用到新队伍。确认后可用 F5 重新读取。	保留原輸入，不會應用到新隊伍。確認后可用 F5 重新讀取。	Your draft is held back from the new party. Press F5 to reload when ready.	新しいパーティーには適用しません。確認後に F5 で再読み込みしてください。
+当前显示上次读取的结果。菜单稳定后将自动恢复。	當前顯示上次讀取的結果。選單穩定后將自動恢復。	Showing the last reading. Sync resumes when the game settles.	前回の結果を表示中。メニューが安定すると同期を再開します。
+请按 F5 重新读取当前游戏。	請按 F5 重新讀取當前遊戲。	Press F5 to read the current game.	F5 で現在のゲームを再読み込みしてください。
+正在重试 · 每 1.5 秒	正在重試 · 每 1.5 秒	Retrying every 1.5 s	1.5 秒ごとに再試行
+按 F5 重新读取	按 F5 重新讀取	F5 to refresh	F5 で更新
+等待实时数据	等待即時資料	Waiting for data	データ待機中
+实时数据已过期	即時資料已過期	Outdated snapshot	古いデータ
+正在加速 · 目标\s	正在加速 · 目標\s	Speed target\s	目標速度\s
+倍速独立于角色编辑草稿	倍速獨立于角色編輯草稿	Game speed is independent of pending edits	ゲーム速度は下書きとは別に設定できます
+切换页面或最小化后持续生效。断开连接、关闭工坊或点击恢复原速即可停止。	切換頁面或最小化后持續生效。斷開連線、關閉工坊或點擊恢復原速即可停止。	Stays active while minimized. Disconnect, close Studio or select Normal speed to stop.	最小化中も継続します。切断、工房終了、または「等速に戻す」で停止します。
+游戏倍速不改动存档。选择倍率后点击「启用倍速」。	遊戲倍速不改動存檔。選擇倍率后點擊「啟用倍速」。	Select a rate and choose Enable. Game speed does not change save files.	倍率を選んで「倍速を有効化」を押してください。セーブには影響しません。
+V3 育成工坊  1.6.0   ·\s\s\s	V3 育成工坊  1.6.0   ·\s\s\s	V3 Studio  1.6.0   ·\s\s\s	V3 育成工房  1.6.0   ·\s\s\s
+实时模式	即時模式	Live	リアルタイム
+新枪弹辩驳 V3	新槍彈辯駁 V3	Danganronpa V3	ニューダンガンロンパV3
+打开一份游戏存档	打開一份遊戲存檔	Open a save file	セーブデータを開く
+无法识别该存档	無法識別該存檔	Unrecognized save file	セーブを認識できません
+此槽还没有育成数据	此槽還沒有育成資料	No development data in this slot	このスロットに育成データがありません
+可以把 SAVE-DATAxx.dat 文件直接拖入此窗口，也可以连接正在运行的游戏。	可以把 SAVE-DATAxx.dat 檔案直接拖入此視窗，也可以連線正在運行的遊戲。	Drop SAVE-DATAxx.dat into this window or connect to the running game.	SAVE-DATAxx.dat をドロップするか、起動中のゲームに接続してください。
+选择上方标有「已育成」的槽位。若没有可用槽位，请在游戏中进入培育计划，保存一次后再重新读取。	選擇上方標有「已育成」的槽位。若沒有可用槽位，請在遊戲中進入培育計劃，保存一次后再重新讀取。	Select a slot with development data. If none is available, start Development Plan in the game, save once and refresh.	育成データがあるスロットを選んでください。ない場合はゲーム内で育成計画を開始し、一度セーブしてから更新してください。
+支持 Steam 电脑版的正式版存档。	支持 Steam 電腦版的正式版存檔。	Compatible with the Steam PC retail version.	Steam PC 製品版のセーブに対応しています。
+打开文件	打開檔案	Open file	ファイルを開く
+重新扫描	重新掃描	Scan again	再スキャン
+持有 G	持有 G	G balance	所持 G
+补满	補滿	Max	最大
+补满 G	補滿 G	Max G	G を最大に
+按钱包同步	按錢包同步	Use wallet	財布に合わせる
+抽卡 · 可编辑	抽卡 · 可編輯	Draw · Editable	ガチャ · 編集可
+抽卡中 · 只读	抽卡中 · 唯讀	Drawing · Read only	抽選中 · 読取専用
+可用\s	可用\s	Available\s	使用可\s
+钱包\s	錢包\s	Wallet\s	財布\s
+显示\s	顯示\s	Display\s	表示\s
+请回到选择抽卡次数的菜单，等确认、动画和自动保存结束。	請回到選擇抽卡次數的選單，等確認、動畫和自動保存結束。	Return to the draw selector. Wait for prompts, animations and autosave to finish.	回数選択に戻り、確認・演出・自動保存の終了を待ってください。
+余额不一致。可按钱包同步，或输入目标值，预览后同时更新三处。	余額不一致。可按錢包同步，或輸入目標值，預覽后同時更新三處。	Balances differ. Use the wallet value or enter an amount, then review and apply it to all three.	残高が一致しません。財布の値を使うか金額を入力し、確認して3か所に反映してください。
+输入目标值后预览并应用，将同步抽卡可用余额、钱包和显示。	輸入目標值后預覽并應用，將同步抽卡可用余額、錢包和顯示。	Enter the amount, then review and apply to sync the available G, wallet and display.	金額を入力し、確認して適用すると使用可能なG、財布、表示が同期されます。
+重复	重復	Duplicate	重複
+新卡	新卡	New	新規
+重复卡折算素材	重復卡折算素材	Materials from duplicates	重複カードの変換素材
+实际入库数量受仓库上限影响。	實際入庫數量受倉庫上限影響。	The inventory limit may reduce the amount received.	所持上限により実際の入手数が減る場合があります。
+机器保留的上批结果	機器保留的上批結果	Previous result in memory	マシンに残った前回の結果
+抽卡详情	抽卡詳情	Draw details	抽選の詳細
+未核对扣款，不计入统计。	未核對扣款，不計入統計。	Payment unverified. Excluded from totals.	支払いを確認できないため集計外です。
+剩余\s	剩余\s	Left\s	残り\s
+关闭	關閉	Close	閉じる
+没有匹配记录	沒有匹配記錄	No matching draws	該当する記録なし
+请检查筛选条件。	請檢查篩選條件。	Check the filters.	絞り込み条件を確認してください。
+导出抽卡明细	導出抽卡明細	Export draw details	抽選明細を出力
+已导出抽卡明细	已導出抽卡明細	Draw details exported	抽選明細を出力しました
+每张卡一行。每批的消费和折算素材仅在该批首行列出。	每張卡一行。每批的消費和折算素材僅在該批首行列出。	One row per card. Costs and materials appear only on the first row of each batch.	カードごとに1行。消費と素材は各回の先頭行だけに表示します。
+清空抽卡记录	清空抽卡記錄	Clear draw history	ガチャ履歴を消去
+将删除本机全部抽卡记录，包括当前筛选范围之外的记录。不会改变游戏数据或已导出的 CSV。此操作无法撤销。	將刪除本機全部抽卡記錄，包括當前篩選范圍之外的記錄。不會改變遊戲資料或已導出的 CSV。此操作無法撤銷。	Permanently deletes all local draw history, including hidden results. Game data and exported CSV files are unaffected.	絞り込みで非表示の記録を含め、この端末の全履歴を削除します。ゲームと出力済み CSV に影響しません。元には戻せません。
+确认清空	確認清空	Clear all	すべて消去
+本机记录   /   抽卡批次与逐卡明细	本機記錄   /   抽卡批次與逐卡明細	Local history   /   Batches & cards	ローカル履歴   /   抽選とカード別明細
+继续记录	繼續記錄	Resume	記録再開
+暂停记录	暫停記錄	Pause	記録停止
+导出 CSV	導出 CSV	Export CSV	CSV 出力
+清空记录	清空記錄	Clear	消去
+搜索角色	搜索角色	Find a character	キャラを検索
+全部记录	全部記錄	All time	全期間
+本次启动	本次啟動	This run	今回の起動
+统计范围	統計范圍	Time range	集計期間
+全部方式	全部方式	All draws	全方式
+单抽	單抽	Single	単発
+十连	十連	10-pull	10連
+抽卡方式	抽卡方式	Draw type	抽選方式
+全部支付	全部支付	All costs	全支払方法
+S 券	S 券	S ticket	S 券
+U 券	U 券	U ticket	U 券
+支付方式	支付方式	Currency	支払方法
+全部稀有度	全部稀有度	All ranks	全レア度
+稀有度	稀有度	Rarity	レア度
+全部结果	全部結果	All results	全結果
+结果	結果	Result	結果
+未连接	未連線	Offline	未接続
+已停止	已停止	Stopped	停止中
+已暂停	已暫停	Paused	一時停止
+等待进入抽卡	等待進入抽卡	Waiting for machine	ガチャ待機中
+正在记录	正在記錄	Recording	記録中
+只统计连接后核对到扣款的批次。最小化时继续记录。	只統計連線后核對到扣款的批次。最小化時繼續記錄。	Counts verified purchases after connecting, even when minimized.	接続後に支払いを確認した回だけを集計します。最小化中も記録します。
+查看上批 · 未计入	查看上批 · 未計入	Previous · Excluded	前回を見る · 集計外
+已跳过异常或重复记录\s	已跳過異常或重復記錄\s	Skipped invalid or duplicate rows ·\s	無効または重複した行を除外 ·\s
+匹配抽数	匹配抽數	Pulls	抽選数
+\s批	\s批	\sbatches	\s回
+重复\s	重復\s	Duplicates\s	重複\s
+单抽\s	單抽\s	Singles\s	単発\s
+十连\s	十連\s	10-pulls\s	10連\s
+合计\s	合計\s	Total\s	合計\s
+S 券 ×\s	S 券 ×\s	S tickets ×\s	S 券 ×\s
+\s\s\s\s\sU 券 ×\s	\s\s\s\s\sU 券 ×\s	\s\s\s\s\sU tickets ×\s	\s\s\s\s\sU 券 ×\s
+抽数和比例按匹配的卡片计算，花费按对应的完整批次计算。	抽數和比例按匹配的卡片計算，花費按對應的完整批次計算。	Counts and rates use matching cards. Spending covers their entire batches.	枚数と割合は該当カードのみ、消費は該当する抽選全体で集計します。
+还没有抽卡记录	還沒有抽卡記錄	No draws recorded yet	ガチャ履歴がありません
+连接游戏后，在抽卡次数菜单停留片刻，再开始抽卡。无法从卡片收藏还原以往的抽卡顺序和花费。	連線遊戲后，在抽卡次數選單停留片刻，再開始抽卡。無法從卡片收藏還原以往的抽卡順序和花費。	Connect and wait briefly at the draw selector before drawing. Your collection cannot reveal past order or spending.	接続後、回数選択画面で少し待ってから引いてください。所持カードから過去の順番や消費は復元できません。
+上一页	上一頁	Previous	前へ
+下一页	下一頁	Next	次へ
+抽卡批次	抽卡批次	Batches	抽選履歴
+新卡\s	新卡\s	New\s	新規\s
+详情 →	詳情 →	Details →	詳細 →
+本篇与红鲑鱼	本篇與紅鮭魚	Story & Salmon	本編と紅鮭団
+未读取本篇记录	未讀取本篇記錄	Story data unavailable	本編データを取得できません
+请退出迷宫或培育计划，回到本篇或红鲑鱼的手册菜单后按 F5。也可断开连接，编辑离线存档。	請退出迷宮或培育計劃，回到本篇或紅鮭魚的手冊選單后按 F5。也可斷開連線，編輯離線存檔。	Leave the dungeon or board, open the handbook in Story or Salmon Mode and press F5. You can also disconnect and edit a save file.	迷宮や育成計画を終了し、本編か紅鮭団の手帳を開いて F5 を押してください。切断してセーブを編集することもできます。
+请打开已初始化本篇的 Steam 正式版存档。此页不要求有育成记录。	請打開已初始化本篇的 Steam 正式版存檔。此頁不要求有育成記錄。	Open a Steam retail save with story progress. Development data is optional.	Steam 製品版で本編を始めたセーブを開いてください。育成データは不要です。
+本篇	本篇	Story	本編
+资源与等级	資源與等級	Resources	資源とレベル
+羁绊阶段	羈絆階段	Bonds	絆段階
+辩论技能	辯論技能	Trial skills	裁判スキル
+黑白熊徽章	黑白熊徽章	Monocoins	モノクマメダル
+赌场代币	賭場代幣	Casino coins	カジノコイン
+羁绊碎片	羈絆碎片	Friendship fragments	絆のカケラ
+等级	等級	Level	レベル
+累计经验	累計經驗	Total EXP	累計経験値
+等级与经验不一致。	等級與經驗不一致。	Level and EXP do not match.	レベルと経験値が一致しません。
+主角成长	主角成長	Protagonist	主人公の成長
+升至 99 级	升至 99 級	Level 99	Lv.99 にする
+主角升至 99 级	主角升至 99 級	Raise protagonist to level 99	主人公をレベル99に
+技能栏容量	技能欄容量	Skill slots	スキル枠
+下一级还需经验	下一級還需經驗	EXP to next level	次のレベルまで
+等级与累计经验会联动。提交后，技能栏容量随等级同步。	等級與累計經驗會聯動。提交后，技能欄容量隨等級同步。	Level and EXP update together. Applying the edit also updates skill capacity.	レベルと累計経験値は連動します。確定時にスキル枠もレベルに合わせます。
+学级审判	學級審判	Class trial	学級裁判
+推理难度	推理難度	Logic difficulty	推理難易度
+动作难度	動作難度	Action difficulty	アクション難易度
+已开始的审判可能要重新进入后才会使用新难度。	已開始的審判可能要重新進入后才會使用新難度。	You may need to re-enter an active trial for difficulty changes to take effect.	進行中の裁判では、入り直すと新しい難易度が反映される場合があります。
+这里是两位主角各自的交流阶段。赤松篇最高 3，最原篇最高 6。直接跳过阶段可能错过事件，技能和奖励不会自动发放。	這里是兩位主角各自的交流階段。赤松篇最高 3，最原篇最高 6。直接跳過階段可能錯過事件，技能和獎勵不會自動發放。	Bond stages are separate for Kaede (up to 3) and Shuichi (up to 6). Skipping stages may skip events. Skills and rewards are granted separately.	赤松編は最大3、最原編は最大6です。段階を飛ばすとイベントを見逃す場合があります。スキルや報酬は自動で付与されません。
+角色	角色	Character	キャラ
+赤松篇	赤松篇	Kaede	赤松編
+最原篇	最原篇	Shuichi	最原編
+红鲑鱼好感度	紅鮭魚好感度	Salmon affection	紅鮭団好感度
+\s· 赤松篇	\s· 赤松篇	\s· Kaede	\s· 赤松編
+\s· 最原篇	\s· 最原篇	\s· Shuichi	\s· 最原編
+习得	習得	Learn	習得
+已装备	已裝備	Equipped	装備中
+已习得	已習得	Learned	習得済み
+技能栏\s	技能欄\s	Slots\s	スキル枠\s
+已习得\s	已習得\s	Learned\s	習得済み\s
+习得全部	習得全部	Learn all	すべて習得
+习得全部辩论技能	習得全部辯論技能	Learn all trial skills	裁判スキルをすべて習得
+只添加已习得标记，不自动装备或消耗羁绊碎片。装备组合请在游戏内选择。	只添加已習得標記，不自動裝備或消耗羈絆碎片。裝備組合請在遊戲內選擇。	Adds learned skills without spending fragments. Select your loadout in the game.	習得フラグのみ追加します。絆のカケラは消費しません。装備はゲーム内で選んでください。
+常规礼物与消耗品   /   1 – 999	常規禮物與消耗品   /   1 – 999	Gifts & supplies   /   1 – 999	通常の贈り物と消耗品   /   1 – 999
+常规礼物各 10	常規禮物各 10	Gifts × 10	各10個
+常规礼物至少 10 件	常規禮物至少 10 件	At least 10 of each gift	通常の贈り物を各10個以上に
+常规礼物各 999	常規禮物各 999	Gifts × 999	各999個
+补满常规礼物	補滿常規禮物	Max regular gifts	通常の贈り物を最大に
+全部物品	全部物品	All items	全アイテム
+常规礼物	常規禮物	Regular gifts	通常の贈り物
+消耗品	消耗品	Supplies	消耗品
+尚未持有	尚未持有	Missing	未所持
+已持有	已持有	Owned	所持済み
+筛选礼物	篩選禮物	Filter gifts	贈り物を絞り込み
+搜索名称或编号	搜索名稱或編號	Search by name or number	名前や番号で検索
+批量补给只增加常规礼物，不改动纪念品或剧情奖励。0 表示未持有，输入正数即可添加。	批量補給只增加常規禮物，不改動紀念品或劇情獎勵。0 表示未持有，輸入正數即可添加。	Bulk actions add regular gifts only. Keepsakes and story rewards stay unchanged. Enter a positive quantity to add an item you do not own.	一括補充は通常の贈り物のみ対象です。記念品やシナリオ報酬は変更しません。未所持（0）の品は正の数で追加できます。
+约会好感度与外出道具	約會好感度與外出道具	Affection & date items	好感度とデート用品
+消耗品各 99	消耗品各 99	Supplies × 99	各99個
+补给外出道具与钥匙	補給外出道具與鑰匙	Restock tickets, drinks and keys	チケット・ドリンク・鍵を補充
+全员好感 100	全員好感 100	All to 100	全員100
+全员好感度 100	全員好感度 100	Set all affection to 100	全員の好感度を100に
+\s· 好感度	\s· 好感度	\s· Affection	\s· 好感度
+好感度为 0 至 100。它与本篇羁绊分开保存。提高数值不会自动触发约会或结局。	好感度為 0 至 100。它與本篇羈絆分開保存。提高數值不會自動觸發約會或結局。	Affection ranges from 0 to 100 and is separate from story bonds. Raising it does not automatically trigger dates or endings.	好感度は0～100で、本編の絆とは別に保存されます。数値だけでデートやエンディングが始まることはありません。
+约会对象	約會對象	Date partners	デート相手
+出战位置\s	出戰位置\s	Party slot\s	出撃位置\s
+\s\s\s·   修改仅限本次出战	\s\s\s·   修改僅限本次出戰	\s\s\s· Current party only	\s\s\s· 今回の出撃のみ
+实时队员	即時隊員	Live member	現在の隊員
+返回队伍	返回隊伍	Back to party	パーティーへ
+黑白熊的考验   /   当前出战队伍	黑白熊的考驗   /   當前出戰隊伍	Monokuma's Test   /   Active party	モノクマの試練   /   出撃中のパーティー
+黑白熊的考验   /   共用记录	黑白熊的考驗   /   共用記錄	Monokuma's Test   /   Shared data	モノクマの試練   /   共通データ
+黑白熊的考验   /   存档队伍	黑白熊的考驗   /   存檔隊伍	Monokuma's Test   /   Saved party	モノクマの試練   /   保存した編成
+实时出战	即時出戰	Active party	出撃中
+未进入迷宫	未進入迷宮	Outside dungeon	迷宮の外
+调整编队	調整編隊	Edit party	編成変更
+替换或交换已有队员，不改动队伍人数	替換或交換已有隊員，不改動隊伍人數	Replace or swap members without changing party size	人数を変えずにメンバーを交代・入れ替え
+可填 0 至\s	可填 0 至\s	Range 0 –\s	入力範囲 0 ～\s
+抽卡可用	抽卡可用	Available G	使用可能 G
+最深记录	最深記錄	Best floor	最深記録
+只读 · 保留楼层进度	唯讀 · 保留樓層進度	Read only · Progress kept	読取専用 · 進度保持
+素材种类	素材種類	Materials	素材の種類
+仓库中的不同素材	倉庫中的不同素材	Distinct types in storage	倉庫内の種類数
+N、S、U 三种稀有度	N、S、U 三種稀有度	Ranks N, S and U	N・S・U の3種類
+全队恢复	全隊恢復	Heal party	全員回復
+全队技能满级	全隊技能滿級	Max skills	全員スキル最大
+全队已有技能满级	全隊已有技能滿級	Max learned party skills	全員の習得スキルを最大に
+全队 99 级	全隊 99 級	Party Lv.99	全員 Lv.99
+全队八维 999	全隊八維 999	Party stats 999	全能力999
+全队八项属性最大化	全隊八項屬性最大化	Max all eight stats for the party	全員の8能力を最大に
+出战队伍  ·\s\s	出戰隊伍  ·\s\s	Party  ·\s\s	パーティー  ·\s\s
+尚未检测到实时出战队伍。请进入迷宫，等菜单稳定后按 F5。上次保存的编队已隐藏。	尚未檢測到即時出戰隊伍。請進入迷宮，等選單穩定后按 F5。上次保存的編隊已隱藏。	No active party detected. Enter the dungeon, wait for the menu and press F5. The old lineup is hidden.	出撃中のパーティーを検出できません。迷宮に入り、メニューが安定したら F5 を押してください。以前の編成は非表示です。
+还没有编队。请在游戏的据点菜单中选择「组成队伍」，编入已育成的角色。	還沒有編隊。請在遊戲的據點選單中選擇「組成隊伍」，編入已育成的角色。	The party is empty. Use Form Party at the base to add graduates.	編成がありません。拠点の「パーティー編成」で育成済みのキャラを追加してください。
+\s\s\s·   栏\s	\s\s\s·   欄\s	\s\s\s· Slot\s	\s\s\s· 枠\s
+编辑  →	編輯  →	Edit →	編集 →
+查看和修改当前出战状态	查看和修改當前出戰狀態	Inspect and edit this active member	出撃中のメンバーを確認・編集
+编辑对应育成记录	編輯對應育成記錄	Edit the linked graduate	対応する育成キャラを編集
+这里显示当前出战状态，已计入装备。点击「编辑」查看技能和装备。修改毕业记录请到「育成角色」。	這里顯示當前出戰狀態，已計入裝備。點擊「編輯」查看技能和裝備。修改畢業記錄請到「育成角色」。	Active stats include gear. Select Edit for skills and equipment. Use Graduates to change the permanent record.	装備込みの出撃データです。「編集」でスキルと装備を確認できます。卒業記録は「育成キャラ」で変更します。
+队伍与育成角色按人物和栏位配对。恢复会补满发言力和集中力。装备加成计入队员的显示数值。	隊伍與育成角色按人物和欄位配對。恢復會補滿發言力和集中力。裝備加成計入隊員的顯示數值。	Members are matched by character and slot. Heal restores Influence and Focus. Stats include equipment bonuses.	キャラと保存枠で照合します。回復で発言力と集中力が全快します。数値には装備補正を含みます。
+前往角色卡片	前往角色卡片	Character cards	キャラカードへ
+查看素材	查看素材	View materials	素材を見る
+查看装备	查看裝備	View equipment	装備を見る
+已持有\s	已持有\s	Owned\s	所持\s
+\s/ 159 张   ·   53 名角色   ·   点选缺少的卡片即可解锁	\s/ 159 張   ·   53 名角色   ·   點選缺少的卡片即可解鎖	\s/ 159 cards   ·   53 characters   ·   Select a missing card to unlock it	\s/ 159枚   ·   53人   ·   未所持カードを選んで解放
+搜索角色或系列	搜索角色或系列	Find a character or series	キャラや作品名で検索
+全部角色	全部角色	All characters	全キャラ
+尚未集齐	尚未集齊	Incomplete sets	未コンプリート
+未持有 U	未持有 U	Missing U	U 未所持
+初代	初代	DR1	初代
+二代	二代	DR2	2作目
+筛选角色卡	篩選角色卡	Filter cards	カードの絞り込み
+全员 U 卡	全員 U 卡	All U cards	全員 U
+解锁所有 U 卡	解鎖所有 U 卡	Unlock all U cards	U カードを全解放
+全部 159 张	全部 159 張	All 159 cards	全159枚
+解锁全部卡片	解鎖全部卡片	Unlock all cards	全カード解放
+战刃骸	戰刃骸	Mukuro Ikusaba	戦刃むくろ
+\s名	\s名	\scharacters	\s人
+作品	作品	Series	作品
+类型	類型	Type	タイプ
+全卡	全卡	Full set	全種
+解锁\s	解鎖\s	Unlock\s	解放\s
+\s卡	\s卡	\scard	\sカード
+集齐	集齊	Complete\s	コンプリート\s
+\s三张卡片	\s三張卡片	\sset of 3	\sの3枚
+江之岛盾子（骸） / 战刃骸	江之島盾子（骸） / 戰刃骸	Junko (Mukuro) / Mukuro Ikusaba	江ノ島盾子（むくろ） / 戦刃むくろ
+没有符合条件的角色。	沒有符合條件的角色。	No matching characters.	該当するキャラがいません。
+输入角色名或作品	輸入角色名或作品	Character or series	キャラ名または作品
+仅补齐缺少的卡，保留其他卡片标志。卡片用于开始培育，已有角色的稀有度可在「育成角色」中单独调整。	僅補齊缺少的卡，保留其他卡片標志。卡片用于開始培育，已有角色的稀有度可在「育成角色」中單獨調整。	Adds missing cards only. Cards start a development run. Change the rarity of existing graduates on the Graduates page.	未所持のカードだけを追加し、他のフラグを維持します。育成済みのレア度は「育成キャラ」で別に変更できます。
+培育计划   /   从当前棋盘读取	培育計劃   /   從當前棋盤讀取	Development Plan   /   Current board	育成計画   /   現在のボード
+培育计划   /   仅显示已中断保存的对局	培育計劃   /   僅顯示已中斷保存的對局	Development Plan   /   Suspended runs only	育成計画   /   中断セーブのみ
+未检测到正在进行的棋盘	未檢測到正在進行的棋盤	No active board detected	進行中のボードがありません
+这个存档没有可继续的育成对局	這個存檔沒有可繼續的育成對局	No suspended run in this save	再開できる中断データがありません
+进入培育计划，停在可以掷骰的菜单，按 F5 重新读取。离开棋盘后会隐藏本局数据。	進入培育計劃，停在可以擲骰的選單，按 F5 重新讀取。離開棋盤后會隱藏本局資料。	Open the dice menu in Development Plan and press F5. Run data is hidden when you leave the board.	育成計画のサイコロメニューで F5 を押してください。ボードを離れるとこのデータは非表示になります。
+如需编辑正在进行的游戏，请在棋盘菜单点击「连接游戏」。已毕业的角色请到「育成角色」修改。	如需編輯正在進行的遊戲，請在棋盤選單點擊「連線遊戲」。已畢業的角色請到「育成角色」修改。	To edit a live run, select Connect at the board menu. For a completed run, open Graduates.	進行中の育成はボードメニューで「接続」してください。卒業済みのキャラは「育成キャラ」で編集します。
+已毕业角色	已畢業角色	Graduates	卒業済み
+当前棋盘	當前棋盤	Current board	現在のボード
+中断存档	中斷存檔	Suspended save	中断セーブ
+实时棋盘	即時棋盤	Live board	進行中
+离线对局	離線對局	Offline run	オフライン
+本学年的月份	本學年的月份	Month this school year	今年度の月
+学年与月份	學年與月份	Year & month	学年と月
+三色各 999	三色各 999	All colors 999	3色各999
+三色碎片补满	三色碎片補滿	Max all fragments	3色のカケラを最大に
+回到本学年 4 月	回到本學年 4 月	Back to April	4月に戻す
+重设本学年月份	重設本學年月份	Reset month within year	今年度の月をリセット
+育成进度	育成進度	Development progress	育成状況
+月份仅限同一学年，调整可能影响事件。修改前请核对角色与进度。	月份僅限同一學年，調整可能影響事件。修改前請核對角色與進度。	Month changes stay within the current year and may affect events. Check the character and date first.	変更できる月は同じ学年内のみです。イベントに影響する場合があるので、先にキャラと進度を確認してください。
+\s名已毕业角色   ·\s\s\s	\s名已畢業角色   ·\s\s\s	\sgraduates   ·\s\s\s	\s人の卒業生   ·\s\s\s
+这里修改毕业记录，当前出战状态请到「绝望迷宫」查看	這里修改畢業記錄，當前出戰狀態請到「絕望迷宮」查看	Edit permanent records here. See Despair Dungeon for active party stats	卒業記録を編集します。出撃中の状態は「絶望のダンジョン」で確認
+当前未检测到出战队伍	當前未檢測到出戰隊伍	No active party detected	出撃中のパーティーなし
+按人物与栏位同步存档队伍	按人物與欄位同步存檔隊伍	Saved party synced by character and slot	同じ人物・保存枠の編成と同期
+本局 ·\s	本局 ·\s	Board ·\s	育成中 ·\s
+批量强化	批量強化	Batch boost	一括強化
+＋  新建角色	＋  新建角色	＋ New	＋ 新規作成
+仅使用空栏，不覆盖已有角色	僅使用空欄，不覆蓋已有角色	Use empty slots only. Existing graduates are preserved.	空き枠のみ使用します。既存のキャラは上書きしません。
+还没有已育成角色	還沒有已育成角色	No graduates yet	育成済みキャラがいません
+可以先切换到角色卡片页，或在存档模式中创建角色。	可以先切換到角色卡片頁，或在存檔模式中創建角色。	View Character cards or create a graduate in offline mode.	キャラカードを確認するか、オフラインでキャラを作成してください。
+可以直接新建一名 99 级角色，也可以在游戏内完成首次培育。	可以直接新建一名 99 級角色，也可以在遊戲內完成首次培育。	Create a level 99 graduate or finish a development run in the game.	レベル99のキャラを作成するか、ゲーム内で育成を完了してください。
+搜索角色名、系列或类型	搜索角色名、系列或類型	Find a name, series or type	キャラ名・作品・タイプで検索
+已育成角色	已育成角色	Graduates	育成済みキャラ
+没有匹配的角色。	沒有匹配的角色。	No matches.	該当なし。
+在队	在隊	Party	編成中
+\s人	\s人	\smembers	\s人
+角色列表	角色列表	Roster	キャラ一覧
+搜索姓名或系列	搜索姓名或系列	Name or series	名前または作品
+正在育成	正在育成	Developing	育成中
+栏\s	欄\s	Slot\s	枠\s
+队员\s	隊員\s	Member\s	隊員\s
+N  ·  普通	N  ·  普通	N · Normal	N · ノーマル
+S  ·  稀有	S  ·  稀有	S · Rare	S · レア
+U  ·  极稀有	U  ·  極稀有	U · Ultra	U · 極レア
+仅调整当前出战稀有度	僅調整當前出戰稀有度	Change rarity for this deployment only	今の出撃のレア度のみ変更
+调整稀有度时自动解锁对应角色卡	調整稀有度時自動解鎖對應角色卡	Changing rarity unlocks the corresponding card	レア度に対応したカードも解放します
+装备 +	裝備 +	Gear +	装備 +
+成长\s	成長\s	Base\s	基礎\s
+，额外\s	，額外\s	, extra\s	、加算\s
+，装备\s	，裝備\s	, gear\s	、装備\s
+%，最终\s	%，最終\s	%, final\s	%、最終\s
+，当前\s	，當前\s	, current\s	、現在\s
+\s升至 99 级	\s升至 99 級	\sto level 99	\sを Lv.99 に
+按角色成长类型重算基础属性，保留已有额外成长	按角色成長類型重算基礎屬性，保留已有額外成長	Recalculate base stats from the growth profile and keep bonuses	成長タイプで基礎値を再計算し、追加成長を維持
+八维 999	八維 999	Stats 999	全能力999
+\s八项属性最大化	\s八項屬性最大化	\s· Max all stats	\sの全能力を最大に
+恢复状态	恢復狀態	Heal	全回復
+\s恢复发言力和集中力	\s恢復發言力和集中力	\s· Restore Influence and Focus	\sの発言力と集中力を回復
+回满发言力与集中力	回滿發言力與集中力	Fully restore Influence and Focus	発言力と集中力を全回復
+技能满级	技能滿級	Max skills	スキル最大
+\s技能满级	\s技能滿級	\s· Max skills	\sのスキルを最大に
+出战数值  ·  含装备	出戰數值  ·  含裝備	Active stats · With gear	出撃時の能力 · 装備込み
+调整装备前属性	調整裝備前屬性	Edit before gear bonuses	装備前の値を編集
+属性	屬性	Stats	能力値
+输入数值后按回车，预览上方出战数值	輸入數值后按回車，預覽上方出戰數值	Press Enter to preview active stats above	入力後 Enter で上の出撃能力に反映
+绿字为当前值 / 上限   ·   → 含装备	綠字為當前值 / 上限   ·   → 含裝備	Green shows current / max   ·   → with gear	緑は現在値 / 上限   ·   → 装備込み
+调整等级会重算基础成长并恢复状态。这里仅修改当前出战记录，不会同步修改毕业角色或解锁卡片。	調整等級會重算基礎成長并恢復狀態。這里僅修改當前出戰記錄，不會同步修改畢業角色或解鎖卡片。	Changing level recalculates base stats and heals this party member. The graduate and unlocked cards stay unchanged.	レベル変更で基礎値を再計算し全回復します。出撃中の記録のみ変更し、卒業記録とカードには影響しません。
+调整等级会重算基础成长，并补满发言力与集中力。按回车可先查看结果。稀有度变更会一并解锁对应卡片。	調整等級會重算基礎成長，并補滿發言力與集中力。按回車可先查看結果。稀有度變更會一并解鎖對應卡片。	Changing level recalculates base stats and restores Influence and Focus. Press Enter to preview. Changing rarity also unlocks its card.	レベル変更で基礎値を再計算し発言力と集中力を全回復します。Enter で確認できます。レア度変更で該当カードも解放します。
+选择五技能组合	選擇五技能組合	Choose a five-skill set	5つのスキルセットを選択
+套用	套用	Apply	適用
+用所选组合替换 5 个技能栏，全部为 10 级	用所選組合替換 5 個技能欄，全部為 10 級	Replace all five slots with level 10 skills	5枠を選択したレベル10のスキルに変更
+习得技能	習得技能	Learned skills	習得スキル
+技能\s	技能\s	Skill\s	スキル\s
+\s的等级	\s的等級	\slevel	\sのレベル
+未知 #	未知 #	Unknown #	不明 #
+消耗\s	消耗\s	Cost\s	消費\s
+无消耗	無消耗	Free	消費なし
+同种技能限 1 个。套用组合会替换五个技能槽，写入时按游戏编号排序。	同種技能限 1 個。套用組合會替換五個技能槽，寫入時按遊戲編號排序。	One skill per type. Applying a set replaces all five slots. Skills are sorted by in-game ID when written.	同じ種類は1つまで。セットは5枠すべてを置き換え、書き込み時にID順に並べます。
+一键配装	一鍵配裝	Quick gear	一括装備
+装备仓库  →	裝備倉庫  →	Equipment →	装備倉庫 →
+装备	裝備	Gear	装備
+装备 ·\s	裝備 ·\s	Gear ·\s	装備 ·\s
+未知装备	未知裝備	Unknown gear	不明な装備
+可选未占用的装备。名称后的数字是库存序号，换装时会同步库存归属。	可選未占用的裝備。名稱后的數字是庫存序號，換裝時會同步庫存歸屬。	Select unused gear. The number is the inventory ID. Changing gear also updates ownership.	未使用の装備を選べます。末尾の数字は在庫番号です。装備変更で所有者も更新されます。
+实时模式或未关联的队员仅可查看装备。	即時模式或未關聯的隊員僅可查看裝備。	Gear is read only in live mode or for members without a linked graduate.	リアルタイムまたは卒業記録に未連結の隊員は装備の閲覧のみです。
+没有空位	沒有空位	No free slot	空き枠なし
+所有角色的 3 个栏位都已使用。	所有角色的 3 個欄位都已使用。	All three slots for every character are full.	全キャラの3枠が使用中です。
+选择角色	選擇角色	Choose a character	キャラ選択
+选择空栏位	選擇空欄位	Choose an empty slot	空き枠を選択
+选择稀有度	選擇稀有度	Choose rarity	レア度を選択
+技能组合	技能組合	Skill set	スキルセット
+栏位\s	欄位\s	Slot\s	保存枠\s
+空栏位	空欄位	Free slot	空き枠
+新建角色为实验功能。仅使用空栏，并解锁对应卡片。建议先导出副本检查。	新建角色為實驗功能。僅使用空欄，并解鎖對應卡片。建議先導出副本檢查。	Creating a graduate is experimental. This uses a free slot and unlocks the matching card. Export a copy first to check it.	新規作成は試験機能です。空き枠を使用して該当カードを解放します。先にコピーの出力をお勧めします。
+新建育成角色	新建育成角色	New graduate	育成キャラを作成
+创建一名 99 级角色，使用该角色的基础成长与五个满级技能。	創建一名 99 級角色，使用該角色的基礎成長與五個滿級技能。	Create a level 99 graduate with their growth profile and five max-level skills.	基本成長と5つの最大レベルスキルでレベル99のキャラを作成します。
+添加到草稿	添加到草稿	Add to draft	下書きに追加
+新建\s	新建\s	Create\s	作成\s
+当前编队无法替换	當前編隊無法替換	Party cannot be changed	編成を変更できません
+此功能要求离线模式，每个现有队员需与育成栏位完全一致。请先在游戏内的据点完成初始编队。	此功能要求離線模式，每個現有隊員需與育成欄位完全一致。請先在遊戲內的據點完成初始編隊。	Use offline mode. Each party member must match their graduate slot. Set up the party at the base in the game first.	オフライン専用です。各隊員が育成枠と一致する必要があります。先にゲーム内の拠点で編成してください。
+更新编队	更新編隊	Update party	編成を更新
+同一人物只能有一个栏位出战，请更换重复的队员。	同一人物只能有一個欄位出戰，請更換重復的隊員。	Only one slot per character can deploy. Replace duplicate members.	同一人物は1枠までです。重複する隊員を変更してください。
+调整迷宫队伍	調整迷宮隊伍	Edit dungeon party	迷宮パーティー変更
+第\s	第\s	No.\s	第\s
+\s位队员	\s位隊員	\smember	\s番目の隊員
+上移	上移	Up	上へ
+实验功能。只替换已有队员，保留人数与角色库。新队员随身携带该栏位的技能和装备。	實驗功能。只替換已有隊員，保留人數與角色庫。新隊員隨身攜帶該欄位的技能和裝備。	Experimental. Replaces existing members only and keeps party size and graduates. New members bring their saved skills and equipment.	試験機能です。人数と卒業記録を維持して既存隊員を交代します。新隊員は保存枠のスキルと装備を引き継ぎます。
+调整出战队伍	調整出戰隊伍	Edit active party	出撃編成を変更
+选择角色和栏位，也可以用「上移」交换顺序。	選擇角色和欄位，也可以用「上移」交換順序。	Choose a character and slot. Use Up to swap positions.	キャラと枠を選びます。「上へ」で順番を入れ替えられます。
+全部已育成角色	全部已育成角色	All graduates	育成済み全員
+当前迷宫队伍	當前迷宮隊伍	Current party	現在のパーティー
+作用范围	作用范圍	Scope	対象
+保持原有技能	保持原有技能	Keep skills	変更なし
+原有技能升到 10 级	原有技能升到 10 級	Raise learned skills to Lv.10	習得スキルをLv.10に
+\s\s·  替换五个技能	\s\s·  替換五個技能	\s\s· Replace five skills	\s\s· 5枠を変更
+技能调整	技能調整	Skills	スキル変更
+等级升至 99	等級升至 99	Raise to level 99	レベル99に
+八项属性设为 999	八項屬性設為 999	Set all stats to 999	8能力を999に
+稀有度设为 U 并解锁 U 卡	稀有度設為 U 并解鎖 U 卡	Set U rarity and unlock the U card	レア度Uに変更しUカードを解放
+恢复发言力和集中力	恢復發言力和集中力	Restore Influence and Focus	発言力と集中力を回復
+出战稀有度设为 U	出戰稀有度設為 U	Set active rarity to U	出撃時のレア度をUに
+当前范围内没有角色。	當前范圍內沒有角色。	No characters in this scope.	対象キャラがいません。
+将调整\s	將調整\s	Affected\s	対象\s
+\s人   ·\s\s\s	\s人   ·\s\s\s	\scharacters   ·\s\s\s	\s人   ·\s\s\s
+\s等	\s等	\sand others	\sほか
+技能	技能	Skills	スキル
+已有额外成长会保留，超过上限时按 999 处理。未选中的项目将保持原样。	已有額外成長會保留，超過上限時按 999 處理。未選中的項目將保持原樣。	Keeps extra growth up to the 999 cap. Unchecked items stay unchanged.	追加成長は上限999まで維持し、未選択項目は変更しません。
+仅修改所选范围内的既有记录，可整批撤销。	僅修改所選范圍內的既有記錄，可整批撤銷。	Edits only existing records in the selected scope. Undo the batch in one step.	選択した範囲の既存データだけを編集します。一括で取り消せます。
+范围内没有可编辑角色。	范圍內沒有可編輯角色。	No editable characters in this scope.	編集可能なキャラがいません。
+批量强化\s	批量強化\s	Boost\s	一括強化\s
+停在原地	停在原地	Stay in place	その場に留まる
+前进 1 格	前進 1 格	Move 1 space	1マス進む
+前进 2 格	前進 2 格	Move 2 spaces	2マス進む
+前进 3 格	前進 3 格	Move 3 spaces	3マス進む
+前进 4 格	前進 4 格	Move 4 spaces	4マス進む
+前进 5 格	前進 5 格	Move 5 spaces	5マス進む
+前进 6 格	前進 6 格	Move 6 spaces	6マス進む
+骰子点数翻倍	骰子點數翻倍	Double the dice roll	出目を2倍に
+抵消绝望格效果	抵消絕望格效果	Cancel a Despair space	絶望マスの効果を無効化
+移至有角色的格子	移至有角色的格子	Move to another character	キャラのいるマスに移動
+重排其他角色位置	重排其他角色位置	Shuffle other characters	他のキャラを再配置
+跳到本路线其他格	跳到本路線其他格	Jump within this course	同じコース内をジャンプ
+跳到另一条路线	跳到另一條路線	Jump to another course	他のコースにジャンプ
+直行至转角	直行至轉角	Go straight to a corner	曲がり角まで直進
+确保手术成功	確保手術成功	Guarantee surgery success	手術を成功させる
+下个格子效果翻倍	下個格子效果翻倍	Double the next space's effect	次のマスの効果が2倍
+自动 · 抵消绝望格	自動 · 抵消絕望格	Auto · Cancel Despair	自動 · 絶望を無効化
+自动 · 手术成功	自動 · 手術成功	Auto · Successful surgery	自動 · 手術成功
+无法添加手牌	無法添加手牌	Cannot add card	手札を追加できません
+请重新读取手牌，最多可持有 5 张。	請重新讀取手牌，最多可持有 5 張。	Refresh the hand. It holds up to five cards.	手札を再読み込みしてください。上限は5枚です。
+自动	自動	Auto	自動
+请重新读取	請重新讀取	Refresh required	再読込が必要です
+手牌已变化，原选择未添加。	手牌已變化，原選擇未添加。	Your hand changed. No card added.	手札が変わったため追加しませんでした。
+添加手牌 ·\s	添加手牌 ·\s	Add card ·\s	手札追加 ·\s
+还可添加\s	還可添加\s	Free slots\s	空き枠\s
+\s张。点击一张加入草稿，可重复选择同一种牌。	\s張。點擊一張加入草稿，可重復選擇同一種牌。	\sremaining. Select a card to stage it. Duplicates are allowed.	\s枚。選択して下書きに追加します。同じカードを複数選べます。
+添加手牌	添加手牌	Add card	手札を追加
+本局手牌	本局手牌	Current hand	現在の手札
+正在处理额外抽到的牌。请先在游戏里选好保留的 5 张，回到掷骰菜单再修改。	正在處理額外抽到的牌。請先在遊戲里選好保留的 5 張，回到擲骰選單再修改。	Extra card pending. Keep five cards in the game, then return to the dice menu to edit.	追加カードを処理中です。ゲームで残す5枚を選び、サイコロメニューに戻ってください。
+暂时无法核对手牌效果。请回到可掷骰的菜单后按 F5。其他育成数据仍可查看。	暫時無法核對手牌效果。請回到可擲骰的選單后按 F5。其他育成資料仍可查看。	Cannot verify effects yet. Return to the dice menu and press F5. Other stats are still visible.	効果を確認できません。サイコロメニューで F5 を押してください。他の育成データは確認できます。
+存档中的手牌状态暂时无法识别，已保留原记录。	存檔中的手牌狀態暫時無法識別，已保留原記錄。	The saved hand is unrecognized and will be preserved.	手札を認識できません。元の記録は保持します。
+请按 F5 重新读取	請按 F5 重新讀取	Press F5 to refresh	F5 で再読み込み
+手牌已满，可下拉换牌	手牌已滿，可下拉換牌	Full hand · Replace in dropdown	手札は満杯です。リストで交換できます
+暂无可用空位	暫無可用空位	No open slot	空き枠なし
+\s张	\s張	\scards	\s枚
+＋  空位	＋  空位	＋ Free	＋ 空き
+选择手牌加入草稿	選擇手牌加入草稿	Add a card to the draft	カードを選んで下書きに追加
+\s张手牌	\s張手牌	\scard in hand	\s枚目の手札
+实际效果 ·\s	實際效果 ·\s	Actual effect ·\s	実際の効果 ·\s
+按牌面修复	按牌面修復	Match face	表示に合わせる
+修复手牌效果	修復手牌效果	Repair card effects	手札効果を修復
+有\s	有\s	Found\s	対象\s
+\s张牌的编号与实际效果不符。修复会先加入草稿，确认应用后生效。	\s張牌的編號與實際效果不符。修復會先加入草稿，確認應用后生效。	\scards with mismatched effects. Review and apply the staged repair to fix them.	\s枚で表示と効果が一致しません。修復を下書きに追加し、確認して適用してください。
+红\s	紅\s	Red\s	赤\s
+\s\s\s\s/    蓝\s	\s\s\s\s/    藍\s	\s\s\s\s/ Blue\s	\s\s\s\s/ 青\s
+\s\s\s\s/    绿\s	\s\s\s\s/    綠\s	\s\s\s\s/ Green\s	\s\s\s\s/ 緑\s
+补齐所需碎片	補齊所需碎片	Fill shortage	不足分補充
+补齐已有技能所需碎片	補齊已有技能所需碎片	Top up fragments for learned skills	習得済みスキルの不足分を補充
+现有技能升满所需碎片	現有技能升滿所需碎片	Fragments to max skills	スキル最大化に必要なカケラ
+按技能表逐级相加，参考值不含活动折扣。每色最多补到 999。	按技能表逐級相加，參考值不含活動折扣。每色最多補到 999。	Based on the cost per level before event discounts. Each color is capped at 999.	レベルごとの合計でイベント割引は含みません。各色上限999です。
+当前快照没有待升级的已学技能。	當前快照沒有待升級的已學技能。	No learned skills need upgrades.	未強化の習得スキルはありません。
+V3 套装武器	V3 套裝武器	V3 set weapon	V3セットの武器
+从空库存栏位补齐缺少的装备	從空庫存欄位補齊缺少的裝備	Use free inventory slots to add missing gear	空き枠を使い不足装備を追加
+已穿戴	已穿戴	Worn	装備済み
+从仓库装备	從倉庫裝備	From storage	倉庫から
+需要新增	需要新增	Needs adding	追加が必要
+为\s	為\s	Equip\s	対象\s
+\s配装	\s配裝	\sloadout	\sの装備
+选择一套 V3 装备。替换下来的装备会回到仓库，其他队员的装备保留。	選擇一套 V3 裝備。替換下來的裝備會回到倉庫，其他隊員的裝備保留。	Select a V3 set. Replaced gear returns to storage. Other members keep their gear.	V3セットを選択してください。交換前の装備は倉庫に戻り、他の隊員の装備は維持されます。
+实验功能。只使用空闲装备，缺少时按勾选项处理。任一部位失败会取消整套变更。	實驗功能。只使用空閑裝備，缺少時按勾選項處理。任一部位失敗會取消整套變更。	Experimental. Uses free equipment only, adding missing pieces if selected. A failure cancels the entire set.	試験機能です。未使用装備を使い、選択時のみ不足分を追加します。1部位でも失敗すると全体を取り消します。
+配装 ·\s	配裝 ·\s	Loadout ·\s	装備セット ·\s
+没有找到这件装备的制作配方。	沒有找到這件裝備的制作配方。	No recipe found for this item.	この装備のレシピはありません。
+显示可用库存与单件用量。已装备的物品不计入可用库存。	顯示可用庫存與單件用量。已裝備的物品不計入可用庫存。	Shows free stock and requirements per piece. Worn gear is excluded.	使用可能数と1個分の必要数です。装備中は除外します。
+制作配方	制作配方	Recipe	作成レシピ
+初期	初期	Start	初期
+制作费	制作費	Craft cost	作成費
+同时补足制作费	同時補足制作費	Include crafting fees	作成費も補充
+1 份	1 份	1 set	1個分
+2 份	2 份	2 sets	2個分
+3 份	3 份	3 sets	3個分
+4 份	4 份	4 sets	4個分
+配方份数	配方份數	Recipe quantity	作成数
+按配方补齐缺少的物品	按配方補齊缺少的物品	Add missing ingredients	不足材料を補充
+\s备料	\s備料	\singredients	\sの材料
+只备料，不消耗物品，不改变配方解锁进度。	只備料，不消耗物品，不改變配方解鎖進度。	Adds ingredients only. No items consumed or recipes unlocked.	材料を補充するだけで、消費やレシピ解放は行いません。
+素材	素材	Materials	素材
+\s种   ·\s\s\s	\s種   ·\s\s\s	\stypes   ·\s\s\s	\s種類   ·\s\s\s
+每种 1 至 99 个	每種 1 至 99 個	1–99 per type	各1～99個
+每个部位最多 300 件，已装备的物品计入库存	每個部位最多 300 件，已裝備的物品計入庫存	300 pieces per slot type, including worn gear	各部位300個まで。装備中も含みます
+已有补至 99	已有補至 99	Max owned	所持分99
+已有素材补至 99	已有素材補至 99	Raise owned materials to 99	所持素材を99に
+全素材 99	全素材 99	All to 99	全素材99
+全素材补至 99	全素材補至 99	Raise every material to 99	全素材を99に
+全装备各 1 件	全裝備各 1 件	All gear × 1	全装備各1
+补齐 200 种装备	補齊 200 種裝備	Complete all 200 gear types	装備全200種を補充
+仅补充缺少的装备	僅補充缺少的裝備	Only add missing gear	未所持の装備のみ追加します
+V3 装备各 4 件	V3 裝備各 4 件	V3 gear × 4	V3各4
+补齐四套 V3 装备	補齊四套 V3 裝備	Fill four V3 sets	V3装備を4セット補充
+四种 V3 武器及帽子、制服、运动鞋、护身符，每种至少四件	四種 V3 武器及帽子、制服、運動鞋、護身符，每種至少四件	At least four of each V3 weapon, hat, uniform, sneakers and charm	V3の武器4種と帽子・制服・靴・お守りを各4個以上に
+按名称或编号搜索	按名稱或編號搜索	Find by name or ID	名前または番号で検索
+全部素材	全部素材	All materials	全素材
+未持有	未持有	Missing	未所持
+少于 99	少于 99	Below 99	99未満
+全部装备	全部裝備	All gear	全装備
+武器	武器	Weapon	武器
+头部	頭部	Head	頭
+身体	身體	Body	体
+鞋子	鞋子	Feet	靴
+饰品	飾品	Accessory	装飾品
+筛选	篩選	Filter	絞り込み
+列表	列表	List	一覧
+没有符合条件的物品	沒有符合條件的物品	No items found	該当するアイテムなし
+匹配\s	匹配\s	Found\s	該当\s
+\s种	\s種	\stypes	\s種類
+持有\s	持有\s	Owned\s	所持\s
+\s个	\s個	\sunits	\s個
+\s件	\s件	\spieces	\s個
+实时模式仅能修改已持有的素材。要补齐缺少的种类，请切换到离线存档。	即時模式僅能修改已持有的素材。要補齊缺少的種類，請切換到離線存檔。	Live mode can edit owned materials only. Open a save file to add missing types.	リアルタイムでは所持素材のみ変更できます。未所持の追加はオフラインで行ってください。
+素材数量	素材數量	Material count	素材数
+暂存数量	暫存數量	Stage amount	数量を確定
+加入仓库	加入倉庫	Add to storage	倉庫に追加
+设置\s	設定\s	Set\s	設定\s
+目标数量	目標數量	Quantity	目標数
+设为 10	設為 10	Set 10	10に
+设为 50	設為 50	Set 50	50に
+设为 99	設為 99	Set 99	99に
+掉落区域	掉落區域	Drop area	入手階層
+数量设为 1 至 99。批量补充只会增加不足的数量，不删除物品。	數量設為 1 至 99。批量補充只會增加不足的數量，不刪除物品。	Set 1–99 per item. Bulk actions only add missing amounts and never remove items.	数量は1～99個です。一括補充は不足分の追加のみで、削除はしません。
+新增素材使用空记录和独立库存序号，建议先导出副本。	新增素材使用空記錄和獨立庫存序號，建議先導出副本。	New materials use empty entries and unique IDs. Export a copy first.	空き枠と新規在庫番号を使用します。先にコピーを出力してください。
+装备加成	裝備加成	Gear bonus	装備補正
+增加 1 件	增加 1 件	Add 1	1個追加
+新增\s	新增\s	Add\s	追加\s
+增加 4 件	增加 4 件	Add 4	4個追加
+实时模式仅查看装备。请在离线模式中新增或换装。	即時模式僅查看裝備。請在離線模式中新增或換裝。	Gear is read only in live mode. Use a save file to add or equip items.	リアルタイムでは装備は閲覧のみです。追加や変更はオフラインで行ってください。
+库存归属	庫存歸屬	Ownership	装備者
+序号\s	序號\s	ID\s	番号\s
+栏已用\s	欄已用\s	slots used\s	使用数\s
+\s/ 300。新增装备后，可在育成角色的装备栏中选择。	\s/ 300。新增裝備后，可在育成角色的裝備欄中選擇。	\s/ 300. New gear can be equipped under Graduates.	\s/ 300。追加後は育成キャラで装備できます。
+前往育成角色  →	前往育成角色  →	Graduates →	育成キャラへ →
+新增与换装属于实验功能。添加操作保留已持有的装备，批量补齐不会重复添加足量的种类。	新增與換裝屬于實驗功能。添加操作保留已持有的裝備，批量補齊不會重復添加足量的種類。	Adding and equipping gear are experimental. Existing pieces are kept. Bulk actions top up shortages only.	追加・装備変更は試験機能です。既存装備は保持し、一括補充は不足分のみ追加します。
+\s黑白熊徽章	\s黑白熊徽章	\sMonocoins	\sモノクマメダル
+\s赌场代币	\s賭場代幣	\scasino coins	\sカジノコイン
+尚无育成数据	尚無育成資料	No development data	育成データなし
+\s名角色  ·\s\s	\s名角色  ·\s\s	\scharacters  ·\s\s	\s人  ·\s\s
+\s张卡  ·\s\s	\s張卡  ·\s\s	\scards  ·\s\s	\s枚  ·\s\s
+导出至 Steam 存档目录以外的新文件	導出至 Steam 存檔目錄以外的新檔案	Export outside the Steam save folder	Steam セーブフォルダー外に出力
+游戏存档 (*.dat)|*.dat	遊戲存檔 (*.dat)|*.dat	Game saves (*.dat)|*.dat	セーブデータ (*.dat)|*.dat
+-副本-	-副本-	-copy-	-コピー-
+已导出副本，原文件未变更	已導出副本，原檔案未變更	Copy exported. Original unchanged.	コピー出力済み。元ファイルは変更なし
+副本已导出	副本已導出	Copy exported	コピーを出力しました
+编辑草稿仍保留在当前窗口。原存档未被覆盖。	編輯草稿仍保留在當前視窗。原存檔未被覆蓋。	Your edits remain in the window. The original save is intact.	下書きは保持されています。元のセーブは上書きされていません。
+打开副本	打開副本	Open copy	コピーを開く
+筛选修改预览	篩選修改預覽	Filter preview	プレビューを絞り込み
+\s项	\s項	\sentries	\s件
+显示更多  ·  还有\s	顯示更多  ·  還有\s	Show more · Remaining\s	さらに表示 · 残り\s
+没有匹配项。	沒有匹配項。	No matches.	該当なし。
+搜索角色、字段或物品	搜索角色、字段或物品	Search by character, field or item	キャラ・項目・アイテムで検索
+项目	項目	Category	分類
+对象	對象	Target	対象
+修改前	修改前	Before	変更前
+修改后	修改后	After	変更後
+请先重新读取	請先重新讀取	Refresh first	先に再読み込み
+游戏数据已变化或当前连接失效。确认游戏停在静止菜单后再按 F5。	遊戲資料已變化或當前連線失效。確認遊戲停在靜止選單后再按 F5。	Data changed or the connection expired. Wait at a stable menu and press F5.	ゲームデータまたは接続が変わりました。メニューで静止して F5 を押してください。
+当前内容没有变化	當前內容沒有變化	No changes to apply	変更はありません
+请停在抽卡次数选择菜单，等待三处余额同步。	請停在抽卡次數選擇選單，等待三處余額同步。	Stay at the draw selector while all three balances are synchronized.\s	3か所の残高を同期するまで回数選択画面で待ってください。
+请停在手册菜单，避免对话、结算或保存中应用。	請停在手冊選單，避免對話、結算或保存中應用。	Keep the handbook open. Avoid editing during dialogue, results or saving.\s	手帳画面で行ってください。会話・結果表示・保存中は避けてください。
+当前棋盘 ·\s	當前棋盤 ·\s	Current board ·\s	現在のボード ·\s
+「队员」只改出战记录，「毕业」只改角色库。	「隊員」只改出戰記錄，「畢業」只改角色庫。	Party edits affect the deployed member. Graduate edits affect the roster.\s	隊員は出撃記録、卒業生は育成記録のみ変更します。
+请先关闭游戏的「卡片」列表，停在掷骰菜单。	請先關閉遊戲的「卡片」列表，停在擲骰選單。	Close the card list and wait at the dice menu.\s	カード一覧を閉じてサイコロメニューで待ってください。
+请停在静止菜单。	請停在靜止選單。	Stay at a stationary menu.\s	メニューで静止してください。
+遇到异常请退出且不要保存。	遇到異常請退出且不要保存。	If anything looks wrong, exit without saving.	異常があれば保存せず終了してください。
+游戏正在运行，暂时不能写回原档。可以导出副本，或退出游戏并等待 Steam 同步后重新预览。	遊戲正在運行，暫時不能寫回原檔。可以導出副本，或退出遊戲并等待 Steam 同步后重新預覽。	Game running. Export a copy, or close the game and wait for Steam sync before reviewing again.	ゲーム起動中は元のセーブに書き込めません。コピーを出力するか、終了後に Steam 同期を待って再確認してください。
+会先备份并核对当前文件，写入后再次校验。请等 Steam 云同步完成。新增记录、换装和本局育成属于实验功能。	會先備份并核對當前檔案，寫入后再次校驗。請等 Steam 云同步完成。新增記錄、換裝和本局育成屬于實驗功能。	The current file will be verified and backed up, then checked after writing. Wait for Steam sync. New records, gear changes and board edits are experimental.	現在のファイルを確認・バックアップし、書き込み後に再検証します。Steam 同期を待ってください。新規追加、装備変更、育成中の編集は試験機能です。
+确认应用到游戏	確認應用到遊戲	Apply to game	ゲームに適用
+备份并写入	備份并寫入	Back up & save	バックアップして保存
+预览期间草稿发生变化，请重新核对。	預覽期間草稿發生變化，請重新核對。	The draft changed during review. Check it again.	確認中に下書きが変わりました。もう一度確認してください。
+已核对\s	已核對\s	Verified\s	確認済み\s
+\s个字段。请重新打开游戏中的对应菜单检查变化。	\s個字段。請重新打開遊戲中的對應選單檢查變化。	\sfields. Reopen the game menu to check the result.\s	\s項目。ゲーム内のメニューを開き直して確認してください。
+已核对抽卡可用余额、钱包和界面显示，三处均为\s	已核對抽卡可用余額、錢包和介面顯示，三處均為\s	Verified available G, wallet and display. All three now show\s	使用可能額、財布、画面を照合しました。3か所の残高は\s
+已回读核对\s	已回讀核對\s	Verified\s	照合済み\s
+\s张手牌的编号和效果（	\s張手牌的編號和效果（	\scards and their effects (	\s枚の手札と効果（
+）。请在游戏中重新打开「卡片」查看。	）。請在遊戲中重新打開「卡片」查看。	). Reopen the card list in the game.\s	）。ゲームでカード一覧を開き直してください。
+「希望」遇到绝望格时自动触发，「成功」在手术时自动触发。	「希望」遇到絕望格時自動觸發，「成功」在手術時自動觸發。	Hope triggers on a Despair space. Success triggers during surgery.\s	「希望」は絶望マスで、「成功」は手術時に自動発動します。
+已写入游戏内存并回读核对	已寫入遊戲記憶體并回讀核對	Applied and verified in memory	メモリに反映し再確認しました
+需要保留时再在游戏中保存。当前连接内可在「实时连接」回退上一次写入。	需要保留時再在遊戲中保存。當前連線內可在「即時連線」回復上一次寫入。	Save in the game to keep the result. You can revert the last edit under Live connection during this connection.	残すにはゲーム内で保存してください。現在の接続では「リアルタイム接続」で直前の変更を戻せます。
+存档已写入并校验	存檔已寫入并校驗	Save written and verified	保存と検証が完了しました
+已写入\s	已寫入\s	Saved\s	保存済み\s
+原文件已自动备份，可以从「备份与恢复」回退。	原檔案已自動備份，可以從「備份與還原」回復。	Original backed up. Use Backups to restore it.	元のファイルを自動バックアップしました。「バックアップ」で復元できます。
+写入后	寫入后	After saving	保存後
+备份目录	備份目錄	Backup folder	バックアップ先
+完成	完成	Done	完了
+查看备份	查看備份	View backups	バックアップを見る
+核对实时修改	核對即時修改	Review live edits	リアルタイム変更の確認
+核对存档修改	核對存檔修改	Review save edits	セーブ変更の確認
+\s项改动   ·\s\s\s	\s項改動   ·\s\s\s	\schanges   ·\s\s\s	\s件の変更   ·\s\s\s
+\s个数据字段   ·   筛选仅影响预览，确认会应用全部改动	\s個資料字段   ·   篩選僅影響預覽，確認會應用全部改動	\sfields   ·   Filters affect the preview only. Confirming applies every edit.	\s項目   ·   フィルターは表示のみ。確定すると全変更が適用されます
+已读取 ·\s	已讀取 ·\s	Read ·\s	読込済み ·\s
+已断开连接，返回离线存档	已斷開連線，返回離線存檔	Disconnected. Back in offline mode.	切断しオフラインに戻りました
+回退上次实时写入	回復上次即時寫入	Revert last live edit	直前の変更を戻す
+若游戏数据已变化，回退会自动中止。回退不影响已保存的文件。	若遊戲資料已變化，回復會自動中止。回復不影響已保存的檔案。	Reverting stops if game data has changed. Saved files stay intact.	データが変わっていれば中止します。セーブファイルは変更しません。
+确认回退	確認回復	Revert	元に戻す
+已撤回上次实时写入	已撤回上次即時寫入	Last live edit reverted	直前の変更を取り消しました
+Windows x64   /   Steam 版本 2186010   ·   实时写入为实验功能	Windows x64   /   Steam 版本 2186010   ·   即時寫入為實驗功能	Windows x64   /   Steam build 2186010   ·   Experimental live editing	Windows x64   /   Steam 版 2186010   ·   リアルタイム編集は試験機能
+连接并读取	連線并讀取	Connect & read	接続して読込
+读档后可连接本篇、红鲑鱼、培育计划、绝望迷宫或抽卡菜单。	讀檔后可連線本篇、紅鮭魚、培育計劃、絕望迷宮或抽卡選單。	Load a save, then connect in Story, Salmon Mode, Development Plan, the dungeon or the draw menu.	セーブを読み込み、本編、紅鮭団、育成計画、迷宮、ガチャ画面で接続できます。
+。窗口可见时每 1.5 秒核对一次。	。視窗可見時每 1.5 秒核對一次。	. Checked every 1.5 seconds while visible.	。表示中は1.5秒ごとに確認します。
+已连接 Dangan3Win.exe	已連線 Dangan3Win.exe	Connected to Dangan3Win.exe	Dangan3Win.exe に接続中
+未连接游戏	未連線遊戲	Game disconnected	ゲーム未接続
+停在静止菜单再应用。过场或换队时会自动重新读取，有草稿时会暂停写入。游戏重启后按 F5 重新连接。	停在靜止選單再應用。過場或換隊時會自動重新讀取，有草稿時會暫停寫入。遊戲重啟后按 F5 重新連線。	Apply at a stable menu. The app refreshes when scenes or members change and pauses writes if you have a draft. Press F5 after restarting the game.	安定したメニューで適用してください。場面・編成が変わると再読込し、下書きがある場合は書き込みを停止します。再起動後は F5 で再接続します。
+先在游戏中读档	先在遊戲中讀檔	Load a save in the game	ゲームでロード
+在 Steam 启动游戏，加载存档，停在手册、棋盘、据点或抽卡次数选择菜单。	在 Steam 啟動遊戲，加載存檔，停在手冊、棋盤、據點或抽卡次數選擇選單。	Launch via Steam, load your save and stop at the handbook, board, base or draw selector.	Steam で起動し、ロード後に手帳・ボード・拠点・ガチャ回数選択のいずれかで止めてください。
+连接后核对当前数据	連線后核對當前資料	Check the live values	接続先の確認
+先连接并只读载入当前数据，检查队员和数值。实时模式不依赖上方离线槽位，不会自动写回文件。	先連線并唯讀載入當前資料，檢查隊員和數值。即時模式不依賴上方離線槽位，不會自動寫回檔案。	Connect to read current members and values. This is independent of the offline slot above and never saves automatically.	接続して現在のキャラや数値を確認します。上のセーブ枠には依存せず、ファイルへの自動保存もありません。
+调整数值并预览	調整數值并預覽	Edit and review	変更と確認
+根据当前模式选择编辑页。抽卡记录从连接后开始，应用余额前请等抽卡和自动保存结束。迷宫新增装备和换装请用离线模式。	根據當前模式選擇編輯頁。抽卡記錄從連線后開始，應用余額前請等抽卡和自動保存結束。迷宮新增裝備和換裝請用離線模式。	Select the page for your current mode. Draw history starts on connection. Wait for draws and autosave to finish before changing G. Add or equip dungeon gear offline.	モードに応じたページを選びます。ガチャ記録は接続後に開始します。Gの変更は抽選・自動保存終了後に行ってください。迷宮の装備追加と変更はオフライン専用です。
+重新进入游戏菜单检查	重新進入遊戲選單檢查	Reopen the menu to verify	メニューを開き直して確認
+确认写入后，关闭并重新打开对应菜单。若结果符合预期，可在游戏中另存到空槽。断开连接不会撤销已写入的修改。	確認寫入后，關閉并重新打開對應選單。若結果符合預期，可在遊戲中另存到空槽。斷開連線不會撤銷已寫入的修改。	Reopen the relevant menu after applying. If the result looks right, save to an empty slot in the game. Disconnecting keeps applied edits.	適用後に該当メニューを開き直し、問題なければ空き枠にセーブしてください。切断しても適用済みの変更は残ります。
+仅支持已核对的游戏程序版本。版本、模式对象或队伍数据不一致时会停止操作。	僅支持已核對的遊戲程式版本。版本、模式對象或隊伍資料不一致時會停止操作。	Only the verified game build is supported. A mismatched version, scene or party stops the operation.	確認済みのゲームバージョンのみ対応します。バージョン、場面、編成が異なると中止します。
+已备份磁盘文件	已備份磁盤檔案	Original file backed up	ファイルをバックアップしました
+存档已在外部变化，请先重新读取。	存檔已在外部變化，請先重新讀取。	The save changed outside Studio. Refresh first.	セーブが外部で変更されました。再読み込みしてください。
+这个备份与当前文件完全一致，无需恢复。	這個備份與當前檔案完全一致，無需恢復。	Backup already matches the current file. No restore needed.	現在のファイルと同一のため復元不要です。
+当前磁盘文件	當前磁盤檔案	Current file	現在のファイル
+无法正常解析	無法正常解析	Cannot parse	解析できません
+备份  ·\s\s	備份  ·\s\s	Backup ·\s\s	バックアップ ·\s\s
+请退出游戏再恢复。	請退出遊戲再恢復。	Close the game before restoring.	ゲームを終了してから復元してください。
+将恢复整个槽位，包括主线进度。恢复前会保留当前文件。	將恢復整個槽位，包括主線進度。恢復前會保留當前檔案。	Restores the entire slot, including story progress. The current file will be backed up first.\s	本編の進度を含むスロット全体を復元します。現在のファイルは先に保存します。
+未写入的草稿将被丢弃。	未寫入的草稿將被丟棄。	Unsaved edits will be discarded.	未保存の変更は破棄されます。
+确认恢复	確認恢復	Restore slot	復元を確定
+备份已变化，请重试。	備份已變化，請重試。	Backup has changed. Try again.	バックアップが変更されました。やり直してください。
+恢复成功，已核对文件内容	恢復成功，已核對檔案內容	Restore verified	復元し、内容を照合しました
+恢复\s	恢復\s	Restore\s	復元\s
+按存档路径分组   ·   自动备份和手动备份保存在 Steam 云目录之外	按存檔路徑分組   ·   自動備份和手動備份保存在 Steam 云目錄之外	Grouped by save path   ·   Backups are kept outside Steam Cloud	セーブパス別   ·   バックアップは Steam クラウドの外に保存します
+请先断开实时连接	請先斷開即時連線	Disconnect first	先に接続を解除
+备份与恢复仅操作磁盘上的存档。	備份與還原僅操作磁盤上的存檔。	Backups and restores work on local save files only.	バックアップと復元はローカルのセーブファイルのみが対象です。
+返回离线存档	返回離線存檔	Return to offline mode	オフラインに戻る
+打开备份目录	打開備份目錄	Open backup folder	バックアップ先を開く
+请先打开一份存档。	請先打開一份存檔。	Open a save file first.	先にセーブを開いてください。
+立即备份	立即備份	Back up now	今すぐ保存
+只备份当前磁盘文件，不包含草稿	只備份當前磁盤檔案，不包含草稿	Backs up the disk file only. Pending edits are excluded.	現在のファイルのみ保存します。下書きは含まれません。
+磁盘文件	磁盤檔案	On disk	ディスク上
+文件异常，可选择有效备份进行恢复。	檔案異常，可選擇有效備份進行恢復。	File issue detected. Select a valid backup to restore.	ファイルに問題があります。有効なバックアップを選び復元してください。
+备份历史  ·\s\s	備份歷史  ·\s\s	Backup history ·\s\s	バックアップ履歴 ·\s\s
+还没有备份。写回原档前会自动创建，也可以点击「立即备份」。	還沒有備份。寫回原檔前會自動創建，也可以點擊「立即備份」。	No backups yet. One will be created before saving. You can also select Back up now.	バックアップはまだありません。上書き時に自動作成します。「今すぐ保存」も利用できます。
+预览恢复	預覽恢復	Review restore	復元の確認
+备份保存磁盘上的原文件，不包含尚未写入的草稿。恢复会覆盖整个槽位，操作前请退出游戏并等待 Steam 同步。	備份保存磁盤上的原檔案，不包含尚未寫入的草稿。恢復會覆蓋整個槽位，操作前請退出遊戲并等待 Steam 同步。	Backups include the original file on disk without drafts. Restoring replaces the entire slot. Close the game and wait for Steam sync first.	元のファイルのみを保存し下書きは含めません。復元はスロット全体を上書きします。事前にゲームを終了し Steam 同期を待ってください。
+正在重试	正在重試	Retrying	再試行中
+上次读取  ·\s\s	上次讀取  ·\s\s	Last read ·\s\s	前回読込 ·\s\s
+\s\s/  正在等待游戏数据	\s\s/  正在等待遊戲資料	\s\s/ Waiting for data	\s\s/ データ待機中
+\s\s/  数据已过期，暂停应用	\s\s/  資料已過期，暫停應用	\s\s/ Stale data, edits blocked	\s\s/ 古いデータのため適用停止
+原游戏已退出。新游戏读档后按 F5 重新连接。	原遊戲已退出。新遊戲讀檔后按 F5 重新連線。	Game closed. Load a save in the new game and press F5 to reconnect.	ゲームは終了しました。再起動してロード後、F5 で再接続してください。
+抽卡 ·\s	抽卡 ·\s	Draw ·\s	ガチャ ·\s
+实时出战队伍 ·\s	即時出戰隊伍 ·\s	Active party ·\s	出撃中 ·\s
+共用数据 · 未检测到出战队伍	共用資料 · 未檢測到出戰隊伍	Shared data · No active party	共通データ · 出撃中の隊員なし
+已重新连接 ·\s	已重新連線 ·\s	Reconnected ·\s	再接続 ·\s
+已同步 ·\s	已同步 ·\s	Synced ·\s	同期 ·\s
+游戏数据已变化。保留的草稿未应用，请核对后按 F5。	遊戲資料已變化。保留的草稿未應用，請核對后按 F5。	Game data changed. Draft retained and not applied. Check it and press F5.	ゲームが変化したため下書きを保持し、適用を停止しました。確認後 F5 を押してください。
+\s\s·  当前数据一致，正在自动核对。	\s\s·  當前資料一致，正在自動核對。	\s\s· Data matches. Auto-checking.	\s\s· データ一致。自動確認中です。
+立即恢复原速，保留角色编辑草稿	立即恢復原速，保留角色編輯草稿	Restore normal speed now and keep pending edits	下書きを保持してすぐに等速に戻す
+倍速已关闭，本次操作后保持 1×	倍速已關閉，本次操作后保持 1×	Speed disabled. This action will leave the game at 1×.	倍速はオフです。操作後も1×を維持します
+\s\s·  恢复原速	\s\s·  恢復原速	\s\s· Normal speed	\s\s· 等速
+计时连接已断开。	計時連線已斷開。	Timing connection lost.	計時接続が切れました。
+游戏倍速已停止	遊戲倍速已停止	Speed control stopped	倍速を停止しました
+写入时会暂停本窗口的倍速。	寫入時會暫停本視窗的倍速。	Speed will pause during the write.\s	書き込み中はこのウィンドウの倍速を停止します。
+另一个工坊窗口正在控制倍速，请先在原窗口恢复 1×。	另一個工坊視窗正在控制倍速，請先在原視窗恢復 1×。	Another Studio window controls game speed. Restore 1× there first.	別の工房ウィンドウで倍速を使用中です。先にそちらで1×に戻してください。
+本次核对成功后恢复\s	本次核對成功后恢復\s	After verification, resume\s	検証成功後に復帰\s
+\s倍速	\s倍速	\sspeed	\s倍速
+仅对本次操作生效。取消勾选后，完成操作时保持 1×。	僅對本次操作生效。取消勾選后，完成操作時保持 1×。	This applies once. Uncheck to stay at 1× when done.	今回のみの設定です。チェックを外すと完了後も1×のままです。
+\s倍速已关闭，请先核对游戏状态。	\s倍速已關閉，請先核對遊戲狀態。	\sSpeed disabled. Check the game state.	\s倍速を停止しました。ゲームの状態を確認してください。
+计时连接已变化或帧计数已重置。	計時連線已變化或幀計數已重置。	The timer changed or the frame counter reset.	計時接続が変わったかフレーム数がリセットされました。
+倍速未恢复	倍速未恢復	Speed not resumed	倍速に戻せません
+已恢复\s	已恢復\s	Restored\s	復帰しました\s
+已恢复原速 1×	已恢復原速 1×	Normal speed restored (1×)	等速 1× に戻しました
+\s请在画面稳定后手动启用倍速。	\s請在畫面穩定后手動啟用倍速。	\sEnable speed manually once the scene is stable.	\s画面が安定してから手動で倍速を有効にしてください。
+已应用到游戏	已應用到遊戲	Applied to game	ゲームに適用済み
+未启用	未啟用	Off	オフ
+另一个工坊窗口正在控制倍速。请先在左下角显示「恢复原速」的窗口关闭倍速，再在这里启用。	另一個工坊視窗正在控制倍速。請先在左下角顯示「恢復原速」的視窗關閉倍速，再在這里啟用。	Another window controls game speed. Choose Normal speed in the other window before enabling it here.	別のウィンドウで倍速を使用中です。先にそちらの左下にある「等速に戻す」を押してください。
+实测速度低于目标，可能受显卡负载、垂直同步或当前场景限制。	實測速度低于目標，可能受顯卡負載、垂直同步或當前場景限制。	Actual speed is below target. GPU load, VSync or the current scene may limit speed.	実測が目標を下回っています。GPU負荷、垂直同期、場面による制限が考えられます。
+读取游戏计时后显示实际速度。	讀取遊戲計時后顯示實際速度。	Read the game timer to see actual speed.	計時接続後に実測速度を表示します。
+正在调速。返回游戏即可生效，切换到其他页面也会继续运行。	正在調速。返回遊戲即可生效，切換到其他頁面也會繼續運行。	Speed control active. Return to the game. Switching pages keeps it running.	倍速を調整中です。ゲームに戻ると反映され、ページ移動後も継続します。
+仅在读取计时。点击启用后才会调整游戏速度。	僅在讀取計時。點擊啟用后才會調整遊戲速度。	Reading only. Speed changes when you enable control.	計測のみです。有効にすると速度が変わります。
+目标\s\s	目標\s\s	Target\s\s	目標\s\s
+\s\s\s·   约\s	\s\s\s·   約\s	\s\s\s· Approx.\s	\s\s\s· 約\s
+\s帧/秒	\s幀/秒	\sfps	\sフレーム/秒
+加速中	加速中	Active	加速中
+切换至\s	切換至\s	Switch to\s	切り替え\s
+启用倍速	啟用倍速	Enable	倍速を有効化
+快捷键不可用	快捷鍵不可用	Hotkey unavailable	ショートカットが使えません
+Alt + F8 已被其他程序占用或系统拒绝了注册。仍可使用倍速页按钮。	Alt + F8 已被其他程式占用或系統拒絕了注冊。仍可使用倍速頁按鈕。	Alt + F8 is in use or unavailable. Use the speed controls on this page.	Alt + F8 は使用中か登録できません。画面のボタンをご利用ください。
+Steam 2186010   /   只调整游戏运行速度，存档保持不变	Steam 2186010   /   只調整遊戲運行速度，存檔保持不變	Steam 2186010   /   Speed control leaves your save intact	Steam 2186010   /   実行速度だけを調整し、セーブは変更しません
+已连接 · PID\s	已連線 · PID\s	Connected · PID\s	接続中 · PID\s
+断开计时	斷開計時	Disconnect timer	計時を切断
+本窗口已断开计时。	本視窗已斷開計時。	Timer disconnected in this window.	このウィンドウの計時を切断しました。
+读取游戏帧率	讀取遊戲幀率	Read frame rate	フレーム計測
+本窗口设定	本視窗設定	Target setting	設定倍率
+1× 为游戏原速	1× 為遊戲原速	1× is normal speed	1× は等速
+实测倍率	實測倍率	Measured rate	実測倍率
+按每秒 60 个逻辑帧估算	按每秒 60 個邏輯幀估算	Based on 60 logic frames/s	毎秒60論理フレームで推定
+逻辑帧 / 秒	邏輯幀 / 秒	Logic frames/s	論理フレーム/秒
+每 0.5 秒更新	每 0.5 秒更新	Updates every 0.5 s	0.5秒ごとに更新
+恢复 1×	恢復 1×	Restore 1×	1×に戻す
+Alt + F8 切换倍速与原速	Alt + F8 切換倍速與原速	Alt + F8 toggles speed	Alt + F8 で倍速と等速を切り替え
+可选全局快捷键，仅在游戏或工坊位于前台时响应。断开或退出后释放。	可選全局快捷鍵，僅在遊戲或工坊位于前臺時響應。斷開或退出后釋放。	Optional hotkey active while Studio or the game is in front. Released on disconnect or exit.	工房かゲームが前面にあるときのみ反応します。切断・終了時に解除します。
+修改或回退成功后恢复倍速	修改或回復成功后恢復倍速	Resume speed after a verified edit or revert	変更・取り消しの成功後に倍速を再開
+仅在操作前已开启倍速时恢复。可在确认窗口单独取消，本设置只对当前窗口有效。	僅在操作前已開啟倍速時恢復。可在確認視窗單獨取消，本設定只對當前視窗有效。	Resumes only if speed was active before the edit. You can override it at confirmation. This setting lasts for this window only.	操作前に倍速だった場合だけ復帰します。確認画面で個別に解除できます。設定はこのウィンドウでのみ有効です。
+选择倍率	選擇倍率	Choose speed	倍率を選択
+启动游戏后点「读取游戏帧率」。可以直接使用倍速，无需打开存档。	啟動遊戲后點「讀取遊戲幀率」。可以直接使用倍速，無需打開存檔。	Start the game and click Read frame rate. You can use speed control without opening a save.	ゲーム起動後に「フレーム計測」を押します。セーブを開かなくても利用できます。
+建议从 1.5× 开始。即时操作和动画也会加快，遇到判定、过场或保存时先恢复 1×。断开计时或关闭工坊会停止加速。	建議從 1.5× 開始。即時操作和動畫也會加快，遇到判定、過場或保存時先恢復 1×。斷開計時或關閉工坊會停止加速。	Start at 1.5×. Inputs and animations speed up too. Use 1× for timing challenges, cutscenes or saving. Disconnect the timer or close Studio to stop.	まずは1.5×がお勧めです。入力判定や演出も速くなります。判定・ムービー・保存時は1×に戻してください。計時切断か工房の終了で停止します。
+操作未能完成。请检查输入和数据源。\n\n	操作未能完成。請檢查輸入和資料源。\n\n	Action failed. Check the input and data source.\n\n	操作に失敗しました。入力とデータを確認してください。\n\n
+V3 育成工坊	V3 育成工坊	V3 Studio	V3 育成工房
+V3 育成工坊 · 启动失败	V3 育成工坊 · 啟動失敗	V3 Studio · Startup failed	V3 育成工房 · 起動失敗
+运动	運動	Sports	スポーツ
+智力	智力	Intellect	知力
+综艺	綜藝	Variety	バラエティ
+发言力	發言力	Influence	発言力
+集中力	集中力	Focus	集中力
+臂力	臂力	Strength	腕力
+体力	體力	Defense	体力
+耐力	耐力	Fortitude	忍耐
+敏捷	敏捷	Agility	素早さ
+幸运	幸運	Luck	幸運
+全部	全部	All	すべて
+红色碎片	紅色碎片	Red fragments	赤のカケラ
+蓝色碎片	藍色碎片	Blue fragments	青のカケラ
+绿色碎片	綠色碎片	Green fragments	緑のカケラ
+0 进	0 進	Move 0	0進む
+1 进	1 進	Move 1	1進む
+2 进	2 進	Move 2	2進む
+3 进	3 進	Move 3	3進む
+4 进	4 進	Move 4	4進む
+5 进	5 進	Move 5	5進む
+6 进	6 進	Move 6	6進む
+倍进	倍進	Double Move	倍進む
+希望	希望	Hope	希望
+邂逅	邂逅	Encounter	出会い
+告别	告別	Farewell	別れ
+跳高	跳高	High Jump	ジャンプ
+换线	換線	Switch Course	コース変更
+直进	直進	Straight	直進
+成功	成功	Success	成功
+双倍	雙倍	Double	倍増
+暴击输出	暴擊輸出	Critical hits	会心攻撃
+冰系群攻	冰系群攻	Ice AoE	氷全体攻撃
+团队治疗	團隊治療	Party healing	全体回復
+防御支援	防御支援	Support	防御支援
+素材与 G	素材與 G	Materials & G	素材とG
+空位	空位	Empty	空き
+未知角色\s	未知角色\s	Unknown character\s	不明なキャラ\s
+未装备	未裝備	None	未装備
+物品\s	物品\s	Item\s	アイテム\s
+空	空	Empty	なし
+空技能栏	空技能欄	Empty skill slot	空きスキル枠
+内置数据表无效。	內置資料表無效。	Invalid built-in catalog.	内蔵データが無効です。
+内置数据不完整。	內置資料不完整。	Incomplete built-in catalog.	内蔵データが不足しています。
+请先打开可编辑的存档。	請先打開可編輯的存檔。	Open an editable save first.	先に編集可能なセーブを開いてください。
+字段长度不一致。	字段長度不一致。	Field lengths differ.	項目の長さが一致しません。
+编辑源不一致。	編輯源不一致。	Edit sources do not match.	編集元が異なります。
+拒绝修改未确认字段 0x	拒絕修改未確認字段 0x	Blocked an unverified field at 0x	未確認項目をブロック 0x
+新建育成栏	新建育成欄	New graduate slot	新規育成枠
+当前发言力	當前發言力	Current Influence	現在の発言力
+当前集中力	當前集中力	Current Focus	現在の集中力
+\s/ 钱包\s	\s/ 錢包\s	\s/ Wallet\s	\s/ 財布\s
+\s/ 显示\s	\s/ 顯示\s	\s/ Display\s	\s/ 表示\s
+抽卡	抽卡	Draw	ガチャ
+迷宫	迷宮	Dungeon	迷宮
+毕业 ·\s	畢業 ·\s	Graduate ·\s	卒業 ·\s
+迷宫编队	迷宮編隊	Party formation	迷宮編成
+\s位	\s位	\sposition	\s番
+队伍同步	隊伍同步	Party sync	編成同期
+\s位 ·\s	\s位 ·\s	\sposition ·\s	\s番 ·\s
+原队员数据	原隊員資料	Previous party data	変更前の隊員
+随角色更新	隨角色更新	Follows graduate	育成記録と同期
+育成 ·\s	育成 ·\s	Board ·\s	育成 ·\s
+（效果为	（效果為	(effect:\s	（効果は
+育成手牌	育成手牌	Board cards	育成手札
+手牌\s	手牌\s	Card\s	手札\s
+\s· 修复效果	\s· 修復效果	\s· Repair effect	\s· 効果修復
+育成	育成	Development	育成
+月份	月份	Month	月
+卡片	卡片	Cards	カード
+\s学年 ·\s	\s學年 ·\s	\syear ·\s	\s年目 ·\s
+\s月	\s月	\smonth	\s月
+文件长度不符。请选择 Steam 电脑版 279,528 字节的正式版存档。	檔案長度不符。請選擇 Steam 電腦版 279,528 字節的正式版存檔。	Select a retail Steam PC save of exactly 279,528 bytes.	Steam PC 製品版の279,528バイトのセーブを選んでください。
+\s应在\s	\s應在\s	\smust be between\s	\sは\s
+\s到\s	\s到\s	\sand\s	\sから\s
+\s之间。	\s之間。	\sinclusive.	\sの範囲で入力してください。
+未识别为《新枪弹辩驳 V3》正式版存档，已停止。	未識別為《新槍彈辯駁 V3》正式版存檔，已停止。	Not a recognized retail Danganronpa V3 save. Operation stopped.	ニューダンガンロンパV3製品版のセーブを認識できず、中止しました。
+存档日期格式不匹配，已停止。	存檔日期格式不匹配，已停止。	Invalid save date. Operation stopped.	セーブ日時が不正なため中止しました。
+物品栏结构不完整，已停止。	物品欄結構不完整，已停止。	Incomplete inventory. Operation stopped.	所持品の構造が不完全なため中止しました。
+此槽没有可用的本篇或育成记录。	此槽沒有可用的本篇或育成記錄。	No usable story or development record in this slot.	本編または育成の有効な記録がありません。
+钱包 G	錢包 G	Wallet G	財布のG
+抽卡显示 G	抽卡顯示 G	Displayed G	表示中のG
+最深层记录	最深層記錄	Best floor	最深階
+库存序号	庫存序號	Inventory ID	在庫番号
+存档的物品栏容量不符。	存檔的物品欄容量不符。	Incorrect inventory capacity.	所持枠の容量が一致しません。
+物品栏数量	物品欄數量	Inventory size	所持品数
+育成角色与保存栏位不匹配，已停止。	育成角色與保存欄位不匹配，已停止。	Graduate and slot do not match. Operation stopped.	育成キャラと保存枠が一致しないため中止しました。
+无法识别队员的育成栏位。	無法識別隊員的育成欄位。	Cannot identify this member's graduate slot.	隊員の育成枠を特定できません。
+育成列表标识不符。	育成列表標識不符。	Invalid roster marker.	育成リストの識別子が一致しません。
+角色属性格式异常。	角色屬性格式異常。	Unexpected character stat format.	キャラ能力値の形式が不正です。
+技能编号	技能編號	Skill ID	スキル番号
+\s· 本局	\s· 本局	\s· Board	\s· 今回
+没有有效的角色记录。	沒有有效的角色記錄。	No valid character record.	有効なキャラデータがありません。
+空栏位不能直接编辑。	空欄位不能直接編輯。	Empty slots cannot be edited directly.	空き枠は直接編集できません。
+请先回到选择抽卡次数的菜单，等抽卡和保存结束。	請先回到選擇抽卡次數的選單，等抽卡和保存結束。	Return to the draw selector and wait for the draw and save to finish.	回数選択に戻り、抽選と保存の終了を待ってください。
+卡片种类	卡片種類	Card type	カード種類
+只能使用 5 个以内的可学习技能。	只能使用 5 個以內的可學習技能。	Choose up to five learnable skills.	習得できるスキルを5つまで選んでください。
+同一种技能只能装备一次。	同一種技能只能裝備一次。	Each skill type can be equipped only once.	同じ種類のスキルは1つまでです。
+未检测到育成中的角色。	未檢測到育成中的角色。	No student in development found.	育成中のキャラが見つかりません。
+颜色	顏色	Color	色
+才能碎片	才能碎片	Talent fragments	才能のカケラ
+只允许在本学年内调整月份，以免跨过考试。	只允許在本學年內調整月份，以免跨過考試。	Stay within the school year to avoid skipping an exam.	試験を飛ばさないよう同じ学年内のみ変更できます。
+只能在已初始化的离线存档中添加角色。	只能在已初始化的離線存檔中添加角色。	Add graduates only in an initialized offline save.	初期化済みのオフラインセーブでのみ作成できます。
+栏位	欄位	Slot	枠
+这个育成栏位并非原始空栏，已停止添加。	這個育成欄位并非原始空欄，已停止添加。	This slot is not pristine. No character was added.	元の空き枠ではないため追加を中止しました。
+迷宫中已有该栏位的记录。	迷宮中已有該欄位的記錄。	A dungeon record for that slot already exists.	迷宮にこの枠の記録があります。
+类别	類別	Category	カテゴリ
+请使用离线模式新增物品。	請使用離線模式新增物品。	Use offline mode to add items.	追加はオフラインで行ってください。
+发现非标准库存编号。已停止新增，不会覆盖物品。	發現非標準庫存編號。已停止新增，不會覆蓋物品。	Unexpected inventory IDs. No items added or overwritten.	不規則な在庫番号のため、追加も上書きもしません。
+同一素材存在多个记录，已停止新增。	同一素材存在多個記錄，已停止新增。	Duplicate material records. No items added.	素材記録が重複しているため追加しません。
+栏已满，最多 300 项。	欄已滿，最多 300 項。	is full. Limit 300.	枠が満杯です。上限は300です。
+目标物品栏不是空栏，已停止添加。	目標物品欄不是空欄，已停止添加。	Target inventory slot is occupied. Operation stopped.	対象の所持枠が使用中のため中止しました。
+库存编号超出范围。	庫存編號超出范圍。	Inventory ID out of range.	在庫番号が範囲外です。
+未知素材。	未知素材。	Unknown material.	不明な素材です。
+无法识别此装备。	無法識別此裝備。	Unrecognized equipment.	装備を認識できません。
+件数	件數	Pieces	個数
+套数	套數	Sets	セット数
+装备编号无效。	裝備編號無效。	Invalid gear ID.	装備番号が無効です。
+只能在离线模式为已育成角色换装。	只能在離線模式為已育成角色換裝。	Only graduates in an offline save can change gear.	オフラインの育成済みキャラのみ装備を変更できます。
+装备部位	裝備部位	Equipment slot	装備部位
+此队员无法匹配育成记录。	此隊員無法匹配育成記錄。	No matching graduate for this party member.	隊員に一致する育成記録がありません。
+目标装备已经被占用或找不到对应记录。	目標裝備已經被占用或找不到對應記錄。	The requested gear is already in use or missing.	指定した装備は使用中か見つかりません。
+原有装备的归属不一致，请先在游戏中卸下它。	原有裝備的歸屬不一致，請先在遊戲中卸下它。	Ownership mismatch. Unequip the item in the game first.	所有者が一致しません。先にゲームで装備を外してください。
+队伍和角色库装备不同，请在游戏中重新编队。	隊伍和角色庫裝備不同，請在遊戲中重新編隊。	Party and graduate gear differ. Rebuild the party in the game.	編成と育成記録で装備が異なります。ゲーム内で再編成してください。
+队员和角色库不完全一致，请先在游戏的据点中重新编队并保存。	隊員和角色庫不完全一致，請先在遊戲的據點中重新編隊并保存。	Party members differ from their graduates. Rebuild the party at the base and save first.	隊員と育成記録が異なります。ゲーム内の拠点で再編成して保存してください。
+只能用已育成角色替换现有队员。	只能用已育成角色替換現有隊員。	Only graduates can replace party members.	既存の隊員は育成済みキャラとのみ交代できます。
+同一人物只能选择一个育成栏位上场。	同一人物只能選擇一個育成欄位上場。	Only one slot of each character can deploy.	同一人物の出撃は1枠までです。
+备齐配方只能在离线模式使用。	備齊配方只能在離線模式使用。	Prepare ingredients in offline mode only.	材料の補充はオフライン専用です。
+这件装备没有可用的配方。	這件裝備沒有可用的配方。	No usable recipe for this gear.	この装備に有効なレシピがありません。
+制作份数	制作份數	Craft quantity	作成数
+手牌效果	手牌效果	Card effect	手札効果
+手牌位置	手牌位置	Card position	手札位置
+手牌尚未就绪。请停在掷骰菜单后重新读取。	手牌尚未就緒。請停在擲骰選單后重新讀取。	Hand not ready. Refresh at the dice menu.	手札の準備中です。サイコロメニューで再読み込みしてください。
+手牌	手牌	Hand	手札
+当前没有可用空位。最多持有 5 张手牌，满手时可直接换牌。	當前沒有可用空位。最多持有 5 張手牌，滿手時可直接換牌。	No open slot. Your hand holds five cards. Replace one when full.	空き枠がありません。手札は5枚までです。満杯の場合は交換できます。
+请选择可替换的手牌。	請選擇可替換的手牌。	Choose a card you can replace.	交換可能なカードを選択してください。
+请先读取正在育成的手牌。	請先讀取正在育成的手牌。	Read the current board hand first.	先に育成中の手札を読み込んでください。
+长刀  ·  主攻臂力	長刀  ·  主攻臂力	Sword · Strength	刀 · 腕力
+黑客枪  ·  主攻智力	黑客槍  ·  主攻智力	Hacker Gun · Intellect	ハッキング銃 · 知力
+长杖  ·  主攻耐力	長杖  ·  主攻耐力	Staff · Fortitude	杖 · 忍耐
+盾牌  ·  主攻体力	盾牌  ·  主攻體力	Shield · Defense	盾 · 体力
+装备套装	裝備套裝	Equipment set	装備セット
+仅能给离线存档中的已育成角色配装。	僅能給離線存檔中的已育成角色配裝。	Only offline graduates can use gear sets.	オフライン保存済みの育成キャラのみ装備できます。
+原装备的归属不一致，已停止。	原裝備的歸屬不一致，已停止。	Existing gear ownership mismatch. Operation stopped.	元の装備者が一致しないため中止しました。
+没有空闲的	沒有空閑的	No free\s	空きなし ·\s
+，操作已取消。	，操作已取消。	. Operation canceled.	。操作を中止しました。
+简单	簡單	Easy	やさしい
+普通	普通	Normal	ふつう
+困难	困難	Hard	むずかしい
+内置本篇数据表缺失。	內置本篇資料表缺失。	Built-in story data is missing.	本編の内蔵データがありません。
+数值超出范围。	數值超出范圍。	Value out of range.	範囲外の値です。
+存档摘要没有足够空间更新徽章数。	存檔摘要沒有足夠空間更新徽章數。	Not enough space in the save summary for the new Monocoin amount.	セーブの概要欄に新しいメダル数を書く空きがありません。
+难度类型无效。	難度類型無效。	Invalid difficulty type.	難易度の種類が無効です。
+难度	難度	Difficulty	難易度
+原好感度	原好感度	Original affection	元の好感度
+好感度	好感度	Affection	好感度
+交流对象	交流對象	Bond partner	交流相手
+原羁绊阶段	原羈絆階段	Original bond stage	元の絆段階
+礼物顺序异常，已阻止修改。	禮物順序異常，已阻止修改。	Invalid present order. Editing blocked.	贈り物の順番が不正なため変更を停止しました。
+仅支持普通礼物及指定消耗品。	僅支持普通禮物及指定消耗品。	Only regular gifts and supported supplies are editable.	通常の贈り物と指定消耗品のみ対応します。
+物品数量	物品數量	Item count	アイテム数
+原物品数量	原物品數量	Original quantity	元の所持数
+没有可编辑的本篇记录。	沒有可編輯的本篇記錄。	No editable story data.	編集できる本編データがありません。
+本篇数据含未确认字段，已停止。	本篇資料含未確認字段，已停止。	Unverified story field. Operation stopped.	本編に未確認の項目があるため中止しました。
+红鲑鱼 · 好感度	紅鮭魚 · 好感度	Salmon · Affection	紅鮭団 · 好感度
+赤松篇 · 羁绊	赤松篇 · 羈絆	Kaede · Bond	赤松編 · 絆
+最原篇 · 羁绊	最原篇 · 羈絆	Shuichi · Bond	最原編 · 絆
+未习得	未習得	Unlearned	未習得
+\s· 未列出	\s· 未列出	\s· Unlisted	\s· 未掲載
+红鲑鱼	紅鮭魚	Salmon	紅鮭団
+礼物	禮物	Present	贈り物
+无法核对这一批抽卡记录。	無法核對這一批抽卡記錄。	Could not verify this batch.	この抽選記録を照合できません。
+无法读取本地记录。	無法讀取本地記錄。	Unable to read local history.\s	ローカル履歴を読み込めません。
+部分记录仅保留在内存中。	部分記錄僅保留在記憶體中。	Some records are only in memory.\s	メモリだけに残っている記録があります。
+记录文件为链接，已停止。	記錄檔案為連結，已停止。	History file is a link. Operation stopped.	履歴がリンクのため中止しました。
+请选择 CSV 文件。	請選擇 CSV 檔案。	Select a CSV file.	CSV ファイルを選択してください。
+时间	時間	Time	日時
+批次	批次	Batch	抽選ID
+入口	入口	Mode	モード
+方式	方式	Draw type	方式
+序号	序號	Position	順番
+本批花费	本批花費	Batch cost	抽選消費
+剩余	剩余	Balance	残高
+本批折算素材	本批折算素材	Batch materials	変換素材
+槽位\s	槽位\s	Slot\s	スロット\s
+格式异常	格式異常	Invalid file	形式異常
+\s名已育成	\s名已育成	\sgraduates	\s人育成済み
+暂无育成记录	暫無育成記錄	No development records	育成記録なし
+不支持体验版存档。	不支持體驗版存檔。	Demo saves are unsupported.	体験版のセーブは非対応です。
+文件长度不符，请选择原版 Steam 存档。	檔案長度不符，請選擇原版 Steam 存檔。	Invalid size. Select an original Steam save.	サイズが異なります。Steam 製品版のセーブを選んでください。
+写入前自动备份	寫入前自動備份	Automatic · Before writing	自動 · 書き込み前
+恢复前自动备份	恢復前自動備份	Automatic · Before restore	自動 · 復元前
+连接游戏前备份	連線遊戲前備份	Before connection	接続前
+手动备份	手動備份	Manual backup	手動
+所选备份不属于当前槽位。	所選備份不屬于當前槽位。	This backup belongs to a different slot.	現在のスロットのバックアップではありません。
+备份校验失败，文件可能已被其他程序修改。	備份校驗失敗，檔案可能已被其他程式修改。	Backup verification failed. The file may have changed.	バックアップの照合に失敗しました。外部で変更された可能性があります。
+写入后的文件校验失败。	寫入后的檔案校驗失敗。	The written file did not pass verification.	書き込み後の照合に失敗しました。
+内存快照不是完整存档。	記憶體快照不是完整存檔。	A memory snapshot is not a complete save.	メモリのスナップショットは完全なセーブではありません。
+导出文件已存在，请使用新文件名。	導出檔案已存在，請使用新檔案名。	File already exists. Choose a different name.	ファイルが既に存在します。別の名前を使用してください。
+请用 .dat 文件名。	請用 .dat 檔案名。	Use a .dat file name.	.dat ファイル名を指定してください。
+请将副本导出到 Steam 云存档目录以外的文件夹。	請將副本導出到 Steam 云存檔目錄以外的資料夾。	Export outside the Steam Cloud save folder.	Steam クラウドのセーブフォルダー外に出力してください。
+实时模式不能写入文件。	即時模式不能寫入檔案。	Live mode cannot write save files.	リアルタイム接続中はセーブファイルに書き込めません。
+没有需要写入的改动。	沒有需要寫入的改動。	No edits to write.	書き込む変更がありません。
+当前文件大小异常，已拦截恢复。可以在备份目录中查看原存档。	當前檔案大小異常，已攔截恢復。可以在備份目錄中查看原存檔。	Unusual file size. Restore blocked. Check the original in the backup folder.	ファイルサイズが異常なため復元を中止しました。バックアップ先で元のファイルを確認してください。
+请先退出游戏，等 Steam 云同步完成后再写入或恢复。	請先退出遊戲，等 Steam 云同步完成后再寫入或恢復。	Close the game and wait for Steam Cloud sync before saving or restoring.	ゲームを終了し Steam クラウドの同期完了後に保存・復元してください。
+目标为只读或链接文件，已停止写入。	目標為唯讀或連結檔案，已停止寫入。	Target is read only or a link. Writing stopped.	対象が読取専用かリンクのため書き込みを中止しました。
+原文件写入只支持 .dat。	原檔案寫入只支持 .dat。	Only .dat saves can be overwritten.	上書きは .dat のみ対応します。
+源文件已经变化，请重新读取后再试。	源檔案已經變化，請重新讀取后再試。	Source changed. Refresh and try again.	元のファイルが変更されました。再読み込みしてください。
+所选内容与当前文件完全相同。	所選內容與當前檔案完全相同。	The selected content matches the current file.	選択した内容は現在のファイルと同一です。
+游戏已启动或文件被更新，已取消写入。	遊戲已啟動或檔案被更新，已取消寫入。	Game started or file changed. Write canceled.	ゲーム起動またはファイル更新のため書き込みを中止しました。
+文件在替换时发生变化，请检查存档目录与备份。	檔案在替換時發生變化，請檢查存檔目錄與備份。	File changed during replacement. Inspect the save folder and backups.	置換中にファイルが変わりました。セーブ先とバックアップを確認してください。
+替换后校验失败。原始文件已保存至\s	替換后校驗失敗。原始檔案已保存至\s	Verification failed after replacement. Original kept at\s	置換後の照合に失敗しました。元のファイルの保存先\s
+只能添加或替换可用手牌。	只能添加或替換可用手牌。	Only usable cards may be added or replaced.	使用可能な手札のみ追加・交換できます。
+当前手牌无法核对。	當前手牌無法核對。	Cannot verify the current hand.	現在の手札を確認できません。
+棋盘数据宽度不匹配。	棋盤資料寬度不匹配。	Board field size mismatch.	ボード項目の長さが一致しません。
+此字段不能在当前棋盘中修改。	此字段不能在當前棋盤中修改。	This field cannot be changed on this board.	このボードでは変更できない項目です。
+当前棋盘或角色已经切换，请按 F5 重新读取。	當前棋盤或角色已經切換，請按 F5 重新讀取。	Board or student changed. Press F5 to refresh.	ボードまたはキャラが変わりました。F5 で更新してください。
+手牌已变化，请停在掷骰菜单后按 F5 重新读取。	手牌已變化，請停在擲骰選單后按 F5 重新讀取。	Hand changed. At the dice menu, press F5 to refresh.	手札が変更されました。サイコロメニューで F5 を押してください。
+迷宫正在载入队伍或物品。请等迷宫菜单稳定，工坊会重新核对出战记录。	迷宮正在載入隊伍或物品。請等迷宮選單穩定，工坊會重新核對出戰記錄。	Loading the party or inventory. Studio will check again once the menu settles.	パーティーか所持品をロード中です。メニューが安定したら再確認します。
+迷宫场景、队员或物品已经切换，请在静止菜单按 F5 重新读取。	迷宮場景、隊員或物品已經切換，請在靜止選單按 F5 重新讀取。	Dungeon, party or items changed. Stop at a menu and press F5.	場面・隊員・所持品が変わりました。メニューで静止して F5 を押してください。
+迷宫字段长度不正确。	迷宮字段長度不正確。	Invalid dungeon field size.	迷宮項目の長さが不正です。
+该素材已不在当前仓库中。	該素材已不在當前倉庫中。	This material is no longer in storage.	この素材は既に倉庫にありません。
+无效的角色记录。	無效的角色記錄。	Invalid character record.	無効なキャラデータです。
+出战栏位已空。	出戰欄位已空。	The party slot is empty.	出撃枠が空です。
+无法在实时迷宫中修改此字段。	無法在即時迷宮中修改此字段。	Cannot edit this field in the live dungeon.	接続中の迷宮ではこの項目を変更できません。
+正在切换抽卡界面，暂时无法核对余额。请停在抽卡选择菜单。	正在切換抽卡介面，暫時無法核對余額。請停在抽卡選擇選單。	Draw menu changing. Wait at the draw selector to verify balances.	ガチャ画面の移行中です。回数選択画面で残高確認を待ってください。
+抽卡界面或余额已变化。请回到选择抽卡次数的菜单，按 F5 重新读取。	抽卡介面或余額已變化。請回到選擇抽卡次數的選單，按 F5 重新讀取。	Draw menu or balance changed. Return to the draw selector and press F5.	ガチャ画面または残高が変わりました。回数選択画面で F5 を押してください。
+本篇或红鲑鱼场景已经切换。请停在手册菜单，按 F5 重新读取。	本篇或紅鮭魚場景已經切換。請停在手冊選單，按 F5 重新讀取。	The story or Salmon scene changed. Open the handbook and press F5.	本編または紅鮭団の場面が変わりました。手帳画面で F5 を押してください。
+游戏数据已变化。请停在静止菜单，重新读取后再操作。	遊戲資料已變化。請停在靜止選單，重新讀取后再操作。	Game data changed. Wait at a stable menu and refresh first.	ゲームデータが変わりました。メニューで静止して再読み込みしてください。
+游戏正在载入或切换模式，暂时无法核对数据。请停在育成棋盘或迷宫菜单后重试。	遊戲正在載入或切換模式，暫時無法核對資料。請停在育成棋盤或迷宮選單后重試。	Loading or switching modes. Wait for a stable menu before retrying.	ロードまたはモード移行中です。メニューが安定してからやり直してください。
+游戏已重新载入数据，原来的连接已过期。请按 F5 重新读取。	遊戲已重新載入資料，原來的連線已過期。請按 F5 重新讀取。	Game data reloaded. This connection expired. Press F5.	ゲームデータが再読み込みされ、接続が失効しました。F5 で更新してください。
+无法访问游戏。请确认游戏正在运行，且与修改器的权限等级相同。系统错误\s	無法訪問遊戲。請確認遊戲正在運行，且與修改器的權限等級相同。系統錯誤\s	Cannot access the game. Check that it is running with the same privileges as Studio. System error\s	ゲームへのアクセスに失敗しました。起動中か、工房と同じ権限か確認してください。エラー\s
+不能完整读取游戏数据。请确认游戏仍在运行，重新连接。	不能完整讀取遊戲資料。請確認遊戲仍在運行，重新連線。	Incomplete memory read. Check the game is running and reconnect.	データを完全に読み取れません。ゲーム起動を確認し再接続してください。
+不是兼容的 Dangan3Win.exe 进程。	不是兼容的 Dangan3Win.exe 處理程序。	Not a compatible Dangan3Win.exe process.	対応する Dangan3Win.exe ではありません。
+游戏版本不匹配，实时连接已停用。当前仅支持已核对的 Steam 版 2186010，仍可使用兼容的离线存档。	遊戲版本不匹配，即時連線已停用。當前僅支持已核對的 Steam 版 2186010，仍可使用兼容的離線存檔。	Unsupported game build. Live editing requires Steam build 2186010. Compatible offline saves are still available.	ゲームのバージョンが異なります。接続は Steam 版 2186010 のみ対応です。互換性のあるセーブはオフラインで利用できます。
+实时模式需要 64 位系统。	即時模式需要 64 位系統。	Live mode requires a 64-bit system.	リアルタイム接続には64ビット環境が必要です。
+请先启动游戏，读取存档并停在静止菜单。	請先啟動遊戲，讀取存檔并停在靜止選單。	Launch the game, load a save and wait at a menu.	ゲームを起動し、セーブをロードしてメニューで待ってください。
+检测到多个游戏进程，请只保留一个实例。	檢測到多個遊戲處理程序，請只保留一個實例。	Multiple instances detected. Keep one game running.	複数起動を検出しました。1つだけにしてください。
+原来的游戏进程已退出，请断开再连接。	原來的遊戲處理程序已退出，請斷開再連線。	Original game exited. Disconnect and reconnect.	元のゲームが終了しました。一度切断して再接続してください。
+非法测试目标。	非法測試目標。	Invalid test target.	テスト対象が不正です。
+游戏进程已变化。	遊戲處理程序已變化。	Game process changed.	ゲームプロセスが変わりました。
+测试仅限独立测试子进程。	測試僅限獨立測試子處理程序。	Test connections require a separate test child process.	テストには専用の子プロセスが必要です。
+字段不在允许范围。	字段不在允許范圍。	Field outside the allowed range.	許可された範囲外の項目です。
+抽卡余额没有对应的实时对象。	抽卡余額沒有對應的即時對象。	No active draw balance found.	対応するガチャ残高がありません。
+没有可操作的实时棋盘，请重新读取。	沒有可操作的即時棋盤，請重新讀取。	No active board. Refresh first.	操作可能なボードがありません。再読み込みしてください。
+未连接当前迷宫队伍，已停止写入。	未連線當前迷宮隊伍，已停止寫入。	No connection to the active party. Writing stopped.	出撃中のパーティーに接続していないため書き込みを中止しました。
+写入长度无效。	寫入長度無效。	Invalid write size.	書き込み長が無効です。
+游戏中已持有 5 张手牌，请重新读取。	遊戲中已持有 5 張手牌，請重新讀取。	The hand already holds five cards. Refresh first.	手札は5枚です。再読み込みしてください。
+写入未完成，系统错误\s	寫入未完成，系統錯誤\s	Incomplete write. System error\s	書き込みが完了しませんでした。エラー\s
+实时连接需要游戏快照。	即時連線需要遊戲快照。	Live editing requires a game snapshot.	ゲームのスナップショットが必要です。
+没有待写入的数据。	沒有待寫入的資料。	No pending data.	変更がありません。
+当前连接内没有可回退的记录。	當前連線內沒有可回復的記錄。	No live edit is available to revert.	この接続で取り消せる操作はありません。
+模拟中断	模擬中斷	Simulated interruption	中断のシミュレーション
+\s无法确认完全回退，请勿保存，退出并重新读档。	\s無法確認完全回復，請勿保存，退出并重新讀檔。	\sFull rollback could not be verified. Exit without saving and reload your save.	\s完全な復元を確認できません。保存せずに終了し、再ロードしてください。
+\s已撤回本次写入，请刷新。	\s已撤回本次寫入，請重新整理。	\sThis write was rolled back. Refresh first.	\s今回の書き込みを元に戻しました。再読み込みしてください。
+请选择支持的游戏倍率。	請選擇支持的遊戲倍率。	Choose a supported speed.	対応する倍率を選んでください。
+未识别此版本的游戏计时器。已停止调速，请重新连接。	未識別此版本的遊戲計時器。已停止調速，請重新連線。	Timer not recognized. Speed control stopped. Reconnect.	計時情報を認識できないため倍速を停止しました。再接続してください。
+游戏进程或计时连接已变化。	遊戲處理程序或計時連線已變化。	Game process or timer changed.	ゲームまたは計時接続が変わりました。
+请先启动《新枪弹辩驳 V3》。	請先啟動《新槍彈辯駁 V3》。	Launch Danganronpa V3 first.	ニューダンガンロンパV3を起動してください。
+请保留一个游戏进程再连接。	請保留一個遊戲處理程序再連線。	Run a single game instance before connecting.	ゲームを1つだけ起動して接続してください。
+原游戏已退出，请重新连接。	原遊戲已退出，請重新連線。	Game exited. Reconnect.	ゲームが終了しました。再接続してください。
+仅限独立测试子进程。	僅限獨立測試子處理程序。	Separate test child processes only.	専用テスト子プロセスのみ対応します。
+倍速连接已断开。	倍速連線已斷開。	Speed control disconnected.	倍速接続が切れました。
+游戏计时暂停或刚切换场景，请在画面稳定后重试。	遊戲計時暫停或剛切換場景，請在畫面穩定后重試。	Game timer paused or scene changed. Retry when stable.	ゲーム停止中または場面切り替え直後です。安定してからやり直してください。
+同一游戏已有另一个倍速窗口。请先在原窗口恢复原速。	同一遊戲已有另一個倍速視窗。請先在原視窗恢復原速。	Another window controls speed. Restore normal speed there first.	別のウィンドウで倍速を使用中です。そちらで等速に戻してください。
+游戏计数器已重置，已停止倍速。	遊戲計數器已重置，已停止倍速。	Frame counter reset. Speed control stopped.	フレームカウンターのリセットにより倍速を停止しました。
+游戏已暂停超过 10 秒，倍速已关闭。	遊戲已暫停超過 10 秒，倍速已關閉。	Game paused for over 10 seconds. Speed control stopped.	10秒を超える一時停止を検出し倍速を停止しました。
+游戏帧计时调整失败，已停止倍速。	遊戲幀計時調整失敗，已停止倍速。	Frame timing adjustment failed. Speed control stopped.	フレーム調整に失敗したため倍速を停止しました。
+游戏帧计时回读异常，已停止倍速。	遊戲幀計時回讀異常，已停止倍速。	Unexpected frame timing readback. Speed control stopped.	フレームの読取値が異常なため倍速を停止しました。
+满好感	滿好感	Max affection	好感度MAX
+当前抽卡机	目前抽卡機	Current machine	現在のマシン
+抽卡机等级	抽卡機等級	Machine level	マシンレベル
+抽卡时的机器	抽卡時的機器	Machine at purchase	抽選時のマシン
+G 抽卡概率	G 抽卡機率	G draw odds	G抽選確率
+用券保底	用券保底	Ticket guarantee	チケット保証
+实抽	實抽	Observed	実績
+未记录抽卡机等级和概率	未記錄抽卡機等級和機率	Machine level and odds were not recorded	マシンレベルと確率の記録なし
+按最深记录推算	依最深紀錄推算	Estimated from deepest floor	最深到達階から推定
+等待抽卡机数据	等待抽卡機資料	Waiting for machine data	マシンのデータを待っています
+连接并进入抽卡菜单后显示实时等级和概率。	連接並進入抽卡選單後顯示即時等級和機率。	Connect and open the draw menu to view live odds and level.	接続して抽選メニューを開くと、現在のレベルと確率が表示されます。
+全部等级	全部等級	All levels	全レベル
+当前连接的是本篇或红鲑鱼。进入培育计划或绝望迷宫后，按 F5 读取对应数据。	目前連接的是本篇或紅鮭魚。進入培育計畫或絕望迷宮後，按 F5 讀取對應資料。	Connected to Story or Salmon mode. Enter the Development Plan or Despair Dungeon and press F5 to read that mode.	本編または紅鮭団に接続中です。育成計画または絶望のダンジョンに入ってから、F5で再読み込みしてください。
+另一窗口正在记录	另一個視窗正在記錄	Recording in another window	別のウィンドウで記録中
+请在记录窗口查看最新批次。该窗口暂停或断开后，此处会继续记录。	請在記錄視窗查看最新批次。該視窗暫停或中斷連線後，這裡會繼續記錄。	Check the recording window for new pulls. Recording here resumes when it pauses or disconnects.	最新の抽選は記録中のウィンドウでご確認ください。そちらの記録を一時停止するか切断すると、ここで記録を再開します。
+等待同步 G	等待同步 G	Waiting for G sync	Gの同期を待っています

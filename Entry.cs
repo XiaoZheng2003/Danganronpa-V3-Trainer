@@ -16,15 +16,14 @@ namespace V3Studio
         {
             try
             {
-                Thread.CurrentThread.CurrentCulture=CultureInfo.GetCultureInfo("zh-CN");
-                Thread.CurrentThread.CurrentUICulture=CultureInfo.GetCultureInfo("zh-CN");
+                Locale.Initialize();
                 var app=new Application {ShutdownMode=ShutdownMode.OnMainWindowClose};
 #if UITEST
                 return Shell.CheckUi(args);
 #else
                 app.DispatcherUnhandledException+=(o,e)=>
                 {
-                    MessageBox.Show("操作未能完成。请检查输入和数据源。\n\n"+e.Exception.GetBaseException().Message,"V3 育成工坊",MessageBoxButton.OK,MessageBoxImage.Warning);
+                    MessageBox.Show(Locale.T("操作未能完成。请检查输入和数据源。\n\n")+e.Exception.GetBaseException().Message,Locale.T("V3 育成工坊"),MessageBoxButton.OK,MessageBoxImage.Warning);
                     e.Handled=true;
                 };
                 var shell=new Shell(args.FirstOrDefault(p=>p.EndsWith(".dat",StringComparison.OrdinalIgnoreCase) && File.Exists(p)));
@@ -36,7 +35,7 @@ namespace V3Studio
 #if UITEST
                 File.WriteAllText(Path.Combine("work","uitest-error.txt"),ex.ToString());
 #else
-                MessageBox.Show(ex.GetBaseException().Message,"V3 育成工坊 · 启动失败",MessageBoxButton.OK,MessageBoxImage.Error);
+                MessageBox.Show(ex.GetBaseException().Message,Locale.T("V3 育成工坊 · 启动失败"),MessageBoxButton.OK,MessageBoxImage.Error);
 #endif
                 return 1;
             }

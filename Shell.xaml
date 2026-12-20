@@ -172,9 +172,9 @@
   <Style TargetType="ToolTip"><Setter Property="FontSize" Value="13"/><Setter Property="MaxWidth" Value="500"/><Setter Property="Padding" Value="10,7"/></Style>
  </Window.Resources>
  <Grid Name="CanvasRoot" Background="#F4F5F9">
-  <Grid.ColumnDefinitions><ColumnDefinition Width="192"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Grid.ColumnDefinitions><ColumnDefinition Name="SideColumn" Width="192"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
   <Grid Background="#171923">
-   <Grid.RowDefinitions><RowDefinition Height="98"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Grid.RowDefinitions><RowDefinition Height="86"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <Grid Margin="18,5,10,0" VerticalAlignment="Center">
     <Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition/></Grid.ColumnDefinitions>
     <Grid HorizontalAlignment="Left" Width="41" Height="42">
@@ -182,14 +182,16 @@
      <TextBlock Text="V3" Foreground="White" FontFamily="Arial Black" FontSize="19" FontStyle="Italic" FontWeight="Black" Margin="6,0,0,0" VerticalAlignment="Center"/>
     </Grid>
     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-     <TextBlock Text="育成工坊" FontSize="21" FontWeight="Bold" Foreground="White"/>
-     <TextBlock Text="V3   /   1.5" FontFamily="Segoe UI" FontSize="11" Foreground="#B3B6C7" FontWeight="SemiBold" Margin="1,1,0,0"/>
+     <TextBlock Name="Brand" Text="育成工坊" FontSize="21" FontWeight="Bold" Foreground="White"/>
+     <TextBlock Text="V3   /   1.6.0" FontFamily="Segoe UI" FontSize="11" Foreground="#B3B6C7" FontWeight="SemiBold" Margin="1,1,0,0"/>
     </StackPanel>
    </Grid>
    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
     <StackPanel Name="Sidebar" Margin="12,2,12,0"/>
    </ScrollViewer>
-   <StackPanel Grid.Row="2" Margin="16,10,15,17">
+   <StackPanel Grid.Row="2" Margin="16,6,15,12">
+    <ComboBox Name="Languages" Height="31" HorizontalAlignment="Stretch" FontSize="12" Margin="0,0,0,9"
+              ToolTip="Language   /   语言   /   言語" AutomationProperties.Name="Language" />
     <Button Name="StopSpeed" Background="#DC165A" BorderBrush="#DC165A" Foreground="White" FontWeight="SemiBold" Content="恢复原速" FontSize="12" Padding="5,3" Margin="0,0,0,10" Visibility="Collapsed"/>
     <Border Background="#303342" Height="1" Margin="0,0,0,15"/>
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="2,0,0,5">
@@ -214,7 +216,7 @@
     <DockPanel Margin="0,0,0,15">
      <StackPanel Name="HeadActions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
      <StackPanel>
-      <TextBlock Name="Heading" FontSize="24" FontWeight="Bold" Foreground="#191C29"/>
+      <TextBlock Name="Heading" TextTrimming="CharacterEllipsis" FontSize="24" FontWeight="Bold" Foreground="#191C29"/>
       <TextBlock Name="Subheading" FontSize="12.5" FontWeight="Normal" Foreground="#656C81" Margin="0,5,0,0" TextWrapping="Wrap"/>
      </StackPanel>
     </DockPanel>

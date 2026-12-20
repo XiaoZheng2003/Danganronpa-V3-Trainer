@@ -39,7 +39,7 @@ namespace V3Studio
             for(int j=0;j<5;j++)Put(Student+16+8*j,-1);
             Put(Student+60,18);Put(Student+72,15);Put(YearIndex,0);Put(MonthIndex,0);
             g.SetLevel(Student,1);g.SetRank(Student,1);g.SetShards(1,0);
-            g.Validate();return g;
+            g.Validate();return Verifier.WithStory(g);
         }
         private static IEnumerable<T> Descendants<T>(DependencyObject node) where T:DependencyObject
         {
@@ -108,7 +108,50 @@ namespace V3Studio
                 {
                     w.Jump(t);Image(((int)t+1).ToString("00")+"-"+t);
                 }
-                w.Jump(Tab.Board);Layout();
+                foreach(int language in new[]{2,1,3})
+                {
+                    w.Languages.SelectedIndex=language;
+                    foreach(Tab t in Enum.GetValues(typeof(Tab)))
+                    {
+                        w.Jump(t);Layout();
+                        Assert(!w.InOverlay && !w.Dirty && w.Heading.Text==names[(int)t] && w.Body.Content!=null,
+                            "localized view "+Locale.Cultures[language]+" / "+t);
+                        if(language==2)
+                        {
+                            var leftover=Descendants<TextBlock>(w.Body).Select(x=>x.Text)
+                                .Where(x=>x!=null && x.Any(c=>c>=0x4e00 && c<=0x9fff) && !x.Contains("操作示例") && !x.Contains("游玩时间"))
+                                .Distinct().Take(4).ToArray();
+                            if(leftover.Length!=0)throw new Exception("Unexpected English UI fallback "+t+": "+string.Join(" / ",leftover));
+                        }
+                    }
+                }
+                w.Languages.SelectedIndex=0;
+                w.Jump(Tab.Story);Layout();Click("升至 99 级");
+                Assert(w.D.N(Experience)==MaxXp && w.D.H(SkillCapacity)==99,"level button updates experience and slots");
+                Field("赌场代币").Text="999999999";
+                w.Languages.SelectedIndex=2;Layout();
+                Assert(w.D.N(Casino)==MaxCasino && w.Heading.Text=="Story & trials" && w.Dirty,"English preserves all staged changes");
+                Image("StoryEN");Click("Trial skills");Image("TrialEN");Click("Learn all");
+                Assert(w.D.Learned(47) && w.D.H(FriendPoints)==21,"learn all via UI, keep FP unchanged");
+                Click("Bonds");Image("BondsEN");Click("Resources");
+                w.Jump(Tab.Gifts);Image("GiftsEN");
+                w.Jump(Tab.Salmon);Image("SalmonEN");
+                Assert(StoryCatalog.Presents[141].Name=="Date Ticket" && Catalog.Name(129)=="Akane Owari","localized identities by ID");
+                Click("All to 100");Click("Supplies × 99");Click("Review & save");Image("StoryReviewEN");
+                Assert(w.D.Quantity(141)==99 && w.D.Affection(15)==100 && w.InOverlay,"salmon supplies in draft");
+                Click("Back to editor");w.Languages.SelectedIndex=1;Layout();Image("SalmonTW");
+                Assert(w.Heading.Text=="紅鮭魚模式" && w.Dirty,"traditional Chinese UI");
+                w.Languages.SelectedIndex=3;Layout();Image("SalmonJP");
+                Assert(w.Heading.Text=="紅鮭団" && w.Dirty,"Japanese UI");
+                w.Languages.SelectedIndex=0;Layout();
+                Assert(w.Dirty && w.D.Affection(15)==100 && w.D.Quantity(141)==99,"four languages same draft");
+                w.OpenPath(file);w.Jump(Tab.Story);Click("羁绊阶段");Image("StoryBonds");
+                Click("辩论技能");Image("StorySkills");Click("资源与等级");
+                w.Jump(Tab.Gifts);Layout();Field("搜索名称").Text="外出票";Layout();
+                Click("+10");Assert(w.D.Quantity(141)==17,"filter and top up a gift");w.Undo();Layout();
+                Field("搜索名称").Text="";Layout();Click("常规礼物各 10");
+                Assert(w.D.Quantity(1)==10 && w.D.Quantity(141)==7,"bulk supply preserves date tickets");
+                w.Undo();w.Jump(Tab.Board);Layout();
                 Assert(w.D.HasBoard && w.D.N(Student)==129 && w.D.BoardTurn==0,"suspended student and month");
                 Assert(w.D.NextHandSlot==0 && AddButton().IsEnabled,"empty suspended hand has add button");
                 Click("添加手牌");Pick(0);
@@ -259,7 +302,45 @@ namespace V3Studio
                         Send("bad-hero");Poll();Assert(w.stale && w.waiting && w.D.N(second)==129,"bad member never exposes stale checkpoint");
                         Send("rpg-repair");Poll();Send("rpg-shadow");
                         width=940;height=590;Image("SmallParty");Details();Image("SmallMember");Click("返回队伍");
-                        width=1210;height=946;Send("rpg-exit");Poll();
+                        width=1210;height=946;
+                        Send("draw-open");Poll();Layout();
+                        Assert(w.tab==Tab.Draws && w.D.Gacha.Ready && Field("持有 G").Text=="400000","active draw selector opens on connect");
+                        DateTime drawTime=new DateTime(2026,10,22,5,14,30,DateTimeKind.Utc);
+                        void Record(DrawSample sample){w.TakeSample(sample,drawTime=drawTime.AddSeconds(12));Layout();}
+                        Record(w.connection.ReadDraw());Image("DrawSelector");
+                        Assert(w.drawLog.Batches.Count==0,"pre-connection receipt ignored");
+                        Assert(HasText("Lv.4") && HasText("N  85.0%") && HasText("S  14.5%") && HasText("U  0.5%"),"machine level and odds from live selector");
+                        Click("查看上批 · 未计入");Click("关闭");
+                        Send("draw-legacy");Poll();Record(w.connection.ReadDraw());Image("DrawRepair");
+                        Assert(HasText("等待同步 G") && HasText("S  14.5%") && w.drawLog.Batches.Count==0,"legacy balance keeps odds and suspends statistics");
+                        Click("按钱包同步");Click("预览并应用");Image("DrawReview");
+                        Click("确认应用到游戏");Click("知道了");
+                        Assert(!w.D.GoldMismatch && w.D.N(Gold)==880002 && w.connection.ReadDraw().G==880002,"wallet repair verified on child");
+                        Send("draw-open");Poll();Record(w.connection.ReadDraw());Send("draw-debit");Record(w.connection.ReadDraw());Poll();
+                        Assert(w.drawLog.Batches.Count==1 && !Field("持有 G").IsEnabled,"busy prevents editing during debit");
+                        Send("draw-idle");Record(w.connection.ReadDraw());Poll();
+                        Assert(w.drawLog.Batches.Count==1 && Field("持有 G").IsEnabled,"one ten pull, then idle");
+                        foreach(var op in new[]{"draw-one","draw-two","draw-ten"})
+                        {
+                            Send(op);Record(w.connection.ReadDraw());Send("draw-idle");Record(w.connection.ReadDraw());Poll();
+                        }
+                        Assert(w.FilterDraws().Length==4,"four batches in UI history");
+                        var machineLevels=Descendants<ComboBox>(w.Body).Single(x=>AutomationProperties.GetName(x)=="抽卡机等级");
+                        machineLevels.SelectedIndex=3;Layout();Assert(!w.FilterDraws().Any(),"exclude other machine levels");
+                        machineLevels.SelectedIndex=4;Layout();Assert(w.FilterDraws().Length==4,"filter by purchase level");
+                        machineLevels.SelectedIndex=0;Layout();
+                        Image("Gacha");Click("详情 →");Image("GachaDetail");
+                        Assert(Descendants<TextBlock>(w.ModalContent).Any(t=>t.Text=="U  0.5%"),"details show the purchase odds");Click("关闭");
+                        Field("搜索角色").Text="终里";Layout();Assert(w.FilterDraws().Length==2,"character filter includes matching batches");
+                        Field("搜索角色").Text="";Layout();
+                        w.Languages.SelectedIndex=2;Layout();Image("GachaEN");Click("Details →");Image("GachaDetailEN");Click("Close");
+                        width=940;height=590;Image("SmallGachaEN");w.Jump(Tab.Dungeon);Image("SmallDungeonEN");
+                        w.Jump(Tab.Draws);w.Languages.SelectedIndex=3;Image("SmallGachaJP");
+                        w.Languages.SelectedIndex=0;Layout();width=1210;height=946;
+                        Click("清空记录");Click("取消");Assert(w.drawLog.Batches.Count==4,"cancel keeps draw history");
+                        Click("清空记录");Click("确认清空");Assert(w.drawLog.Batches.Count==0,"cleared synthetic draw history");
+                        Send("draw-exit");Poll();w.Jump(Tab.Dungeon);
+                        Send("rpg-exit");Poll();
                         Assert(w.D.HasBoard && !w.D.InDungeon && !w.D.Party().Any() && w.tab==Tab.Board,"dungeon exit returns to verified live board");
                         w.Jump(Tab.Speed);Layout();
                         Assert(!w.clock.IsRunning && w.clock.Updates==0,"clock starts in read-only mode");
@@ -409,7 +490,7 @@ namespace V3Studio
                     }
                     finally
                     {
-                        w.ReleaseClock();w.StopMonitor();
+                        w.ReleaseClock();w.StopMonitor();w.EndDrawMonitor();
                         if(!p.HasExited)
                         {
                             p.StandardInput.WriteLine("exit");p.StandardInput.Close();

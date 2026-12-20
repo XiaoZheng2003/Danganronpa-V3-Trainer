@@ -23,12 +23,12 @@ namespace V3Studio
             if(liveBadge!=null)
             {
                 liveBadge.Background=Paint("#FFF1D4");
-                liveBadge.Child=Txt(waiting?"正在重试":"上次读取",11.5,"#855514",true).Centered();
+                liveBadge.Child=Txt(waiting?Locale.T("正在重试"):Locale.T("上次读取"),11.5,"#855514",true).Centered();
                 liveBadge.ToolTip=readProblem;
             }
-            if(tab==Tab.Dungeon || tab==Tab.Board)
-                Subheading.Text="上次读取  ·  "+connection.ReadAt.ToString("HH:mm:ss")+
-                    (waiting?"  /  正在等待游戏数据":"  /  数据已过期，暂停应用");
+            if(tab==Tab.Dungeon || tab==Tab.Board || tab==Tab.Draws || tab==Tab.Story || tab==Tab.Salmon)
+                Subheading.Text=Locale.T("上次读取  ·  ")+connection.ReadAt.ToString("HH:mm:ss")+
+                    (waiting?Locale.T("  /  正在等待游戏数据"):Locale.T("  /  数据已过期，暂停应用"));
         }
         private bool observing,stale,waiting,exited;
         private string readProblem="";
@@ -37,7 +37,8 @@ namespace V3Studio
         {
             monitor.Interval=TimeSpan.FromSeconds(1.5);
             monitor.Tick+=OnMonitor;
-            Closed+=(s,e)=>StopMonitor();
+            InitDrawMonitor();
+            Closed+=(s,e)=>{StopMonitor();EndDrawMonitor();};
         }
         private void StopMonitor()
         {
@@ -46,7 +47,7 @@ namespace V3Studio
         private void StartMonitor()
         {
             StopMonitor();
-            if(Live)monitor.Start();
+            if(Live){monitor.Start();StartDrawMonitor();}
         }
         private void LockSnapshot(string reason,bool retry,bool gameEnded=false)
         {
@@ -60,23 +61,29 @@ namespace V3Studio
                 monitorLine.Text=reason;
             }
             UpdateFooter();
+            if(gameEnded)RefreshDrawDetails();
         }
         private void ReadFailure(Exception error)
         {
             bool ended=!connection.GameStillRunning();
-            if(ended)ReleaseClock();
-            LockSnapshot(ended?"原游戏已退出。新游戏读档后按 F5 重新连接。":Detail(error),true,ended);
+            if(ended){ReleaseClock();EndDrawMonitor();}
+            LockSnapshot(ended?Locale.T("原游戏已退出。新游戏读档后按 F5 重新连接。"):Detail(error),true,ended);
         }
         private static string ReadingSummary(GameData state)
         {
-            if(state.HasBoard)return "当前棋盘 · "+Catalog.Name(state.N(GameData.Student));
-            if(state.InDungeon)return "实时出战队伍 · "+state.N(GameData.Gold).ToString("N0")+" G";
-            return "共用数据 · 未检测到出战队伍";
+            if(state.InGacha)return Locale.T("抽卡 · ")+state.N(GameData.Gold).ToString("N0")+" G";
+            if(state.HasStory && !state.Ready)return Summary(state);
+            if(state.HasBoard)return Locale.T("当前棋盘 · ")+Catalog.Name(state.N(GameData.Student));
+            if(state.InDungeon)return Locale.T("实时出战队伍 · ")+state.N(GameData.Gold).ToString("N0")+" G";
+            return Locale.T("共用数据 · 未检测到出战队伍");
         }
         private void AdoptReading(GameLink.Reading next,bool automatic)
         {
             var state=next.Data;
             bool newLink=connection!=next.Link;
+            bool newDraw=!session.Source.InGacha && state.InGacha;
+            bool newStory=!session.Source.HasStory && state.HasStory;
+            bool fromStory=session.Source.HasStory && !state.HasStory;
             bool newBoard=!session.Source.HasBoard && state.HasBoard;
             bool newParty=!session.Source.InDungeon && state.InDungeon;
             // A drill-down follows the chosen identity, never a replacement in the same position.
@@ -85,10 +92,13 @@ namespace V3Studio
             if(!GameLink.Equivalent(session.Source,state))next.Link.ForgetRevert();
             connection=next.Link;connection.MarkRead();
             bindings.Clear();session=new EditSession(state);StartMonitor();
-            if(newBoard && tab==Tab.Dungeon)tab=Tab.Board;
+            if(newDraw && (tab==Tab.Dungeon || tab==Tab.Board || tab==Tab.Cards || tab==Tab.Story))tab=Tab.Draws;
+            else if(newStory && (int)tab<6)tab=Tab.Story;
+            else if(fromStory && (tab==Tab.Story || tab==Tab.Salmon || tab==Tab.Gifts))tab=state.HasBoard?Tab.Board:Tab.Dungeon;
+            else if(newBoard && tab==Tab.Dungeon)tab=Tab.Board;
             else if(newParty && tab==Tab.Board)tab=Tab.Dungeon;
-            message=(newLink?"已重新连接 · ":automatic?"已同步 · ":"已读取 · ")+ReadingSummary(state);
-            Draw(!leftMember && !newLink && !newParty && !newBoard);
+            message=(newLink?Locale.T("已重新连接 · "):automatic?Locale.T("已同步 · "):Locale.T("已读取 · "))+ReadingSummary(state);
+            Draw(!leftMember && !newLink && !newParty && !newBoard && !newDraw && !newStory);
         }
         private void ReloadLive()
         {
@@ -126,13 +136,13 @@ namespace V3Studio
             {
                 if(Dirty)
                 {
-                    LockSnapshot("游戏数据已变化。保留的草稿未应用，请核对后按 F5。",false);
+                    LockSnapshot(Locale.T("游戏数据已变化。保留的草稿未应用，请核对后按 F5。"),false);
                     return;
                 }
                 AdoptReading(next,true);
             }
             else if(monitorLine!=null)
-                monitorLine.Text=DateTime.Now.ToString("HH:mm:ss")+"  ·  当前数据一致，正在自动核对。";
+                monitorLine.Text=DateTime.Now.ToString("HH:mm:ss")+Locale.T("  ·  当前数据一致，正在自动核对。");
         }
         private async void OnMonitor(object sender,EventArgs e)
         {

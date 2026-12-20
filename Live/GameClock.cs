@@ -22,7 +22,7 @@ namespace V3Studio
             internal static long NowUs=>(long)(Stopwatch.GetTimestamp()*(1000000.0/Stopwatch.Frequency));
             internal static long Advance(double scale)
             {
-                Check(Array.IndexOf(Choices,scale)>=0,"请选择支持的游戏倍率。");
+                Check(Array.IndexOf(Choices,scale)>=0,Locale.T("请选择支持的游戏倍率。"));
                 return (long)Math.Round((1000000.0/60)*(1-1/scale));
             }
 
@@ -38,7 +38,7 @@ namespace V3Studio
             private int selected;
             private volatile bool running;
             private Mutex activeOwner;
-            private const string NoClock="未识别此版本的游戏计时器。已停止调速，请重新连接。";
+            private static string NoClock=>Locale.T("未识别此版本的游戏计时器。已停止调速，请重新连接。");
             internal int ProcessId=>processId;
             private static string OwnerName(int id)=>@"Local\V3Studio.Speed."+id;
             // Inspect only. The worker still claims the name atomically when Set starts.
@@ -55,7 +55,7 @@ namespace V3Studio
             internal bool Matches(GameLink link)=>!closed && link!=null && processId==link.pid && started==link.started && module==link.image;
             internal long EditFrame(GameLink link)
             {
-                Check(Matches(link) && failure==null,"游戏进程或计时连接已变化。");
+                Check(Matches(link) && failure==null,Locale.T("游戏进程或计时连接已变化。"));
                 long frame=Counter();
                 Check(frame>=0,NoClock);
                 return frame;
@@ -90,9 +90,9 @@ namespace V3Studio
                 var list=Process.GetProcessesByName("Dangan3Win");
                 try
                 {
-                    Check(list.Length==1,list.Length==0?"请先启动《新枪弹辩驳 V3》。":"请保留一个游戏进程再连接。");
+                    Check(list.Length==1,list.Length==0?Locale.T("请先启动《新枪弹辩驳 V3》。"):Locale.T("请保留一个游戏进程再连接。"));
                     var p=list[0];
-                    Check(bound==null || (bound.pid==p.Id && bound.started==p.StartTime.ToUniversalTime().Ticks),"原游戏已退出，请重新连接。");
+                    Check(bound==null || (bound.pid==p.Id && bound.started==p.StartTime.ToUniversalTime().Ticks),Locale.T("原游戏已退出，请重新连接。"));
                     VerifyExecutable(p);
                     long baseAddress=p.MainModule.BaseAddress.ToInt64();
                     return new GameClock(p,baseAddress+ClockRva,baseAddress+CounterRva);
@@ -102,7 +102,7 @@ namespace V3Studio
 #if TESTS
             internal static GameClock ForFixture(Process child,long slot)
             {
-                Check(child.Id!=Process.GetCurrentProcess().Id && child.MainModule.FileName==Process.GetCurrentProcess().MainModule.FileName,"仅限独立测试子进程。");
+                Check(child.Id!=Process.GetCurrentProcess().Id && child.MainModule.FileName==Process.GetCurrentProcess().MainModule.FileName,Locale.T("仅限独立测试子进程。"));
                 return new GameClock(child,slot+16,slot+56);
             }
 #endif
@@ -130,7 +130,7 @@ namespace V3Studio
             }
             internal long Counter()
             {
-                Check(!closed,"倍速连接已断开。");
+                Check(!closed,Locale.T("倍速连接已断开。"));
                 EnsureClock(reader);
                 return Pointer(reader,frameSlot);
             }
@@ -153,18 +153,18 @@ namespace V3Studio
                 long gain=Advance(scale);
                 lock(sync)
                 {
-                    Check(!closed,"倍速连接已断开。");
+                    Check(!closed,Locale.T("倍速连接已断开。"));
                     StopCore();
                     failure=null;
                     if(gain==0)return;
-                    Check(CanMeasure(),"游戏计时暂停或刚切换场景，请在画面稳定后重试。");
+                    Check(CanMeasure(),Locale.T("游戏计时暂停或刚切换场景，请在画面稳定后重试。"));
                     // Explicit enable and a confirmed post-edit resume both revalidate the same game.
                     var handle=Handle(processId,true);
                     try
                     {
                         ValidateProcess(handle);
                         activeOwner=new Mutex(false,OwnerName(processId),out bool unique);
-                        Check(unique,"同一游戏已有另一个倍速窗口。请先在原窗口恢复原速。");
+                        Check(unique,Locale.T("同一游戏已有另一个倍速窗口。请先在原窗口恢复原速。"));
                         selected=Array.IndexOf(Choices,scale);
                         stopping=false;running=true;
                         Interlocked.Exchange(ref updates,0);
@@ -202,9 +202,9 @@ namespace V3Studio
                         {
                             EnsureClock(h);
                             long frame=Pointer(h,frameSlot);
-                            Check(frame>=lastFrame,"游戏计数器已重置，已停止倍速。");
+                            Check(frame>=lastFrame,Locale.T("游戏计数器已重置，已停止倍速。"));
                             if(frame!=lastFrame){lastFrame=frame;progress=NowUs;}
-                            Check(NowUs-progress<10000000,"游戏已暂停超过 10 秒，倍速已关闭。");
+                            Check(NowUs-progress<10000000,Locale.T("游戏已暂停超过 10 秒，倍速已关闭。"));
                             Nudge(h,PresentStart,gain,ref lastPresent);
                             Nudge(h,LogicStart,gain,ref lastLogic);
                             timer.Wait();
@@ -230,11 +230,11 @@ namespace V3Studio
                 if(stopping || Pointer(h,rootSlot)!=root || Pointer(h,root)!=module+ClockTable ||
                    !Changes.Equal(pair,Read(h,address-8,24)))return;
                 if(!WriteProcessMemory(h,address,value,(IntPtr)8,out var written) || (long)written!=8)
-                    throw new IOException("游戏帧计时调整失败，已停止倍速。");
+                    throw new IOException(Locale.T("游戏帧计时调整失败，已停止倍速。"));
                 last=t;
                 var result=Read(h,address,16);
                 long actual=BitConverter.ToInt64(result,0),next=BitConverter.ToInt64(result,8);
-                Check(actual==t-gain || actual>t || next>t,"游戏帧计时回读异常，已停止倍速。");
+                Check(actual==t-gain || actual>t || next>t,Locale.T("游戏帧计时回读异常，已停止倍速。"));
                 Interlocked.Increment(ref updates);
             }
 

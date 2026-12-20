@@ -6,6 +6,8 @@ using System.Text;
 using System.Threading;
 using System.Diagnostics;
 
+using static V3Studio.GameData;
+
 namespace V3Studio
 {
     internal static partial class Verifier
@@ -20,6 +22,19 @@ namespace V3Studio
         {
             try { f(); } catch (InvalidDataException) { checks++;return; } catch (IOException) {checks++;return;}
             throw new Exception("Accepted: "+problem);
+        }
+        private static void CheckLocales()
+        {
+            Ok(Locale.TextCount>=1000 && Locale.NameCount==667,"bundled UI and name translations");
+            for(int lang=0;lang<4;lang++)
+            {
+                Locale.Select(lang,false);
+                Ok(Locale.T("抽卡机等级")==new[]{"抽卡机等级","抽卡機等級","Machine level","マシンレベル"}[lang] &&
+                    Locale.T("12345")=="12345" && StoryCatalog.Presents.Values.All(x=>!string.IsNullOrEmpty(x.Name))
+                    && Catalog.People.Keys.All(x=>!string.IsNullOrEmpty(Catalog.Name(x))),"localized terms "+lang);
+                if(lang==2)Ok(Changes.Month(0)=="Year 1 · April" && Changes.Month(35)=="Year 3 · March","English school calendar");
+            }
+            Locale.Select(0,false);
         }
         public static int Main(string[] args)
         {
@@ -39,10 +54,32 @@ namespace V3Studio
                     }
                     return 0;
                 }
+                if(args.Length>0 && args[0]=="--read-story")
+                {
+                    var g=GameLink.Connect().ReadMainOnly();
+                    Console.WriteLine("Read-only main | level {0} EXP {1} FP {2} badges {3} casino {4} | inventory {5} | relationships {6}",
+                        g.H(StoryLevel),g.N(Experience),g.H(FriendPoints),g.H(Mono),g.N(Casino),
+                        StoryCatalog.Presents.Values.Count(x=>g.Quantity(x.Id)>0),
+                        Enumerable.Range(1,15).Count(i=>g.Affection(i)>=0 && g.Affection(i)<=100));
+                    return 0;
+                }
                 if(args.Length>0 && args[0]=="--read-live")
                 {
                     var link=GameLink.Connect();
                     var a=link.Snapshot();
+                    if(a.HasStory && !a.Ready)
+                    {
+                        Console.WriteLine("Read-only live story and Salmon | level {0} XP {1} Monocoins {2} Casino {3}",
+                            a.H(StoryLevel),a.N(Experience),a.H(Mono),a.N(Casino));
+                        if(args.Length>1)
+                        {
+                            var slot=SaveFiles.Open(args[1]);
+                            Ok(slot.HasStory && Changes.StoryRegions.All(r=>Enumerable.Range(r.Item1,r.Item2)
+                                .All(offset=>a.Data[offset]==slot.Data[offset])),"main mode differs from slot");
+                            Console.WriteLine("All editable main and Salmon regions match the slot.");
+                        }
+                        return 0;
+                    }
                     Console.WriteLine("Readonly live session  "+link.ProcessId+"   G "+a.N(GameData.Gold)+"   Floor "+a.N(GameData.FloorRecord)+"  Cards "+a.CardCount+"  Materials "+a.Entries(6).Count());
                     Console.WriteLine(a.HasBoard
                         ? "当前棋盘  "+a.Label(GameData.Student)+"  等级 "+a.N(GameData.Student+4)+"  "+Catalog.Ranks[a.N(GameData.Student+8)]+"  "+Changes.Month(a.BoardTurn)
@@ -55,6 +92,11 @@ namespace V3Studio
                         else Console.WriteLine("手牌 "+string.Join("、",a.OccupiedHand().Select(i=>
                             Catalog.BoardCards[a.HandId(i)]+(a.EffectMismatch(i)?"（实际效果为"+Catalog.BoardCards[a.HandEffect(i)]+"）":" ✓"))));
                     }
+                    if(a.InGacha)Console.WriteLine("抽卡 "+(a.Gacha.Rpg?"迷宫":"培育计划")+" / "+(a.Gacha.Ready?"可编辑":"结算或切换中")+
+                        " / 可用 "+a.N(GameData.Gold)+" / 钱包 "+a.N(GameData.LiveWallet)+" / 显示 "+a.N(GameData.LiveDisplay));
+                    var odds=a.Gacha?.Odds;
+                    if(odds!=null)Console.WriteLine("Machine {0} | N {1} S {2} U {3} | Single {4} G / 10x {5} G",odds.Label,
+                        DrawOdds.Percent(odds.N),DrawOdds.Percent(odds.S),DrawOdds.Percent(odds.U),odds.Single,odds.Ten);
                     Console.WriteLine("Live RPG: "+a.InDungeon);
                     foreach(int t in a.Party())Console.WriteLine("{0} {1} | {2}/{3} {4}/{5} | {6} | {7} | {8}",a.Label(t),a.N(t+4),a.N(t+56),a.Effective(t,0),a.N(t+68),a.Effective(t,1),
                         string.Join("/",Enumerable.Range(2,6).Select(j=>a.Effective(t,j))),string.Join("，",a.Skills(t).Select(Catalog.SkillName)),
@@ -79,6 +121,9 @@ namespace V3Studio
                 MemoryTest();
                 VerifyCalendar();
                 ExtendedChecks(dir);
+                CheckLocales();
+                CheckStory(dir);
+                CheckHistory(dir);
                 foreach(string p in args)
                 {
                     string[] files=Directory.Exists(p)?Directory.GetFiles(p,"*.dat"):new[]{p};
@@ -87,6 +132,7 @@ namespace V3Studio
                         byte[] before=File.ReadAllBytes(fn);
                         var src=GameData.Load(before);
                         Ok(Changes.Equal(src.Copy().Data,before),"roundtrip");
+                        if(src.HasStory)CheckStoryCopy(src,dir);
                         if(!src.Ready){Reject(()=>new EditSession(src).Apply("wrong",x=>x.SetGold(1)),"empty");continue;}
                         TestSlot(src,dir);
                         Ok(Changes.Equal(File.ReadAllBytes(fn),before),"input unchanged");

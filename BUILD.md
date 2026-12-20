@@ -1,4 +1,4 @@
-# V3 育成工坊 1.5.0
+# V3 育成工坊 1.6.0
 
 这是 Windows 64 位的单机游戏数据编辑器。用户操作见同目录的《使用说明》。代码、界面、内置图标与测试放在一个工程目录中，无需外部 NuGet 包。
 
@@ -15,18 +15,18 @@ dotnet build .\V3Studio.csproj -c Release -o .\build
 
 生成的 `build\V3Studio.exe` 是 x64 WPF 应用。构建时生成的运行时说明文件为 SDK 默认配置，不包含用户设置。应用正常启动时只读扫描 Steam 路径，不会自动连接进程、变更玩家数据或联网。
 
-## 复现 1.5.0 便携版
+## 复现 1.6.0 便携版
 
-从 Git 仓库构建时，SDK 默认可能将当前提交标识写入程序集。便携版构建时关闭了这一选项。要比较 SHA-256，请在 Windows x64 上使用 .NET SDK 9.0.316 和 .NET Framework 4.8 Developer Pack，在这份 1.5.0 源码目录中运行以下命令。
+从 Git 仓库构建时，SDK 默认可能将当前提交标识写入程序集。便携版构建时关闭了这一选项。要比较 SHA-256，请在 Windows x64 上使用 .NET SDK 9.0.316 和 .NET Framework 4.8 Developer Pack，在这份 1.6.0 源码目录中运行以下命令。
 
 ```powershell
 dotnet build .\V3Studio.csproj -c Release -p:EnableSourceControlManagerQueries=false -o .\build
 Get-FileHash -LiteralPath .\build\V3Studio.exe -Algorithm SHA256
 ```
 
-便携包内的 `V3Studio-1.5.exe` 的 SHA-256 为 `4e232f7ac17ac4888f3f03d9217c91e67b01cd868407a8351bd8a5fb49209fee`。
+便携包内的 `V3Studio-1.6.exe` 的 SHA-256 为 `d52a93119118ee7fbb2f2d2e31ac2f0d619af37f07924ef190365a1c59ffa07a`。
 
-[下载 SHA256SUMS.txt](https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.5.0/SHA256SUMS.txt) 可核对 Windows 便携包和独立 EXE。
+[下载 1.6.0 的 SHA256SUMS.txt](https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.6.0/SHA256SUMS.txt) 可核对便携包和独立 EXE。
 
 ## 自动验证
 
@@ -37,12 +37,16 @@ dotnet build .\Tests\Tests.csproj -c Release
 
 在关闭游戏的情况下运行测试，可以同时检查离线文件的替换与恢复。游戏运行时会检查写入拦截。在不传参数的情况下，控制台测试使用合成数据，在相对目录 work 下各建自己的测试文件。传入测试用 .dat 副本或样本目录可额外检查成长表、技能、库存和编队。外部样本需要包含有效的已育成角色和可用空栏位。测试不应在 Steam 云存档目录中运行。
 
-如需测试真实游戏的读取，可以启动游戏并进入可掷骰的棋盘菜单或迷宫据点，再运行以下两条只读命令。计时检查只观察帧数，不启用倍速。
+如需测试真实游戏的读取，可以启动游戏并进入本篇手册、可掷骰的棋盘菜单、抽卡菜单或迷宫据点，再按场景运行以下只读命令。计时检查只观察帧数，不启用倍速。
 
 ```powershell
 & .\Tests\bin\Release\net48\V3Studio.Tests.exe --read-live
 & .\Tests\bin\Release\net48\V3Studio.Tests.exe --read-clock
+# 进入本篇或红鲑鱼的手册后运行
+& .\Tests\bin\Release\net48\V3Studio.Tests.exe --read-story
 ```
+
+在本篇实时连接状态下，`--read-live` 后可添加对应存档路径。工具只读比较此槽和活动对象的许可字段。如果进度未保存，差异属于正常情况。将 `--read-live` 用在抽卡选择界面则显示可用 G、钱包、显示值、机器等级、概率与价格。
 
 界面自动测试可以直接使用合成数据，不需要运行游戏或提供玩家存档。它编译独立的测试程序，用子进程模拟实时棋盘、战斗队伍、库存和独立的渲染、逻辑帧计时，检查切换档位、侧栏一键停止、断开恢复、草稿保留、棋盘数值应用和回退。测试截图会存放在当前目录下的 work/ui-随机编号 中。
 
@@ -65,16 +69,30 @@ dotnet build .\Tests\Tests.csproj -c Release -p:GuiChecks=true -o .\ui-test
 | Live/ActiveDungeon.cs | 识别迷宫场景、出战队员、毕业角色、钱包与当前仓库。验证角色和物品的身份及所有权。 |
 | Live/GameClock.cs、SpeedPage.cs | 计时数据核对、独立倍速控制、逻辑帧率监测和可选快捷键。 |
 | Monitor.cs | 可见时每 1.5 秒检查活动数据。棋盘与迷宫数据变动时跟随新状态。中断后无草稿则重试，有草稿则保留输入并暂停提交。 |
-| Shell.xaml、其他界面文件 | 中文 WPF 界面，默认只编辑草稿。 |
+| Live/ActiveGacha.cs、DrawResults.cs | 识别当前抽卡机、菜单状态和余额，独立读取和核对结果。 |
+| Model/DrawHistory.cs、DrawOdds.cs | 校验机器等级、千分比、价格和结果，按同一台机器的消费确认批次。 |
+| DrawMonitor.cs、Storage/DrawLog.cs、DrawPage.cs | 最小化时保持抽卡观察，协调多窗口，持久化批次，按条件筛选和导出 CSV。 |
+| Model/Story.cs、StoryChanges.cs、Story.tsv | 本篇、礼物、羁绊和好感度，核对关联字段、库存顺序和变更范围。 |
+| Live/ActiveStory.cs、StoryPage.cs | 识别本篇活动对象和场景，显示本篇、礼物、红鲑鱼页面。 |
+| Model/Locale.cs、Text.tsv、Names.tsv | 四种语言的界面词条和按类别、编号查找的名称。表格内 `\s` 表示要保留的空格。 |
+| Shell.xaml、其他界面文件 | WPF 界面、语言切换和草稿管理。 |
 | Tests | 正式工程排除的独立测试程序。进程写入测试仅使用同一测试二进制启动的子进程，测试入口与伪数据不进入发布版。 |
 
 ## 适配记录
 
 - 目标程序为 Steam 的 Dangan3Win.exe，测试版本 2186010。文件 SHA-256 为 `503073A67A2CC0056B7D11D400FB9736C65EEC46EC6877478E6FF1CCB6526438`。
-- 存档活动区的起点是 0xB534，长度为 0x25000。游戏中的载入缓存和当前活动模式对象可以同时存在。实现只使用带有三个正确反向引用的活动数据对象，并检查对应内存区域为已提交、可读写的私有数据页。
+- 育成与迷宫的共用存档区起点是 0xB534，长度为 0x25000。游戏中的载入缓存和当前活动模式对象可以同时存在。实现只使用带有三个正确反向引用的活动数据对象，并检查对应内存区域为已提交、可读写的私有数据页。
 - 角色记录以 148 字节为一组。离线调整编队时只替换已有队员。若初始数据无法完整对应到角色库，编队功能会停止。原先无法识别的数据保持原样。
 - 支持模板和物品名称的短标签用于识别游戏数值。研究时参照了 [V3SaveManager](https://github.com/IndacoSub/V3SaveManager) 的存档字段命名，以及 [Danganronpa-Tools](https://github.com/yukinogatari/Danganronpa-Tools/tree/master/drv3) 与 [danganronpa-v3-tools](https://github.com/wdominik/danganronpa-v3-tools) 中的格式资料。存档目录按本机 Steam 安装和 [PCGamingWiki 的存档位置资料](https://www.pcgamingwiki.com/wiki/Danganronpa_V3:_Killing_Harmony) 核对。
 - 除本机存档副本外，还使用了 [Savegame.pro 样本](https://savegame.pro/pc-danganronpa-v3-killing-harmony-savegame/) 和 [3DM 样本](https://dl.3dmgame.com/patch/116090.html) 进行不同进度的兼容性检查。样本文件和任何第三方程序均不随工程分发。
+
+## 1.6 版变更
+
+- 抽卡时分别识别实际可用金额、共用钱包与菜单显示。两种入口都核对抽卡机、场景所有权、票券和结算状态。仅选择菜单允许修改 G，写入前核对旧值，失败时对已尝试字段逐项回退，最后回读三处。
+- 统计页在前台或最小化时独立读取抽卡数据。按同一机器的前后金额或票数变化确认消费。连接前遗留的记录仅供查看。正常 G 概率按千分比换算，付款前保存机器等级、价格和概率。用券保底分列，缺少历史等级时留空。按楼层推算的静态表仅供参考。
+- 本篇与红鲑鱼的实时读取核对场景、主角、脚本和活动对象。离线编辑可同时调整本篇和育成区。以操作重建本篇字段，单独限制资源、等级、奖品列表、已学技能、羁绊和好感度的位宽与范围，不开放剧情标记。
+- 本机记录和语言偏好存放在 `%LOCALAPPDATA%\V3Studio`。统计日志只存数字、批次标识与时间，不存 Steam 账号、存档路径和进程地址。旧日志仍可读取。测试使用独立目录。
+- 语言包含简体中文、繁体中文、英语和日语。界面和名称表均嵌入 EXE，不依赖网络。切换时先验证并暂存输入，保留已有草稿。
 
 ## 1.5 版变更
 
@@ -106,4 +124,4 @@ dotnet build .\Tests\Tests.csproj -c Release -p:GuiChecks=true -o .\ui-test
 
 ## 测试边界
 
-实机只读核对了当前棋盘的角色、等级、学年、月份、八项属性、五个技能槽、三色碎片、手牌及 16 种牌对应的效果和参数，以及迷宫当前队员、发言力和集中力变化、技能与装备、钱包、最深层变化及正常运行时的逻辑帧率。也在已有工坊窗口启用倍速时只读核对了多窗口提示。写入、回退、角色变化、不同档位的速度和自动恢复使用独立测试进程。未对真实游戏执行加速或写入。实机效果可能受场景、驱动和机器负载影响。
+实机只读核对了当前棋盘的角色、等级、学年、月份、八项属性、五个技能槽、三色碎片、手牌及 16 种牌对应的效果和参数，以及迷宫当前队员、发言力和集中力变化、技能与装备、钱包、最深层变化及正常运行时的逻辑帧率。也在已有工坊窗口启用倍速时只读核对了多窗口提示。已只读核对抽卡机的金额、等级、价格、概率和一份保留的十连结果，比较本篇与红鲑鱼的全部可编辑区域和同进度槽位。消费识别、抽卡多窗口协调、写入、回退、角色变化、不同档位的速度和自动恢复使用独立测试进程。未对真实游戏执行加速或写入。实机效果可能受场景、驱动和机器负载影响。

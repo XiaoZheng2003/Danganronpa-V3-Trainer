@@ -16,8 +16,8 @@ namespace V3Studio
             InventoryTable=0x7238A8, PocketTable=0x723AC0, MaterialTable=0x723AF8, GearTable=0x7232B0;
         internal const int UnitSize=0xF8, HeroSize=0x8D0, StatsAt=0x808, KeyAt=0x868,
             GearAt=0x89C, OwnerAt=0x8C8, PocketSize=0x30;
-        private const string RpgPending="迷宫正在载入队伍或物品。请等迷宫菜单稳定，工坊会重新核对出战记录。";
-        private const string RpgChanged="迷宫场景、队员或物品已经切换，请在静止菜单按 F5 重新读取。";
+        private static string RpgPending=>Locale.T("迷宫正在载入队伍或物品。请等迷宫菜单稳定，工坊会重新核对出战记录。");
+        private static string RpgChanged=>Locale.T("迷宫场景、队员或物品已经切换，请在静止菜单按 F5 重新读取。");
         private static readonly byte[] RpgName=Encoding.ASCII.GetBytes("RpgMainTask\0");
         private static readonly int[] RpgGlobals={0xC28038,0xA1E148,0xA20378,0xA20348,0xA1E0D8};
         private long RpgObject(SafeProcessHandle h,int key)
@@ -60,22 +60,22 @@ namespace V3Studio
             internal long Address(FieldEdit f)
             {
                 int off=f.Offset;
-                Check(f.Length==4 && (off&3)==0,"迷宫字段长度不正确。");
+                Check(f.Length==4 && (off&3)==0,Locale.T("迷宫字段长度不正确。"));
                 if(off==Gold)return Wallet+8;
                 if(off>=MaterialBag && off<BagEnd)
                 {
                     int d=off-MaterialBag-20;
-                    Check(d>=0 && d%20==0 && d/20<Materials.Count,"该素材已不在当前仓库中。");
+                    Check(d>=0 && d%20==0 && d/20<Materials.Count,Locale.T("该素材已不在当前仓库中。"));
                     return Materials[d/20]+24;
                 }
                 bool deployed=off>=Team && off<TeamEnd;
-                Check(deployed || (off>=Roster+Stride*3 && off<Roster+Stride*162),"无效的角色记录。");
+                Check(deployed || (off>=Roster+Stride*3 && off<Roster+Stride*162),Locale.T("无效的角色记录。"));
                 int index=(off-(deployed?Team:Roster))/Stride,delta=(off-(deployed?Team:Roster))%Stride;
                 long hero=deployed?Actors[index]:Register+index*HeroSize;
-                Check(hero!=0 && (!deployed || Ids[index]!=0),"出战栏位已空。");
+                Check(hero!=0 && (!deployed || Ids[index]!=0),Locale.T("出战栏位已空。"));
                 if(delta==4 || delta==8)return hero+KeyAt+delta;
                 if(delta>=56 && delta<=144)return hero+StatsAt+delta-56;
-                throw new InvalidDataException("无法在实时迷宫中修改此字段。");
+                throw new InvalidDataException(Locale.T("无法在实时迷宫中修改此字段。"));
             }
         }
         private bool DungeonScene(SafeProcessHandle h,long host,long task)

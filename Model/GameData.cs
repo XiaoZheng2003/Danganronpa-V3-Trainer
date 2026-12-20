@@ -21,24 +21,31 @@ namespace V3Studio
         internal readonly GameLink.BoardBinding Board;
         internal readonly GameLink.DungeonBinding Dungeon;
         internal readonly object LiveSession;
+        // Extra fields in the cleared, synthetic live snapshot only. The file
+        // format has one G balance and never uses these as money offsets.
+        internal const int LiveWallet=LiveHandEnd, LiveDisplay=LiveWallet+4, LiveDataEnd=LiveDisplay+4;
+        internal readonly GameLink.GachaBinding Gacha;
+        internal bool InGacha=>Live && Gacha!=null;
+        internal bool GoldMismatch=>InGacha && (N(Gold)!=N(LiveWallet) || N(Gold)!=N(LiveDisplay));
         internal bool InDungeon => Dungeon!=null;
-        internal GameData(byte[] data, bool live = false, GameLink.BoardBinding board = null, GameLink.DungeonBinding dungeon=null,object liveSession=null)
+        internal GameData(byte[] data, bool live = false, GameLink.BoardBinding board = null, GameLink.DungeonBinding dungeon=null,object liveSession=null,GameLink.GachaBinding gacha=null)
         {
-            Check(data != null && data.Length == FileSize, "文件长度不符。请选择 Steam 电脑版 279,528 字节的正式版存档。");
+            Check(data != null && data.Length == FileSize, Locale.T("文件长度不符。请选择 Steam 电脑版 279,528 字节的正式版存档。"));
             Data = data;
             Live = live;
             Board = board;
             Dungeon = dungeon;
             LiveSession = liveSession;
+            Gacha = gacha;
         }
-        internal GameData Copy() => new GameData((byte[])Data.Clone(), Live, Board, Dungeon, LiveSession);
+        internal GameData Copy() => new GameData((byte[])Data.Clone(), Live, Board, Dungeon, LiveSession, Gacha);
         internal static void Check(bool valid, string message)
         {
             if (!valid) throw new InvalidDataException(message);
         }
         internal static int Range(int value, int min, int max, string name)
         {
-            Check(value >= min && value <= max, name + " 应在 " + min + " 到 " + max + " 之间。");
+            Check(value >= min && value <= max, name + Locale.T(" 应在 ") + min + Locale.T(" 到 ") + max + Locale.T(" 之间。"));
             return value;
         }
         internal int N(int o) => BitConverter.ToInt32(Data, o);
@@ -68,25 +75,34 @@ namespace V3Studio
             Check(new[] { "新枪弹辩驳V3", "新槍彈辯駁V3", "ニューダンガンロンパV3", "Danganronpa V3", "新弹丸论破V3" }
                  .Any(x => title.StartsWith(x, StringComparison.OrdinalIgnoreCase)) &&
                  title.IndexOf("demo", StringComparison.OrdinalIgnoreCase) < 0 && !title.Contains("体验版") && !title.Contains("体験版"),
-                 "未识别为《新枪弹辩驳 V3》正式版存档，已停止。");
+                 Locale.T("未识别为《新枪弹辩驳 V3》正式版存档，已停止。"));
             Check(data[0x581] >= 1 && data[0x581] <= 12 && data[0x582] >= 1 && data[0x582] <= 31
                 && data[0x583] < 24 && data[0x584] < 60 && data[0x585] < 60,
-                "存档日期格式不匹配，已停止。");
+                Locale.T("存档日期格式不匹配，已停止。"));
             if (result.Ready) result.Validate();
-            else Check(result.N(Bag) == 0 && result.N(MaterialBag) == 0, "物品栏结构不完整，已停止。");
+            else Check(result.N(Bag) == 0 && result.N(MaterialBag) == 0, Locale.T("物品栏结构不完整，已停止。"));
             return result;
         }
         internal void Validate()
         {
-            Check(Ready, "此槽还没有初始化育成数据。请先在游戏内进入育成模式并保存。");
-            Range(N(Gold), 0, 999999999, "持有 G");
-            Range(N(FloorRecord), 0, 101, "最深层记录");
-            Range(N(NextItem), 0, int.MaxValue - 10000, "库存序号");
+            if(!Ready)
+            {
+                Check(HasStory && N(Bag)==0 && N(MaterialBag)==0,Locale.T("此槽没有可用的本篇或育成记录。"));
+                return;
+            }
+            Range(N(Gold), 0, 999999999, Locale.T("持有 G"));
+            if(InGacha)
+            {
+                Range(N(LiveWallet),0,999999999,Locale.T("钱包 G"));
+                Range(N(LiveDisplay),0,999999999,Locale.T("抽卡显示 G"));
+            }
+            Range(N(FloorRecord), 0, 101, Locale.T("最深层记录"));
+            Range(N(NextItem), 0, int.MaxValue - 10000, Locale.T("库存序号"));
             for (int k=0; k<=6; k++)
             {
                 int p=Bag+BagSize*k;
-                Check(N(p)==300, "存档的物品栏容量不符。");
-                Range(N(p+4),0,300,"物品栏数量");
+                Check(N(p)==300, Locale.T("存档的物品栏容量不符。"));
+                Range(N(p+4),0,300,Locale.T("物品栏数量"));
             }
             for (int index=1;index<=53;index++)
                 for(int slot=0;slot<3;slot++)
@@ -94,27 +110,27 @@ namespace V3Studio
                     int p = Address(index,slot), id = N(p);
                     if (id == 0) continue;
                     Check(Catalog.People.TryGetValue(id,out var person) && person.Index == index && N(p+12)==slot,
-                        "育成角色与保存栏位不匹配，已停止。");
+                        Locale.T("育成角色与保存栏位不匹配，已停止。"));
                     ValidatePerson(p);
                 }
             foreach (int p in Party())
             {
-                Check(Catalog.People.ContainsKey(N(p)) && N(p+12)>=0 && N(p+12)<=2, "无法识别队员的育成栏位。");
+                Check(Catalog.People.ContainsKey(N(p)) && N(p+12)>=0 && N(p+12)<=2, Locale.T("无法识别队员的育成栏位。"));
                 ValidatePerson(p);
             }
-            Check(N(Roster)==0 && N(Roster+4)==1, "育成列表标识不符。");
+            Check(N(Roster)==0 && N(Roster+4)==1, Locale.T("育成列表标识不符。"));
             if (HasBoard) ValidatePerson(Student);
         }
         private void ValidatePerson(int p)
         {
-            Range(N(p+4),1,99,"等级");
-            Range(N(p+8),0,2,"稀有度");
+            Range(N(p+4),1,99,Locale.T("等级"));
+            Range(N(p+8),0,2,Locale.T("稀有度"));
             for(int j=0;j<8;j++)
             {
                 double v = Base(p,j)+Extra(p,j);
-                Check(!double.IsNaN(v) && !double.IsInfinity(v) && v>-100000 && v<1000000, "角色属性格式异常。");
+                Check(!double.IsNaN(v) && !double.IsInfinity(v) && v>-100000 && v<1000000, Locale.T("角色属性格式异常。"));
             }
-            for(int j=0;j<5;j++) Range(N(p+128+4*j),0,600,"技能编号");
+            for(int j=0;j<5;j++) Range(N(p+128+4*j),0,600,Locale.T("技能编号"));
         }
         internal static int Address(int index,int slot) => Roster + (index*3+slot)*Stride;
         internal IEnumerable<int> Graduates()
@@ -137,7 +153,7 @@ namespace V3Studio
             return N(m)==N(p) && N(m+12)==N(p+12) ? m : p;
         }
         internal int Partner(int p) => Party().FirstOrDefault(x=>Master(x)==p);
-        internal string Label(int p) => Catalog.Name(N(p)) + (p==Student ? " · 本局" : " #" + (N(p+12)+1));
+        internal string Label(int p) => Catalog.Name(N(p)) + (p==Student ? Locale.T(" · 本局") : " #" + (N(p+12)+1));
         internal static int BaseAt(int j) => j<2 ? 60+12*j : 80+8*(j-2);
         internal float Base(int p,int j) => j<2 ? N(p+BaseAt(j)) : F(p+BaseAt(j));
         internal float Extra(int p,int j) => j<2 ? N(p+BaseAt(j)+4) : F(p+BaseAt(j)+4);
@@ -163,27 +179,32 @@ namespace V3Studio
             // The running RPG keeps the deployed unit separate from its graduate.
             int p=InDungeon?at:Master(at);
             Check((p==Student && HasBoard) || (p>=Roster+Stride*3 && p<Roster+162*Stride && (p-Roster)%Stride==0)
-                || (p>=Team && p<TeamEnd && (p-Team)%Stride==0), "没有有效的角色记录。");
-            Check(Catalog.People.ContainsKey(N(p)), "空栏位不能直接编辑。");
+                || (p>=Team && p<TeamEnd && (p-Team)%Stride==0), Locale.T("没有有效的角色记录。"));
+            Check(Catalog.People.ContainsKey(N(p)), Locale.T("空栏位不能直接编辑。"));
             yield return p;
             if(!InDungeon && p<Student)
                 foreach(int t in Party()) if(Master(t)==p) yield return t;
         }
-        internal void SetGold(int g) => Put(Gold, Range(g,0,GoldCap,"持有 G"));
+        internal void SetGold(int g)
+        {
+            Check(!InGacha || Gacha.Ready,Locale.T("请先回到选择抽卡次数的菜单，等抽卡和保存结束。"));
+            Put(Gold,Range(g,0,GoldCap,Locale.T("持有 G")));
+            if(InGacha){Put(LiveWallet,g);Put(LiveDisplay,g);}
+        }
         internal void Unlock(Person person,int mask)
         {
             int i=CardFlags+person.Index-1;
-            Data[i]|=(byte)Range(mask,1,7,"卡片种类");
+            Data[i]|=(byte)Range(mask,1,7,Locale.T("卡片种类"));
         }
         internal void SetRank(int at,int rank)
         {
-            Range(rank,0,2,"稀有度");
+            Range(rank,0,2,Locale.T("稀有度"));
             foreach(int p in Mirrors(at)) Put(p+8,rank);
             if(!InDungeon || at<Team)Unlock(Catalog.People[N(at)],1<<rank);
         }
         internal void SetLevel(int at,int level)
         {
-            Range(level,1,99,"等级");
+            Range(level,1,99,Locale.T("等级"));
             foreach(int p in Mirrors(at))
             {
                 Put(p+4,level);
@@ -205,7 +226,7 @@ namespace V3Studio
         }
         internal void SetTotal(int at,int j,int total)
         {
-            Range(j,0,7,"属性");Range(total,1,999,Catalog.Stats[j]);
+            Range(j,0,7,Locale.T("属性"));Range(total,1,999,Catalog.Stats[j]);
             foreach(int p in Mirrors(at)) SetTotalRaw(p,j,total);
         }
         internal void Heal(int at)
@@ -219,8 +240,8 @@ namespace V3Studio
         internal void SetSkills(int at,IEnumerable<int> chosen)
         {
             int[] vals=chosen.Where(x=>x!=0).ToArray();
-            Check(vals.Length<=5 && vals.All(x=>Catalog.SkillById.ContainsKey(x)), "只能使用 5 个以内的可学习技能。");
-            Check(vals.Select(x=>(x-1)/10).Distinct().Count()==vals.Length,"同一种技能只能装备一次。");
+            Check(vals.Length<=5 && vals.All(x=>Catalog.SkillById.ContainsKey(x)), Locale.T("只能使用 5 个以内的可学习技能。"));
+            Check(vals.Select(x=>(x-1)/10).Distinct().Count()==vals.Length,Locale.T("同一种技能只能装备一次。"));
             Array.Sort(vals);
             foreach(int p in Mirrors(at))
                 for(int j=0;j<5;j++) Put(p+128+4*j,j<vals.Length?vals[j]:0);
@@ -233,24 +254,24 @@ namespace V3Studio
         }
         internal void SetShards(int j,int n)
         {
-            Check(HasBoard,"未检测到育成中的角色。");
-            Put(Shards+4*Range(j,0,2,"颜色"), Range(n,0,999,"才能碎片"));
+            Check(HasBoard,Locale.T("未检测到育成中的角色。"));
+            Put(Shards+4*Range(j,0,2,Locale.T("颜色")), Range(n,0,999,Locale.T("才能碎片")));
         }
         internal void SetTurn(int turn)
         {
-            Check(HasBoard,"未检测到育成中的角色。");
-            Range(turn,0,35,"月份");
-            Check(turn/12==N(YearIndex), "只允许在本学年内调整月份，以免跨过考试。");
+            Check(HasBoard,Locale.T("未检测到育成中的角色。"));
+            Range(turn,0,35,Locale.T("月份"));
+            Check(turn/12==N(YearIndex), Locale.T("只允许在本学年内调整月份，以免跨过考试。"));
             Put(MonthIndex,turn%12);
         }
         internal void AddGraduate(Person person,int slot,int rank,int build)
         {
-            Check(!Live && Ready, "只能在已初始化的离线存档中添加角色。");
-            Range(slot,0,2,"栏位");Range(rank,0,2,"稀有度");Range(build,0,Catalog.Builds.Length-1,"技能组合");
+            Check(!Live && Ready, Locale.T("只能在已初始化的离线存档中添加角色。"));
+            Range(slot,0,2,Locale.T("栏位"));Range(rank,0,2,Locale.T("稀有度"));Range(build,0,Catalog.Builds.Length-1,Locale.T("技能组合"));
             int p=Address(person.Index,slot);
             Check(N(p)==0 && N(p+4)==1 && Enumerable.Range(0,Stride/4).All(j=>j==1 || N(p+j*4)==0),
-                "这个育成栏位并非原始空栏，已停止添加。");
-            Check(!Party().Any(x=>Catalog.People[N(x)].Index==person.Index && N(x+12)==slot), "迷宫中已有该栏位的记录。");
+                Locale.T("这个育成栏位并非原始空栏，已停止添加。"));
+            Check(!Party().Any(x=>Catalog.People[N(x)].Index==person.Index && N(x+12)==slot), Locale.T("迷宫中已有该栏位的记录。"));
             Put(p,person.Id);Put(p+12,slot);
             for(int j=0;j<5;j++) Put(p+16+8*j,-1);
             SetRank(p,rank); SetLevel(p,99); SetSkills(p,Catalog.BuildIds[build]);

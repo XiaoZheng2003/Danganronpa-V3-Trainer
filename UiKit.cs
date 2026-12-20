@@ -118,7 +118,7 @@ namespace V3Studio
         }
         internal static TextBox Edit(string value,string hint,bool number=false)
         {
-            var box=new TextBox{Text=value,MaxLength=number?8:50,FontSize=number?16:13, VerticalAlignment=VerticalAlignment.Center}.With(hint);
+            var box=new TextBox{Text=value,MaxLength=number?9:50,FontSize=number?16:13, VerticalAlignment=VerticalAlignment.Center}.With(hint);
             if(number)
             {
                 InputMethod.SetIsInputMethodEnabled(box,false);

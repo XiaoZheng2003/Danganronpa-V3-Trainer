@@ -27,7 +27,7 @@ namespace V3Studio
                 origin=start;slot=start+GameLink.Length+32;
                 host=slot+0x100; task=slot+0x200; student=slot+0x400;deck=slot+0x6000;
                 Put64(slot+8,host);Put64(host,image+GameLink.HostTable);Put64(host+8,task);
-                Put64(task,image+GameLink.BoardTable);
+                Put64(task,image+GameLink.BoardTable);Put64(task+0xB8,0);
                 Copy(Encoding.ASCII.GetBytes("SuccessMainTask\0"),0,task+8,16);
                 Put64(task+0x28,host+0x38);Put64(task+0x90,student);Put64(task+0xA0,deck);
                 Put64(student+0x1308,image+GameLink.StudentTable);

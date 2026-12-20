@@ -13,7 +13,7 @@ namespace V3Studio
     {
         // Independent synthetic process. The checkpoint, graduate and current party
         // deliberately disagree. No production game handle is used by these tests.
-        private sealed class DungeonFixture : IDisposable
+        private sealed partial class DungeonFixture : IDisposable
         {
             private readonly long start,slot,root,image,host,task,party,units,bank,wallet,serial,store,actors,other;
             private byte[] shadow;
@@ -76,8 +76,8 @@ namespace V3Studio
             {
                 image=Process.GetCurrentProcess().MainModule.BaseAddress.ToInt64();
                 start=origin;slot=anchor;
-                root=Marshal.AllocHGlobal(0xA0000).ToInt64();
-                Copy(root,new byte[0xA0000],0,0xA0000);
+                root=Marshal.AllocHGlobal(0xAC000).ToInt64();
+                Copy(root,new byte[0xAC000],0,0xAC000);
                 host=root;task=root+0x80;party=root+0x180;units=root+0x208;
                 wallet=root+0x800;serial=root+0x840;store=root+0x900;
                 bank=root+0x1000;actors=root+0x5B000;other=root+0x74000;
@@ -112,6 +112,7 @@ namespace V3Studio
             }
             internal bool Control(string command)
             {
+                if(command.StartsWith("draw-") || command.StartsWith("story-"))return ExtraCommand(command);
                 if(command=="rpg")
                 {
                     savedBoard=P(slot+8);W(slot+8,0);

@@ -10,8 +10,8 @@
     <RootNamespace>V3Studio</RootNamespace>
     <Product>V3 育成工坊</Product>
     <AssemblyTitle>V3 育成工坊</AssemblyTitle>
-    <Description>新枪弹辩驳 V3 · 育成计划与绝望迷宫编辑器</Description>
-    <Version>1.5.0</Version>
+    <Description>新枪弹辩驳 V3 · 本篇、红鲑鱼、育成计划与绝望迷宫编辑器</Description>
+    <Version>1.6.0</Version>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Deterministic>true</Deterministic>
     <DebugType>none</DebugType>
@@ -25,6 +25,9 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Model\Catalog.tsv" LogicalName="V3Studio.Catalog"/>
+    <EmbeddedResource Include="Model\Story.tsv" LogicalName="V3Studio.Story"/>
+    <EmbeddedResource Include="Model\Names.tsv" LogicalName="V3Studio.Names"/>
+    <EmbeddedResource Include="Model\Text.tsv" LogicalName="V3Studio.Text"/>
     <Reference Include="System.Xaml" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.IO.Compression" />

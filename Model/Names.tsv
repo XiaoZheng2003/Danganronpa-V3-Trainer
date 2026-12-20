@@ -1,0 +1,667 @@
+chars/1	最原終一	Shuichi Saihara	サイハラ シュウイチ
+chars/2	百田解斗	Kaito Momota	モモタ カイト
+chars/3	星龍馬	Ryoma Hoshi	ホシ リョウマ
+chars/4	天海蘭太郎	Rantaro Amami	アマミ ランタロウ
+chars/5	獄原權太	Gonta Gokuhara	ゴクハラ ゴンタ
+chars/6	王馬小吉	Kokichi Oma	オウマ コキチ
+chars/7	真宮寺是清	Korekiyo Shinguji	シングウジ コレキヨ
+chars/8	機望	K1-B0	キーボ
+chars/9	東條斬美	Kirumi Tojo	トウジョウ キルミ
+chars/10	夢野秘密子	Himiko Yumeno	ユメノ ヒミコ
+chars/11	春川魔姬	Maki Harukawa	ハルカワ マキ
+chars/12	茶柱轉子	Tenko Chabashira	チャバシラ テンコ
+chars/13	白銀紡	Tsumugi Shirogane	シロガネ ツムギ
+chars/14	夜長安琪	Angie Yonaga	ヨナガ アンジー
+chars/15	入間美兔	Miu Iruma	イルマ ミウ
+chars/16	赤松楓	Kaede Akamatsu	アカマツ カエデ
+chars/21	黑白熊	Monokuma	モノクマ
+chars/101	苗木誠	Makoto Naegi	ナエギ マコト
+chars/102	石丸清多夏	Kiyotaka Ishimaru	イシマル キヨタカ
+chars/103	十神白夜	Byakuya Togami	トガミ ビャクヤ
+chars/104	大和田紋土	Mondo Owada	オオワダ モンド
+chars/105	桑田里昂	Leon Kuwata	クワタ レオン
+chars/106	山田一二三	Hifumi Yamada	ヤマダ ヒフミ
+chars/107	葉隱康比呂	Yasuhiro Hagakure	ハガクレ ヤスヒロ
+chars/108	不二咲千尋	Chihiro Fujisaki	フジサキ チヒロ
+chars/109	舞園沙耶香	Sayaka Maizono	マイゾノ サヤカ
+chars/110	霧切響子	Kyoko Kirigiri	キリギリ キョウコ
+chars/111	朝日奈葵	Aoi Asahina	アサヒナ アオイ
+chars/112	腐川冬子	Toko Fukawa	フカワ トウコ
+chars/113	屠殺者翔	Genocide Jack	ジェノサイダー ショウ
+chars/114	大神櫻	Sakura Ogami	オオガミ サクラ
+chars/115	瑟雷絲蒂亞·盧登堡	Celestia Ludenberg	セレスティア・ルーデンベルク
+chars/116	江之島盾子	Junko Enoshima	エノシマ ジュンコ
+chars/117	江之島盾子（骸）	Junko (Mukuro)	江ノ島盾子（むくろ）
+chars/118	戰刃骸	Mukuro Ikusaba	戦刃むくろ
+chars/121	日向創	Hajime Hinata	ヒナタ ハジメ
+chars/122	狛枝凪斗	Nagito Komaeda	コマエダ ナギト
+chars/123	十神白夜（詐欺師）	Ultimate Imposter	十神白夜（詐欺師）
+chars/124	田中眼蛇夢	Gundham Tanaka	タナカ ガンダム
+chars/125	左右田和一	Kazuichi Soda	ソウダ カズイチ
+chars/126	花村輝輝	Teruteru Hanamura	ハナムラ テルテル
+chars/127	貳大貓丸	Nekomaru Nidai	ニダイ ネコマル
+chars/128	九頭龍冬彥	Fuyuhiko Kuzuryu	クズリュウ フユヒコ
+chars/129	終里赤音	Akane Owari	オワリ アカネ
+chars/130	七海千秋	Chiaki Nanami	ナナミ チアキ
+chars/131	索妮亞·內瓦麥	Sonia Nevermind	ソニア・ネヴァーマインド
+chars/132	西園寺日寄子	Hiyoko Saionji	サイオンジ ヒヨコ
+chars/133	小泉真昼	Mahiru Koizumi	コイズミ マヒル
+chars/134	罪木蜜柑	Mikan Tsumiki	ツミキ ミカン
+chars/135	澪田唯吹	Ibuki Mioda	ミオダ イブキ
+chars/136	邊古山邊古	Peko Pekoyama	ペコヤマ ペコ
+chars/137	神座出流	Izuru Kamukura	カムクラ イズル
+chars/138	黑白美	Monomi	モノミ
+chars/139	兔兔美	Usami	ウサミ
+presents/0	烏龍茶	Oolong Tea	ウーロン茶
+presents/1	珍珠果汁	Boba Tea	タピオカジュース
+presents/2	薑茶	Ginger Tea	しょうが湯
+presents/3	克麗奧佩托拉的真珠	Cleopatra's Pearl Cocktail	クレオパトラの真珠
+presents/4	不死酒FREE	Non-Alcoholic Drink of Immortality	不死の酒フリー
+presents/5	番茄醬	Ketchup	ケチャップ
+presents/6	砂糖	Sugar	砂糖
+presents/7	橄欖油	Olive Oil	オリーブオイル
+presents/8	太空蛋糕	Astro Cake	アストロケーキ
+presents/9	氣球炸彈泡泡糖	Bubble Bomb Gum	風船爆弾ガム
+presents/10	楓糖法奇	Maple Fudge	メープルファッジ
+presents/11	脫水優格	Greek Yogurt	水切りヨーグルト
+presents/12	兔子蘋果	Bunny Apples	うさぎりんご
+presents/13	超硬冰淇淋	Rock Hard Ice Cream	ガチカチアイス
+presents/14	壽喜燒牛奶糖	Sukiyaki Caramel	すき焼きキャラメル
+presents/15	薄荷香菸糖	Candy Cigarette	ハッカシガレット
+presents/16	某人的臉的餃子	Gyoza In the Shape of a Face	誰かの顔の餃子
+presents/17	銀耳環	Silver Earring	シルバーピアス
+presents/18	水晶手鐲	Crystal Bangle	クリスタルバングル
+presents/19	條紋領帶	Striped Necktie	ストライプのネクタイ
+presents/20	五花大綁靴	Bondage Boots	がんじがらめブーツ
+presents/21	才囚學園的手環	Ultimate Academy Bracelet	才囚学園の腕輪
+presents/22	運動衣	Workout Clothes	トレーニングウェア
+presents/23	黑白甚平	Mono-Jinbei	モノ甚平
+presents/24	秋色披肩	Autumn-Colored Scarf	秋色ストール
+presents/25	手織毛衣	Hand-Knit Sweater	手編みのセーター
+presents/26	應援團長長外套	Cheer Coat Uniform	応援団長コート
+presents/27	指甲油刷	Nail Brush	ネイルブラシ
+presents/28	可穿式毯子	Wearable Blanket	着込む毛布
+presents/29	貝雷帽	Beret	ベレー帽
+presents/30	瓢蟲胸針	Ladybug Brooch	てんとう虫のブローチ
+presents/31	袖扣	Cufflinks	カフスボタン
+presents/32	狗牌	Dog Tag	ドッグタグ
+presents/33	機器人用白鬍子	White Robot Mustache	ロボット用白ヒゲ
+presents/34	兇手篇章	Book of the Blackened	クロの章
+presents/35	哈姆的心情	Feelings of Ham	はむのきもち
+presents/36	桌上遊記	Travel Journal	机上トラベル紀行
+presents/37	修成正果☆咒語全集	Dreams Come True ☆ Spell Book	恋が叶う☆おまじない全集
+presents/38	榻上故事	Story of Tokono	床之物語
+presents/39	少年清涼誌	Spla-Teen Vogue	スコラティーン
+presents/40	快樂動物園	Fun Book of Animals	たのしいどうぶつえん
+presents/41	最新零件型錄	Latest Machine Parts Catalog	最新パーツカタログ
+presents/42	不鏽鋼托盤	Stainless Tray	ステンレストレイ
+presents/43	網球組	Tennis Ball Set	テニスボールセット
+presents/44	高規格耳機	High-End Headphones	ハイエンドヘッドホン
+presents/45	泰迪熊	Teddy Bear	テディベア
+presents/46	牛奶拼圖	Milk Puzzle	ミルクパズル
+presents/47	幻象魔杖	Illusion Rod	マボロシロッド
+presents/48	化妝鏡	Hand Mirror	ハンドミラー
+presents/49	角色扮演行李箱	Prop Carrying Case	レイヤーキャリーバッグ
+presents/50	日本人偶的假髮	Japanese Doll Wig	日本人形のウィッグ
+presents/51	美圖羞羞	Photoshop Software	フォト盛ール
+presents/52	縫紉包	Sewing Kit	ソーイングセット
+presents/53	焰閃雷	Flame Thunder	フレイムサンダー
+presents/54	老舊樂譜	Tattered Music Score	古びた楽譜
+presents/55	藍染褶裙	Indigo Hakama	藍染袴
+presents/56	時髦眼鏡	Fashionable Glasses	クールグラス
+presents/57	黃金色紙	Gold Origami	ゴールデン折り紙
+presents/58	月球車模型	Plastic Moon Buggy Model	ムーンバギープラモデル
+presents/59	我是繪本作家哦	I'm a Picture Book Artist!	絵本作家ですのよ
+presents/60	握力器	Hand Grips	ハンドグリップ
+presents/61	紀念幣套組	Commemorative Medal Set	記念メダルセット
+presents/62	節拍器	Metronome	メトロノーム
+presents/63	速寫本	Sketchbook	クロッキーブック
+presents/64	素描人偶	Art Manikin	デッサン人形
+presents/65	鴿子飼料	Bird Food	ハトのえさ
+presents/66	多語代言者	Proxilingual Device	代理ンガル
+presents/67	鳴蟲葫蘆	Gourd Insect Trap	ひょうたん虫具
+presents/68	正榕盆栽	Potted Banyan Tree	ガジュマルの鉢
+presents/69	面紙	Pocket Tissue	ポケットティッシュ
+presents/70	舞動過頭的埴輪	Dancing Haniwa	過剰に踊るはにわ
+presents/71	懶人工作椅	Work Chair Of Doom	人をダメにする作業椅子
+presents/72	三次沙包	3-Hit KO Sandbag	三度サンドバッグ
+presents/73	運動毛巾	Sports Towel	スポーツタオル
+presents/74	鋼鐵眼鏡盒	Steel Glasses Case	ハガネメガネケース
+presents/75	機器人油料	Robot Oil	ロボット用オイル
+presents/76	時鐘型遊戲機	Clock-Shaped Game Console	時計型ゲーム機
+presents/77	任意遮陽傘	Everywhere Parasol	どこでもパラソル
+presents/78	三層午餐盒	Three-Layered Lunch Box	三段ランチボックス
+presents/79	鋁製水壺	Aluminum Water Bottle	アルミの水筒
+presents/80	水晶寶寶	Jelly Balls	ジェリービーズ
+presents/81	樂觀加溼機	Upbeat Humidifier	前向きな加湿機
+presents/82	專一指針	Earnest Compass	一途コンパス
+presents/83	旋轉舞人偶	Semazen Doll	セマーゼン人形
+presents/84	巴塞羅斯風向雞	Weathercock of Barcelos	バルセロスの風見鶏
+presents/85	感嘆枕頭	Pillow of Admiration	感嘆の枕
+presents/86	自相殘殺四十六手	46 Moves of the Killing Game	コロシアイ四十六手
+presents/87	猴爪	Monkey's Paw	猿の手
+presents/88	噴泉裝飾	Art Piece of Spring	泉のオブジェ
+presents/89	電動風暴	Electric Tempest	エレキテンペスト
+presents/90	宇宙蛋	Space Egg	宇宙のたまご
+presents/91	死亡旗	Death Flag	死亡フラッグ
+presents/92	生存旗	Survival Flag	生存フラッグ
+presents/93	小幫手小虎	Helping Yacchi	お助けヤッチー君
+presents/94	母星	Home Planet	ホームプラネット
+presents/95	強運鈕扣	Super Lucky Button	強運のボタン
+presents/96	閃亮亮清潔布	Sparkly Sheet	キラッと光るシート
+presents/97	吊床	Hammock	ハンモック
+presents/98	除臭噴霧	Cleansing Air Freshener	浄臭スプレー
+presents/99	占卜用花	Flower for Floromancy	占い用フラワー
+presents/100	萬壽菊種子	Marigold Seeds	マリーゴールドの種
+presents/101	猜拳遊戲卡	Rock-Paper-Scissors Cards	ジャンケンゲームカード
+presents/102	完美雷射槍	Perfect Laser Gun	完璧なレーザーガン
+presents/103	某人的學生證	Someone's Student ID	誰かの学生証
+presents/104	熊耳	Bear Ears	クマミミ
+presents/105	超高中級的人狼	Dangan Werewolf	超高校級の人狼
+presents/106	觸手機	Tentacle Machine	触手マスィーン
+presents/107	米飯積木	Rice Toy Blocks	ごはんのつみき
+presents/108	宇宙毯	Cosmic Blanket	コズミックブランケット
+presents/109	全自動刨冰機	Fully-Automated Shaved Ice Machine	フルオートかき氷機
+presents/110	男人的浪漫砲	Gun of Man's Passion	男のロマン砲
+presents/111	純白模型刀	Pure-White Practice Sword	純白の模擬刀
+presents/112	黑帶	Dark Belt	ダークベルト
+presents/129	愛情鑰匙	Key of Love	愛の鍵
+presents/141	外出票	Date Ticket	デートチケット
+presents/142	黑白維他命V3	Monomergen-C	モノナミンV3
+trial/0	引人注目的發言力	Attentive Influence	注目の発言力
+trial/1	眾人稱羨的發言力	Envious Influence	羨望の発言力
+trial/2	超群絕倫的集中力	Extraordinary Focus	抜群の集中力
+trial/3	威脅眾生的集中力	Menacing Focus	脅威の集中力
+trial/4	長時間思考	Lost in Thought	長考
+trial/5	個人魅力	Charisma	カリスマ
+trial/6	冷靜沉著	Cool and Composed	冷静沈着
+trial/7	明鏡止水	Tranquility	明鏡止水
+trial/8	退檔	Downshift	シフトダウン
+trial/9	進檔	Upshift	シフトアップ
+trial/10	雷射光線	Laser Beam	レーザービーム
+trial/11	快速扳機	Trigger Happy	トリガーハッピー
+trial/12	天靈靈地靈靈	Abracadabra	ちちんぷいぷい
+trial/13	超自然現象	Supernatural Phenomenon	超常現象
+trial/14	生存力	Viability	生存力
+trial/15	解放右腦潛能	Neural Liberation	右脳解放
+trial/16	妄想	Delusion	妄想
+trial/17	打理床鋪	Bed Making	ベッドメイク
+trial/18	張羅資金	Financing	資金調達
+trial/19	殺人扣球	Killer Smash	殺人スマッシュ
+trial/20	機關槍	Machine Gun	マシンガン
+trial/21	散彈槍	Shotgun	ショットガン
+trial/22	手榴彈	Grenade	グレネード
+trial/23	零距離射擊	Point Blank	零距離射撃
+trial/24	機器人之眼	Digital Love	ロボット・アイ
+trial/25	善意的謊言	Kind Lie	やさしい嘘
+trial/26	心眼	Mind's Eye	心眼
+trial/27	聖德太子	Saint Miko's Ability	聖徳太子
+trial/28	無聲	Librarian's Glare	サイレントヴォイス
+trial/29	先發制人拳	First Strike	先制パンチ
+trial/30	連彈	Piano Duet	連弾
+trial/31	若隱若現	Just a Peek	チラリズム
+trial/32	頭文字A	Initial A	頭文字A
+trial/33	神的直覺	Atua's Intuition	神の直観
+trial/34	頭腦清晰	Clear Mind	頭脳明晰
+trial/35	TwinSix	Twin Six	ツインシックス
+trial/36	太空漫步	Spacewalk	宇宙遊泳
+trial/37	生殺大權	Power of Life and Death	活殺自在
+trial/38	胴田貫	Zanbato	胴田貫
+trial/39	圓轉之理	Laws of the Globe	円転の理
+trial/40	安全第一	Safety First	安全第一
+trial/41	地毯式搜索	Operation Giant Roller	ローラー作戦
+trial/42	透視護目鏡	XXX-Ray Goggles	ミエールゴーグル
+trial/43	高昂情緒	High Tension	ハイテンション
+trial/44	節奏天堂	Beat Heaven	ビート天国
+trial/45	野性的甦醒	Wild Awakening	野生の目覚め
+trial/46	二次元愛	2D Love	二次元愛
+trial/47	安藤狡猾子	Undo Trois	安藤スル子
+skills/1	正劍突刺	Sword Stab	正剣突き
+skills/11	五月雨拳	Summer Rain Fist	五月雨拳
+skills/21	雙刃突刺	Double-Edged Stab	諸刃突き
+skills/31	暗殺	Assassination	暗殺
+skills/41	烈隼踢	Falcon Kick	隼蹴り
+skills/51	無人斬	Blade Flurry	無人斬り
+skills/61	疾風拳	Gale Fist	疾風拳
+skills/71	積蓄熱情	Fighting Spirit	気合溜め
+skills/81	替身	Sacrifice	身代わり
+skills/91	超防御	Ultra Defense	超防御
+skills/141	冰水凍結	Ice Freeze	氷水凍結
+skills/151	冰水凍結·全	Ice Freeze All	氷水凍結・全体
+skills/161	送電麻痹	Electric Paralyze	送電麻痺
+skills/171	送電麻痹·全	Electric Paralyze All	送電麻痺・全体
+skills/181	逆流噴射	Wind Jet	逆風噴射
+skills/191	逆流噴射·全	Wind Jet All	逆風噴射・全体
+skills/201	消除狀態	Dispel	状態解除
+skills/211	集中吸收	Focus Absorb	集中吸収
+skills/231	強制劇毒	Poison	毒付与
+skills/251	強制失明	Blind	暗闇付与
+skills/261	強制混亂	Confuse	混乱付与
+skills/271	強制詛咒	Curse	呪い付与
+skills/281	強制睡眠	Sleep	睡眠付与
+skills/301	治療發言	Recover Influence	発言治療
+skills/311	注入斗魂	Revive	闘魂注入
+skills/321	治療異常	Cure Status	異常治療
+skills/331	強制興奮	Excite	興奮付与
+skills/341	冰凍防壁	Ice Barrier	氷の防壁
+skills/351	雷擊防壁	Electric Barrier	雷の防壁
+skills/361	疾風防壁	Wind Barrier	風の防壁
+skills/371	強化臂力	Strength Up	腕力強化
+skills/381	強化體力	Defense Up	体力強化
+skills/391	強化智慧	Intellect Up	知力強化
+skills/401	強化速度	Speed Up	素早さ強化
+skills/411	強化耐力	Fortitude Up	忍耐強化
+skills/421	強化幸運	Luck Up	幸運強化
+skills/451	存在霧中	Mist	霧隠れ
+skills/471	攻擊威力提升	Attack Power Up	攻撃威力アップ
+skills/481	爆擊威力提升	Critical Power Up	会心威力アップ
+skills/491	技能攻擊威力提升	Skill Power Up	スキル威力アップ
+skills/501	冰屬性威力提升	Ice Power Up	氷威力アップ
+skills/511	雷屬性威力提升	Electric Power Up	雷威力アップ
+skills/521	風屬性威力提升	Wind Power Up	風威力アップ
+skills/531	威嚇提升	Intimidation Up	威圧アップ
+skills/541	防御提升	Guard Up	防御アップ
+skills/551	異常耐力提升	Status Resist Up	異常耐性アップ
+skills/561	覺醒提升	Awakening Up	覚醒アップ
+skills/571	掉落提升	Drop Rate Up	ドロップ率アップ
+skills/581	取得G提升	G Gain Up	獲得Gアップ
+eq/1001	鈍長刀	Dull Sword	鈍い刀
+eq/1002	長刀	Sword	刀
+eq/1003	長刀2	Sword 2	刀2
+eq/1004	沖刺長刀	Dash Sword	ダッシュ刀
+eq/1005	渦輪長刀	Turbo Sword	ターボ刀
+eq/1006	超級長刀	Super Sword	スーパー刀
+eq/1007	終極長刀	Ultimate Sword	究極の刀
+eq/1008	高速長刀	High-Speed Sword	高速刀
+eq/1009	長刀ZERO	Sword ZERO	刀ZERO
+eq/1010	V長刀	V Sword	V刀
+eq/1011	長刀EX	Sword EX	刀EX
+eq/1012	長刀3	Sword 3	刀3
+eq/1013	震撼長刀	Impact Sword	衝撃の刀
+eq/1014	強擊長刀	Heavy Sword	強打の刀
+eq/1015	長刀4	Sword 4	刀4
+eq/1016	長刀5	Sword 5	刀5
+eq/1017	極限長刀	Limit Sword	極限の刀
+eq/1018	新長刀	Neo Sword	新しい刀
+eq/1019	終末長刀	Final Sword	終末の刀
+eq/1020	長刀V3	Sword V3	刀V3
+eq/1021	鈍槍	Dull Hacker Gun	鈍いハッキング銃
+eq/1022	黑客槍	Hacker Gun	ハッキング銃
+eq/1023	黑客槍2	Hacker Gun 2	ハッキング銃2
+eq/1024	沖刺黑客槍	Dash Hacker Gun	ダッシュハッキング銃
+eq/1025	渦輪黑客槍	Turbo Hacker Gun	ターボハッキング銃
+eq/1026	超級黑客槍	Super Hacker Gun	スーパーハッキング銃
+eq/1027	終極黑客槍	Ultimate Hacker Gun	究極のハッキング銃
+eq/1028	高速槍	High-Speed Hacker Gun	高速ハッキング銃
+eq/1029	黑客槍ZERO	Hacker Gun ZERO	ハッキング銃ZERO
+eq/1030	黑客槍V	V Hacker Gun	Vハッキング銃
+eq/1031	黑客槍EX	Hacker Gun EX	ハッキング銃EX
+eq/1032	黑客槍3	Hacker Gun 3	ハッキング銃3
+eq/1033	震撼黑客槍	Impact Hacker Gun	衝撃のハッキング銃
+eq/1034	強擊黑客槍	Heavy Hacker Gun	強打のハッキング銃
+eq/1035	黑客槍4	Hacker Gun 4	ハッキング銃4
+eq/1036	黑客槍5	Hacker Gun 5	ハッキング銃5
+eq/1037	極限黑客槍	Limit Hacker Gun	極限のハッキング銃
+eq/1038	新黑客槍	Neo Hacker Gun	新しいハッキング銃
+eq/1039	終末黑客槍	Final Hacker Gun	終末のハッキング銃
+eq/1040	黑客槍V3	Hacker Gun V3	ハッキング銃V3
+eq/1041	鈍長杖	Dull Staff	鈍い杖
+eq/1042	長杖	Staff	杖
+eq/1043	長杖2	Staff 2	杖2
+eq/1044	沖刺長杖	Dash Staff	ダッシュ杖
+eq/1045	渦輪長杖	Turbo Staff	ターボ杖
+eq/1046	超級長杖	Super Staff	スーパー杖
+eq/1047	終極長杖	Ultimate Staff	究極の杖
+eq/1048	高速長杖	High-Speed Staff	高速杖
+eq/1049	長杖ZERO	Staff ZERO	杖ZERO
+eq/1050	V長杖	V Staff	V杖
+eq/1051	長杖EX	Staff EX	杖EX
+eq/1052	長杖3	Staff 3	杖3
+eq/1053	震撼長杖	Impact Staff	衝撃の杖
+eq/1054	強擊長杖	Heavy Staff	強打の杖
+eq/1055	長杖4	Staff 4	杖4
+eq/1056	長杖5	Staff 5	杖5
+eq/1057	極限長杖	Limit Staff	極限の杖
+eq/1058	新長杖	Neo Staff	新しい杖
+eq/1059	終末長杖	Final Staff	終末の杖
+eq/1060	長杖V3	Staff V3	杖V3
+eq/1061	鈍盾牌	Dull Shield	鈍い盾
+eq/1062	盾牌	Shield	盾
+eq/1063	盾牌2	Shield 2	盾2
+eq/1064	沖刺盾牌	Dash Shield	ダッシュ盾
+eq/1065	渦輪盾牌	Turbo Shield	ターボ盾
+eq/1066	超級盾牌	Super Shield	スーパー盾
+eq/1067	終極盾牌	Ultimate Shield	究極の盾
+eq/1068	高速盾牌	High-Speed Shield	高速盾
+eq/1069	盾牌ZERO	Shield ZERO	盾ZERO
+eq/1070	V盾牌	V Shield	V盾
+eq/1071	盾牌EX	Shield EX	盾EX
+eq/1072	盾牌3	Shield 3	盾3
+eq/1073	震撼盾牌	Impact Shield	衝撃の盾
+eq/1074	強擊盾牌	Heavy Shield	強打の盾
+eq/1075	盾牌4	Shield 4	盾4
+eq/1076	盾牌5	Shield 5	盾5
+eq/1077	極限盾牌	Limit Shield	極限の盾
+eq/1078	新盾牌	Neo Shield	新しい盾
+eq/1079	終末盾牌	Final Shield	終末の盾
+eq/1080	盾牌V3	Shield V3	盾V3
+eq/1081	鍍金模型刀	Replica Sword	金箔の模擬刀
+eq/1082	菜刀	Kitchen Knife	包丁
+eq/1083	啞鈴	Dumbbell	ダンベル
+eq/1084	正義鐵錘	Justice Hammer	ジャスティスハンマー
+eq/1085	毒藥	Poison	毒薬
+eq/1086	鐵簽	Iron Skewer	鉄串
+eq/1087	金屬球棒	Metal Bat	金属バット
+eq/1088	上吊繩子	Rope	ロープ
+eq/1089	巨大鐵錘	Giant Hammer	巨大なハンマー
+eq/1090	瑞士刀	Swiss Army Knife	十徳ナイフ
+eq/1091	坤克尼爾之槍	Spear of Gungnir	グングニルの槍
+eq/1092	黑白熊特制毒藥	Monokuma Poison	モノクマ特製毒薬
+eq/1093	剪刀	Scissors	ハサミ
+eq/1094	鉛球	Shot Put Ball	砲丸
+eq/1095	食人魚	Piranha	ピラニア
+eq/1096	鍍金日本刀	Gilded Katana	金箔の日本刀
+eq/1097	鐮刀	Scythe	鎌
+eq/1098	廁所卷筒衛生紙	Toilet Paper	トイレットペーパー
+eq/1099	十字弓	Crossbow	ボウガン
+eq/1100	加壓機	Hydraulic Press	プレス機
+eq/1101	破爛的帽子	Ragged Hat	ボロボロの帽子
+eq/1102	廉價的帽子	Cheap Hat	安物の帽子
+eq/1103	普通的帽子	Plain Hat	普通の帽子
+eq/1104	高中生的帽子	Student Hat	高校生の帽子
+eq/1105	知性的帽子	Wise Hat	知的な帽子
+eq/1106	有力的帽子	Power Hat	力持ちの帽子
+eq/1107	安全的帽子	Safety Hat	安全な帽子
+eq/1108	努力家的帽子	Diligent Hat	努力家の帽子
+eq/1109	充滿才能的帽子	Talented Hat	才能の帽子
+eq/1110	超高中級的帽子	Ultimate Hat	超高校級の帽子
+eq/1111	勇氣的帽子	Brave Hat	勇気の帽子
+eq/1112	勝利的帽子	Victory Hat	勝利の帽子
+eq/1113	魔法的帽子	Magic Hat	魔法の帽子
+eq/1114	神明的帽子	Divine Hat	神の帽子
+eq/1115	黃金的帽子	Golden Hat	黄金の帽子
+eq/1116	大人的帽子	Adult Hat	大人の帽子
+eq/1117	王者的帽子	Royal Hat	王者の帽子
+eq/1118	希望的帽子	Hope Hat	希望の帽子
+eq/1119	傳說的帽子	Legendary Hat	伝説の帽子
+eq/1120	帽子V3	Hat V3	帽子V3
+eq/1121	破爛的制服	Ragged Uniform	ボロボロの制服
+eq/1122	廉價的制服	Cheap Uniform	安物の制服
+eq/1123	普通的制服	Plain Uniform	普通の制服
+eq/1124	高中生的制服	Student Uniform	高校生の制服
+eq/1125	知性的制服	Wise Uniform	知的な制服
+eq/1126	有力的制服	Power Uniform	力持ちの制服
+eq/1127	安全的制服	Safety Uniform	安全な制服
+eq/1128	努力家的制服	Diligent Uniform	努力家の制服
+eq/1129	充滿才能的制服	Talented Uniform	才能の制服
+eq/1130	超高中級的制服	Ultimate Uniform	超高校級の制服
+eq/1131	勇氣的制服	Brave Uniform	勇気の制服
+eq/1132	勝利的制服	Victory Uniform	勝利の制服
+eq/1133	魔法的制服	Magic Uniform	魔法の制服
+eq/1134	神明的制服	Divine Uniform	神の制服
+eq/1135	黃金的制服	Golden Uniform	黄金の制服
+eq/1136	大人的制服	Adult Uniform	大人の制服
+eq/1137	王者的制服	Royal Uniform	王者の制服
+eq/1138	希望的制服	Hope Uniform	希望の制服
+eq/1139	傳說的制服	Legendary Uniform	伝説の制服
+eq/1140	制服V3	Uniform V3	制服V3
+eq/1141	破爛的運動鞋	Ragged Sneakers	ボロボロのスニーカー
+eq/1142	廉價的運動鞋	Cheap Sneakers	安物のスニーカー
+eq/1143	普通的運動鞋	Plain Sneakers	普通のスニーカー
+eq/1144	高中生的運動鞋	Student Sneakers	高校生のスニーカー
+eq/1145	知性的運動鞋	Wise Sneakers	知的なスニーカー
+eq/1146	有力的運動鞋	Power Sneakers	力持ちのスニーカー
+eq/1147	安全的運動鞋	Safety Sneakers	安全なスニーカー
+eq/1148	努力家的運動鞋	Diligent Sneakers	努力家のスニーカー
+eq/1149	充滿才能的運動鞋	Talented Sneakers	才能のスニーカー
+eq/1150	超高中級的運動鞋	Ultimate Sneakers	超高校級のスニーカー
+eq/1151	勇氣的運動鞋	Brave Sneakers	勇気のスニーカー
+eq/1152	勝利的運動鞋	Victory Sneakers	勝利のスニーカー
+eq/1153	魔法的運動鞋	Magic Sneakers	魔法のスニーカー
+eq/1154	神明的運動鞋	Divine Sneakers	神のスニーカー
+eq/1155	黃金的運動鞋	Golden Sneakers	黄金のスニーカー
+eq/1156	大人的運動鞋	Adult Sneakers	大人のスニーカー
+eq/1157	王者的運動鞋	Royal Sneakers	王者のスニーカー
+eq/1158	希望的運動鞋	Hope Sneakers	希望のスニーカー
+eq/1159	傳說的運動鞋	Legendary Sneakers	伝説のスニーカー
+eq/1160	運動鞋V3	Sneakers V3	スニーカーV3
+eq/1161	破爛的護身符	Ragged Charm	ボロボロのお守り
+eq/1162	廉價的護身符	Cheap Charm	安物のお守り
+eq/1163	普通的護身符	Plain Charm	普通のお守り
+eq/1164	高中生的護身符	Student Charm	高校生のお守り
+eq/1165	知性的護身符	Wise Charm	知的なお守り
+eq/1166	有力的護身符	Power Charm	力持ちのお守り
+eq/1167	安全的護身符	Safety Charm	安全なお守り
+eq/1168	努力家的護身符	Diligent Charm	努力家のお守り
+eq/1169	充滿才能的護身符	Talented Charm	才能のお守り
+eq/1170	超高中級的護身符	Ultimate Charm	超高校級のお守り
+eq/1171	勇氣的護身符	Brave Charm	勇気のお守り
+eq/1172	勝利的護身符	Victory Charm	勝利のお守り
+eq/1173	魔法的護身符	Magic Charm	魔法のお守り
+eq/1174	神明的護身符	Divine Charm	神のお守り
+eq/1175	黃金的護身符	Golden Charm	黄金のお守り
+eq/1176	大人的護身符	Adult Charm	大人のお守り
+eq/1177	王者的護身符	Royal Charm	王者のお守り
+eq/1178	希望的護身符	Hope Charm	希望のお守り
+eq/1179	傳說的護身符	Legendary Charm	伝説のお守り
+eq/1180	護身符V3	Charm V3	お守りV3
+eq/1181	超高中級的偵探之證	Detective Badge	探偵の証
+eq/1182	超高中級的航天員之證	Astronaut Badge	宇宙飛行士の証
+eq/1183	超高中級的網球選手之證	Tennis Pro Badge	テニス選手の証
+eq/1184	超高中級的???之證	??? Badge	？？？の証
+eq/1185	超高中級的昆蟲博士之證	Entomologist Badge	昆虫博士の証
+eq/1186	超高中級的首腦之證	Supreme Leader Badge	総統の証
+eq/1187	超高中級的民俗學家之證	Anthropologist Badge	民俗学者の証
+eq/1188	超高中級的機器人之證	Robot Badge	ロボットの証
+eq/1189	超高中級的女仆之證	Maid Badge	メイドの証
+eq/1190	超高中級的魔術師之證	Magician Badge	マジシャンの証
+eq/1191	超高中級的保母之證	Child Caregiver Badge	保育士の証
+eq/1192	超高中級的合氣道家之證	Aikido Master Badge	合気道家の証
+eq/1193	超高中級的角色扮演家之證	Cosplayer Badge	コスプレイヤーの証
+eq/1194	超高中級的美術社員之證	Artist Badge	美術部の証
+eq/1195	超高中級的發明家之證	Inventor Badge	発明家の証
+eq/1196	超高中級的鋼琴家之證	Pianist Badge	ピアニストの証
+eq/1197	超高中級的刺客之證	Assassin Badge	暗殺者の証
+eq/1198	超高中級的生存者之證	Survivor Badge	生存者の証
+eq/1199	超高中級的幸運之證	Lucky Student Badge	幸運の証
+eq/1200	超高中級的希望之證	Hope Badge	希望の証
+mat/2001	黑白熊瑪姆魯牙	Monokuma Mamel Fang	モノクマムルの牙
+mat/2002	黑白熊瑪姆魯眼	Monokuma Mamel Eye	モノクマムルの目
+mat/2003	黑白熊瑪姆魯肉	Monokuma Mamel Meat	モノクマムルの肉
+mat/2004	黑白熊瑪姆魯皮	Monokuma Mamel Hide	モノクマムルの皮
+mat/2005	黑白熊瑪姆魯毛	Monokuma Mamel Fur	モノクマムルの毛
+mat/2006	療愈黑白熊牙	Heal Kuma Fang	癒しモノクマの牙
+mat/2007	療愈黑白熊眼	Heal Kuma Eye	癒しモノクマの目
+mat/2008	療愈黑白熊肉	Heal Kuma Meat	癒しモノクマの肉
+mat/2009	療愈黑白熊皮	Heal Kuma Hide	癒しモノクマの皮
+mat/2010	療愈黑白熊毛	Heal Kuma Fur	癒しモノクマの毛
+mat/2011	黑白熊瑪姆魯V牙	Monokuma Mamel V Fang	モノクマムルVの牙
+mat/2012	黑白熊瑪姆魯V眼	Monokuma Mamel V Eye	モノクマムルVの目
+mat/2013	黑白熊瑪姆魯V肉	Monokuma Mamel V Meat	モノクマムルVの肉
+mat/2014	黑白熊瑪姆魯V皮	Monokuma Mamel V Hide	モノクマムルVの皮
+mat/2015	黑白熊瑪姆魯V毛	Monokuma Mamel V Fur	モノクマムルVの毛
+mat/2016	黑白熊巨蟹牙	Crab Kuma Fang	カニクマの牙
+mat/2017	黑白熊巨蟹眼	Crab Kuma Eye	カニクマの目
+mat/2018	黑白熊巨蟹肉	Crab Kuma Meat	カニクマの肉
+mat/2019	黑白熊巨蟹皮	Crab Kuma Hide	カニクマの皮
+mat/2020	黑白熊巨蟹毛	Crab Kuma Fur	カニクマの毛
+mat/2021	黑白熊欽達拉牙	Monokuma Chintala Fang	モノクマチンタラの牙
+mat/2022	黑白熊欽達拉眼	Monokuma Chintala Eye	モノクマチンタラの目
+mat/2023	黑白熊欽達拉肉	Monokuma Chintala Meat	モノクマチンタラの肉
+mat/2024	黑白熊欽達拉皮	Monokuma Chintala Hide	モノクマチンタラの皮
+mat/2025	黑白熊欽達拉毛	Monokuma Chintala Fur	モノクマチンタラの毛
+mat/2026	銅牙	Bronze Fang	銅の牙
+mat/2027	銅眼	Bronze Eye	銅の目
+mat/2028	銅肉	Bronze Meat	銅の肉
+mat/2029	銅皮	Bronze Hide	銅の皮
+mat/2030	銅毛	Bronze Fur	銅の毛
+mat/2031	黑白熊仙人牙	Sage Kuma Fang	クマ仙人の牙
+mat/2032	黑白熊仙人眼	Sage Kuma Eye	クマ仙人の目
+mat/2033	黑白熊仙人肉	Sage Kuma Meat	クマ仙人の肉
+mat/2034	黑白熊仙人皮	Sage Kuma Hide	クマ仙人の皮
+mat/2035	黑白熊仙人毛	Sage Kuma Fur	クマ仙人の毛
+mat/2036	黑白咒女牙	Hex Kuma Fang	モノク魔女の牙
+mat/2037	黑白咒女眼	Hex Kuma Eye	モノク魔女の目
+mat/2038	黑白咒女肉	Hex Kuma Meat	モノク魔女の肉
+mat/2039	黑白咒女皮	Hex Kuma Hide	モノク魔女の皮
+mat/2040	黑白咒女毛	Hex Kuma Fur	モノク魔女の毛
+mat/2041	黑白熊巨蟹V牙	Crab Kuma V Fang	カニクマVの牙
+mat/2042	黑白熊巨蟹V眼	Crab Kuma V Eye	カニクマVの目
+mat/2043	黑白熊巨蟹V肉	Crab Kuma V Meat	カニクマVの肉
+mat/2044	黑白熊巨蟹V皮	Crab Kuma V Hide	カニクマVの皮
+mat/2045	黑白熊巨蟹V毛	Crab Kuma V Fur	カニクマVの毛
+mat/2046	黑白熊欽達拉V牙	Monokuma Chintala V Fang	モノクマチンタラVの牙
+mat/2047	黑白熊欽達拉V眼	Monokuma Chintala V Eye	モノクマチンタラVの目
+mat/2048	黑白熊欽達拉V肉	Monokuma Chintala V Meat	モノクマチンタラVの肉
+mat/2049	黑白熊欽達拉V皮	Monokuma Chintala V Hide	モノクマチンタラVの皮
+mat/2050	黑白熊欽達拉V毛	Monokuma Chintala V Fur	モノクマチンタラVの毛
+mat/2051	療愈黑白熊V牙	Heal Kuma V Fang	癒しモノクマVの牙
+mat/2052	療愈黑白熊V眼	Heal Kuma V Eye	癒しモノクマVの目
+mat/2053	療愈黑白熊V肉	Heal Kuma V Meat	癒しモノクマVの肉
+mat/2054	療愈黑白熊V皮	Heal Kuma V Hide	癒しモノクマVの皮
+mat/2055	療愈黑白熊V毛	Heal Kuma V Fur	癒しモノクマVの毛
+mat/2056	阻塞熊牙	Block Kuma Fang	ブロックマの牙
+mat/2057	阻塞熊眼	Block Kuma Eye	ブロックマの目
+mat/2058	阻塞熊肉	Block Kuma Meat	ブロックマの肉
+mat/2059	阻塞熊皮	Block Kuma Hide	ブロックマの皮
+mat/2060	阻塞熊毛	Block Kuma Fur	ブロックマの毛
+mat/2061	黑白咒女V牙	Hex Kuma V Fang	モノク魔女Vの牙
+mat/2062	黑白咒女V眼	Hex Kuma V Eye	モノク魔女Vの目
+mat/2063	黑白咒女V肉	Hex Kuma V Meat	モノク魔女Vの肉
+mat/2064	黑白咒女V皮	Hex Kuma V Hide	モノク魔女Vの皮
+mat/2065	黑白咒女V毛	Hex Kuma V Fur	モノク魔女Vの毛
+mat/2066	黑白熊頭牙	Kuma Head Fang	クマヘッドの牙
+mat/2067	黑白熊頭眼	Kuma Head Eye	クマヘッドの目
+mat/2068	黑白熊頭肉	Kuma Head Meat	クマヘッドの肉
+mat/2069	黑白熊頭皮	Kuma Head Hide	クマヘッドの皮
+mat/2070	黑白熊頭毛	Kuma Head Fur	クマヘッドの毛
+mat/2071	扭扭黑白熊牙	Twist Kuma Fang	くねくねクマの牙
+mat/2072	扭扭黑白熊眼	Twist Kuma Eye	くねくねクマの目
+mat/2073	扭扭黑白熊肉	Twist Kuma Meat	くねくねクマの肉
+mat/2074	扭扭黑白熊皮	Twist Kuma Hide	くねくねクマの皮
+mat/2075	扭扭黑白熊毛	Twist Kuma Fur	くねくねクマの毛
+mat/2076	黑白熊仙人V牙	Sage Kuma V Fang	クマ仙人Vの牙
+mat/2077	黑白熊仙人V眼	Sage Kuma V Eye	クマ仙人Vの目
+mat/2078	黑白熊仙人V肉	Sage Kuma V Meat	クマ仙人Vの肉
+mat/2079	黑白熊仙人V皮	Sage Kuma V Hide	クマ仙人Vの皮
+mat/2080	黑白熊仙人V毛	Sage Kuma V Fur	クマ仙人Vの毛
+mat/2081	銀牙	Silver Fang	銀の牙
+mat/2082	銀眼	Silver Eye	銀の目
+mat/2083	銀肉	Silver Meat	銀の肉
+mat/2084	銀皮	Silver Hide	銀の皮
+mat/2085	銀毛	Silver Fur	銀の毛
+mat/2086	黑白熊頭V牙	Kuma Head V Fang	クマヘッドVの牙
+mat/2087	黑白熊頭V眼	Kuma Head V Eye	クマヘッドVの目
+mat/2088	黑白熊頭V肉	Kuma Head V Meat	クマヘッドVの肉
+mat/2089	黑白熊頭V皮	Kuma Head V Hide	クマヘッドVの皮
+mat/2090	黑白熊頭V毛	Kuma Head V Fur	クマヘッドVの毛
+mat/2091	阻塞熊V牙	Block Kuma V Fang	ブロックマVの牙
+mat/2092	阻塞熊V眼	Block Kuma V Eye	ブロックマVの目
+mat/2093	阻塞熊V肉	Block Kuma V Meat	ブロックマVの肉
+mat/2094	阻塞熊V皮	Block Kuma V Hide	ブロックマVの皮
+mat/2095	阻塞熊V毛	Block Kuma V Fur	ブロックマVの毛
+mat/2096	扭扭黑白熊V牙	Twist Kuma V Fang	くねくねクマVの牙
+mat/2097	扭扭黑白熊V眼	Twist Kuma V Eye	くねくねクマVの目
+mat/2098	扭扭黑白熊V肉	Twist Kuma V Meat	くねくねクマVの肉
+mat/2099	扭扭黑白熊V皮	Twist Kuma V Hide	くねくねクマVの皮
+mat/2100	扭扭黑白熊V毛	Twist Kuma V Fur	くねくねクマVの毛
+mat/2101	黑白熊瑪姆魯V2牙	Monokuma Mamel V2 Fang	モノクマムルV2の牙
+mat/2102	黑白熊瑪姆魯V2眼	Monokuma Mamel V2 Eye	モノクマムルV2の目
+mat/2103	黑白熊瑪姆魯V2肉	Monokuma Mamel V2 Meat	モノクマムルV2の肉
+mat/2104	黑白熊瑪姆魯V2皮	Monokuma Mamel V2 Hide	モノクマムルV2の皮
+mat/2105	黑白熊瑪姆魯V2毛	Monokuma Mamel V2 Fur	モノクマムルV2の毛
+mat/2106	療愈黑白熊V2牙	Heal Kuma V2 Fang	癒しモノクマV2の牙
+mat/2107	療愈黑白熊V2眼	Heal Kuma V2 Eye	癒しモノクマV2の目
+mat/2108	療愈黑白熊V2肉	Heal Kuma V2 Meat	癒しモノクマV2の肉
+mat/2109	療愈黑白熊V2皮	Heal Kuma V2 Hide	癒しモノクマV2の皮
+mat/2110	療愈黑白熊V2毛	Heal Kuma V2 Fur	癒しモノクマV2の毛
+mat/2111	金牙	Gold Fang	金の牙
+mat/2112	金眼	Gold Eye	金の目
+mat/2113	金肉	Gold Meat	金の肉
+mat/2114	金皮	Gold Hide	金の皮
+mat/2115	金毛	Gold Fur	金の毛
+mat/2116	黑白熊仙人V2牙	Sage Kuma V2 Fang	クマ仙人V2の牙
+mat/2117	黑白熊仙人V2眼	Sage Kuma V2 Eye	クマ仙人V2の目
+mat/2118	黑白熊仙人V2肉	Sage Kuma V2 Meat	クマ仙人V2の肉
+mat/2119	黑白熊仙人V2皮	Sage Kuma V2 Hide	クマ仙人V2の皮
+mat/2120	黑白熊仙人V2毛	Sage Kuma V2 Fur	クマ仙人V2の毛
+mat/2121	黑白咒女V2牙	Hex Kuma V2 Fang	モノク魔女V2の牙
+mat/2122	黑白咒女V2眼	Hex Kuma V2 Eye	モノク魔女V2の目
+mat/2123	黑白咒女V2肉	Hex Kuma V2 Meat	モノク魔女V2の肉
+mat/2124	黑白咒女V2皮	Hex Kuma V2 Hide	モノク魔女V2の皮
+mat/2125	黑白咒女V2毛	Hex Kuma V2 Fur	モノク魔女V2の毛
+mat/2126	黑白熊巨蟹V2牙	Crab Kuma V2 Fang	カニクマV2の牙
+mat/2127	黑白熊巨蟹V2眼	Crab Kuma V2 Eye	カニクマV2の目
+mat/2128	黑白熊巨蟹V2肉	Crab Kuma V2 Meat	カニクマV2の肉
+mat/2129	黑白熊巨蟹V2皮	Crab Kuma V2 Hide	カニクマV2の皮
+mat/2130	黑白熊巨蟹V2毛	Crab Kuma V2 Fur	カニクマV2の毛
+mat/2131	黑白熊欽達拉V2牙	Monokuma Chintala V2 Fang	モノクマチンタラV2の牙
+mat/2132	黑白熊欽達拉V2眼	Monokuma Chintala V2 Eye	モノクマチンタラV2の目
+mat/2133	黑白熊欽達拉V2肉	Monokuma Chintala V2 Meat	モノクマチンタラV2の肉
+mat/2134	黑白熊欽達拉V2皮	Monokuma Chintala V2 Hide	モノクマチンタラV2の皮
+mat/2135	黑白熊欽達拉V2毛	Monokuma Chintala V2 Fur	モノクマチンタラV2の毛
+mat/2136	黑白熊頭V2牙	Kuma Head V2 Fang	クマヘッドV2の牙
+mat/2137	黑白熊頭V2眼	Kuma Head V2 Eye	クマヘッドV2の目
+mat/2138	黑白熊頭V2肉	Kuma Head V2 Meat	クマヘッドV2の肉
+mat/2139	黑白熊頭V2皮	Kuma Head V2 Hide	クマヘッドV2の皮
+mat/2140	黑白熊頭V2毛	Kuma Head V2 Fur	クマヘッドV2の毛
+mat/2141	扭扭黑白熊V2牙	Twist Kuma V2 Fang	くねくねクマV2の牙
+mat/2142	扭扭黑白熊V2眼	Twist Kuma V2 Eye	くねくねクマV2の目
+mat/2143	扭扭黑白熊V2肉	Twist Kuma V2 Meat	くねくねクマV2の肉
+mat/2144	扭扭黑白熊V2皮	Twist Kuma V2 Hide	くねくねクマV2の皮
+mat/2145	扭扭黑白熊V2毛	Twist Kuma V2 Fur	くねくねクマV2の毛
+mat/2146	阻塞熊V2牙	Block Kuma V2 Fang	ブロックマV2の牙
+mat/2147	阻塞熊V2眼	Block Kuma V2 Eye	ブロックマV2の目
+mat/2148	阻塞熊V2肉	Block Kuma V2 Meat	ブロックマV2の肉
+mat/2149	阻塞熊V2皮	Block Kuma V2 Hide	ブロックマV2の皮
+mat/2150	阻塞熊V2毛	Block Kuma V2 Fur	ブロックマV2の毛
+mat/2151	白金牙	Platinum Fang	白金の牙
+mat/2152	白金眼	Platinum Eye	白金の目
+mat/2153	白金肉	Platinum Meat	白金の肉
+mat/2154	白金皮	Platinum Hide	白金の皮
+mat/2155	白金毛	Platinum Fur	白金の毛
+mat/2156	黑白熊瑪姆魯V3牙	Monokuma Mamel V3 Fang	モノクマムルV3の牙
+mat/2157	黑白熊瑪姆魯V3眼	Monokuma Mamel V3 Eye	モノクマムルV3の目
+mat/2158	黑白熊瑪姆魯V3肉	Monokuma Mamel V3 Meat	モノクマムルV3の肉
+mat/2159	黑白熊瑪姆魯V3皮	Monokuma Mamel V3 Hide	モノクマムルV3の皮
+mat/2160	黑白熊瑪姆魯V3毛	Monokuma Mamel V3 Fur	モノクマムルV3の毛
+mat/2161	黑白熊仙人V3牙	Sage Kuma V3 Fang	クマ仙人V3の牙
+mat/2162	黑白熊仙人V3眼	Sage Kuma V3 Eye	クマ仙人V3の目
+mat/2163	黑白熊仙人V3肉	Sage Kuma V3 Meat	クマ仙人V3の肉
+mat/2164	黑白熊仙人V3皮	Sage Kuma V3 Hide	クマ仙人V3の皮
+mat/2165	黑白熊仙人V3毛	Sage Kuma V3 Fur	クマ仙人V3の毛
+mat/2166	療愈黑白熊V3牙	Heal Kuma V3 Fang	癒しモノクマV3の牙
+mat/2167	療愈黑白熊V3眼	Heal Kuma V3 Eye	癒しモノクマV3の目
+mat/2168	療愈黑白熊V3肉	Heal Kuma V3 Meat	癒しモノクマV3の肉
+mat/2169	療愈黑白熊V3皮	Heal Kuma V3 Hide	癒しモノクマV3の皮
+mat/2170	療愈黑白熊V3毛	Heal Kuma V3 Fur	癒しモノクマV3の毛
+mat/2171	黑白熊巨蟹V3牙	Crab Kuma V3 Fang	カニクマV3の牙
+mat/2172	黑白熊巨蟹V3眼	Crab Kuma V3 Eye	カニクマV3の目
+mat/2173	黑白熊巨蟹V3肉	Crab Kuma V3 Meat	カニクマV3の肉
+mat/2174	黑白熊巨蟹V3皮	Crab Kuma V3 Hide	カニクマV3の皮
+mat/2175	黑白熊巨蟹V3毛	Crab Kuma V3 Fur	カニクマV3の毛
+mat/2176	黑白熊欽達拉V3牙	Monokuma Chintala V3 Fang	モノクマチンタラV3の牙
+mat/2177	黑白熊欽達拉V3眼	Monokuma Chintala V3 Eye	モノクマチンタラV3の目
+mat/2178	黑白熊欽達拉V3肉	Monokuma Chintala V3 Meat	モノクマチンタラV3の肉
+mat/2179	黑白熊欽達拉V3皮	Monokuma Chintala V3 Hide	モノクマチンタラV3の皮
+mat/2180	黑白熊欽達拉V3毛	Monokuma Chintala V3 Fur	モノクマチンタラV3の毛
+mat/2181	黑白咒女V3牙	Hex Kuma V3 Fang	モノク魔女V3の牙
+mat/2182	黑白咒女V3眼	Hex Kuma V3 Eye	モノク魔女V3の目
+mat/2183	黑白咒女V3肉	Hex Kuma V3 Meat	モノク魔女V3の肉
+mat/2184	黑白咒女V3皮	Hex Kuma V3 Hide	モノク魔女V3の皮
+mat/2185	黑白咒女V3毛	Hex Kuma V3 Fur	モノク魔女V3の毛
+mat/2186	黑白熊頭V3牙	Kuma Head V3 Fang	クマヘッドV3の牙
+mat/2187	黑白熊頭V3眼	Kuma Head V3 Eye	クマヘッドV3の目
+mat/2188	黑白熊頭V3肉	Kuma Head V3 Meat	クマヘッドV3の肉
+mat/2189	黑白熊頭V3皮	Kuma Head V3 Hide	クマヘッドV3の皮
+mat/2190	黑白熊頭V3毛	Kuma Head V3 Fur	クマヘッドV3の毛
+mat/2191	扭扭黑白熊V3牙	Twist Kuma V3 Fang	くねくねクマV3の牙
+mat/2192	扭扭黑白熊V3眼	Twist Kuma V3 Eye	くねくねクマV3の目
+mat/2193	扭扭黑白熊V3肉	Twist Kuma V3 Meat	くねくねクマV3の肉
+mat/2194	扭扭黑白熊V3皮	Twist Kuma V3 Hide	くねくねクマV3の皮
+mat/2195	扭扭黑白熊V3毛	Twist Kuma V3 Fur	くねくねクマV3の毛
+mat/2196	阻塞熊V3牙	Block Kuma V3 Fang	ブロックマV3の牙
+mat/2197	阻塞熊V3眼	Block Kuma V3 Eye	ブロックマV3の目
+mat/2198	阻塞熊V3肉	Block Kuma V3 Meat	ブロックマV3の肉
+mat/2199	阻塞熊V3皮	Block Kuma V3 Hide	ブロックマV3の皮
+mat/2200	阻塞熊V3毛	Block Kuma V3 Fur	ブロックマV3の毛
