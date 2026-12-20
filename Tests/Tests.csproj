@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <NuGetAudit>false</NuGetAudit>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <AssemblyName>V3Studio.Tests</AssemblyName>
+    <DefineConstants>$(DefineConstants);TESTS</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GuiChecks)'=='true'">
+    <AssemblyName>V3Studio.UiChecks</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <StartupObject>V3Studio.Shell</StartupObject>
+    <DefineConstants>$(DefineConstants);GUICHECKS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(GuiChecks)'=='true'">
+    <Compile Include="..\*.cs" Exclude="..\Entry.cs;..\CheckUi.cs" />
+    <Page Include="..\Shell.xaml" Link="Shell.xaml"/>
+    <Reference Include="System.Xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\Model\Catalog.tsv" LogicalName="V3Studio.Catalog"/>
+    <Compile Include="..\Model\*.cs;..\Storage\*.cs;..\Live\*.cs" />
+  </ItemGroup>
+</Project>

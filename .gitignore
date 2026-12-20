@@ -1,0 +1,30 @@
+# Local builds and developer tools
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+*.pdb
+/build/
+/ui-test/
+/artifacts/
+/TestResults/
+
+# Saves, backups and test-generated fixtures
+/work/
+/Backups/
+*.dat
+*.bak
+*.dmp
+*.tmp
+*.log
+.env
+.env.*
+*.pfx
+*.snk
+
+# Published separately as GitHub release assets
+*.exe
+*.zip
+*.dll

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>V3Studio</AssemblyName>
+    <RootNamespace>V3Studio</RootNamespace>
+    <Product>V3 育成工坊</Product>
+    <AssemblyTitle>V3 育成工坊</AssemblyTitle>
+    <Description>新枪弹辩驳 V3 · 育成计划与绝望迷宫编辑器</Description>
+    <Version>1.4.0</Version>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <ApplicationIcon>V3Studio.ico</ApplicationIcon>
+    <PathMap>$(MSBuildProjectDirectory)=V3Studio</PathMap>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <GenerateResourceUsePreserializedResources>false</GenerateResourceUsePreserializedResources>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <NuGetAudit>false</NuGetAudit>
+    <StartupObject>V3Studio.Entry</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Model\Catalog.tsv" LogicalName="V3Studio.Catalog"/>
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Compile Remove="Tests\**\*.cs" />
+  </ItemGroup>
+</Project>
