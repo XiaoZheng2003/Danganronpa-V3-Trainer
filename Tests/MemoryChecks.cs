@@ -49,7 +49,7 @@ namespace V3Studio
         private static int Child()
         {
             var data=Fixture().Data;
-            var storage=Marshal.AllocHGlobal(GameLink.Length+0x6000);
+            var storage=Marshal.AllocHGlobal(GameLink.Length+0xC000);
             long start=storage.ToInt64();
             try
             {

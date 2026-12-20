@@ -371,7 +371,7 @@ namespace V3Studio
             }
             StatusMain.Foreground=Paint(dirty||stale?Accent:message!=""?Green:Ink);
             StatusNote.Text=note;StatusNote.ToolTip=note;StatusMain.ToolTip=stale && Live?readProblem:StatusMain.Text;
-            Title=(dirty?"*  ":"")+"V3 育成工坊  1.4   ·   "+(Live?"实时模式":selected==null?"新枪弹辩驳 V3":Path.GetFileName(selected.File));
+            Title=(dirty?"*  ":"")+"V3 育成工坊  1.5   ·   "+(Live?"实时模式":selected==null?"新枪弹辩驳 V3":Path.GetFileName(selected.File));
         }
         private ScrollViewer Scroll(UIElement child)=>mainScroll=Pane(child);
         private UIElement NoData()

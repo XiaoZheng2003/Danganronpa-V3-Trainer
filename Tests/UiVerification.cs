@@ -92,6 +92,16 @@ namespace V3Studio
                     button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,button));Layout();
                 }
                 TextBox Field(string name)=>Descendants<TextBox>(w.Body).First(x=>AutomationProperties.GetName(x).StartsWith(name));
+                void Pick(int id)
+                {
+                    Layout();
+                    var card=Descendants<Button>(w.Overlay).Single(b=>b.IsEnabled &&
+                        AutomationProperties.GetName(b).StartsWith("添加手牌 · "+Catalog.BoardCards[id]+" · "));
+                    card.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,card));Layout();
+                }
+                ComboBox Held(int index)=>Descendants<ComboBox>(w.Body)
+                    .Single(c=>AutomationProperties.GetName(c)=="第 "+index+" 张手牌");
+                Button AddButton()=>Descendants<Button>(w.Body).Single(b=>b.Content as string=="添加手牌");
                 Console.WriteLine("Example: "+dir);
                 Assert(SamePath(w.selected.File,file) && !w.Dirty && !w.Live,"isolated sample");
                 foreach(Tab t in Enum.GetValues(typeof(Tab)))
@@ -100,6 +110,14 @@ namespace V3Studio
                 }
                 w.Jump(Tab.Board);Layout();
                 Assert(w.D.HasBoard && w.D.N(Student)==129 && w.D.BoardTurn==0,"suspended student and month");
+                Assert(w.D.NextHandSlot==0 && AddButton().IsEnabled,"empty suspended hand has add button");
+                Click("添加手牌");Pick(0);
+                Assert(w.Dirty && w.D.HandState(0)==1 && w.D.HandId(0)==0 && Held(1).SelectedIndex==0,"zero-move can be first card");
+                Click("预览并写入");
+                Assert(Descendants<TextBlock>(w.ModalContent).Any(t=>t.Text=="空位") && Changes.Equal(demo.Data,File.ReadAllBytes(file)),
+                    "offline preview shows the new card, file untouched");
+                Click("返回编辑");w.Undo();Layout();
+                Assert(!w.Dirty && w.D.NextHandSlot==0,"undo to empty hand");
                 Click("三色各 999");
                 var month=Descendants<ComboBox>(w.Body).First(x=>AutomationProperties.GetName(x)=="本学年的月份");
                 month.SelectedIndex=2;
@@ -148,6 +166,58 @@ namespace V3Studio
                             edit.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,edit));Layout();
                         }
                         bool HasText(string val)=>Descendants<TextBlock>(w.Body).Any(x=>x.Text==val);
+                        w.Jump(Tab.Board);Send("three-cards");Poll();
+                        Assert(HasText("3 / 5") && Held(1).SelectedIndex==11 && Held(2).SelectedIndex==12 &&
+                            Held(3).SelectedIndex==14 && AddButton().IsEnabled,"three screenshot cards and two empty slots");
+                        height=772;Image("HandThree");
+                        Click("添加手牌");
+                        Assert(w.InOverlay && Descendants<Button>(w.Overlay).Count(b=>AutomationProperties.GetName(b).StartsWith("添加手牌 · "))==16,
+                            "all 16 card types shown");
+                        Image("HandPicker");width=940;height=590;Image("SmallHandPicker");
+                        Assert(Descendants<Button>(w.ModalContent).All(c=>c.TranslatePoint(new Point(0,c.ActualHeight),w.ModalButtons).Y<=0),
+                            "all choices visible at minimum window size");
+                        Click("返回编辑");Assert(!w.Dirty,"cancel leaves original hand");
+                        Click("＋  空位");Pick(8);
+                        Assert(w.D.HandId(3)==8 && w.D.NextHandSlot==4 && w.connection.Snapshot().HandState(3)==0,"first empty slot is draft only");
+                        Click("添加手牌");Pick(14);
+                        Assert(w.D.HandId(4)==14 && HasText("5 / 5") && !AddButton().IsEnabled,"full hand disables additions");
+                        Image("SmallFullHand");w.Undo();Layout();Assert(AddButton().IsEnabled,"undo to reopen a free slot");
+                        w.Redo();Layout();Assert(!AddButton().IsEnabled,"redo respects cap");
+                        Held(2).SelectedIndex=15;Layout();Assert(HasText("下个格子效果翻倍"),"changing card refreshes effect");
+                        width=1210;height=772;Image("FullHand");
+                        Click("预览并应用");Image("HandReview");
+                        Assert(Descendants<TextBlock>(w.ModalContent).Count(t=>t.Text=="空位")==2 &&
+                            w.connection.Snapshot().OccupiedHand().Count()==3,"one review row per new card");
+                        Click("确认应用到游戏");
+                        Assert(Descendants<TextBlock>(w.Overlay).Any(t=>t.Text.Contains("已回读核对 3 张手牌") && t.Text.Contains("自动触发")),
+                            "read-back confirmation distinguishes automatic cards");
+                        Image("HandApplied");Click("知道了");Send("check-cards");
+                        Assert(w.D.OccupiedHand().Select(w.D.HandId).SequenceEqual(new[]{11,15,14,8,14}) &&
+                            !w.Dirty && !AddButton().IsEnabled,"confirm replacement plus two additions");
+                        w.Jump(Tab.Link);Click("回退上次实时写入");Click("确认回退");w.Jump(Tab.Board);Layout();
+                        Assert(w.D.OccupiedHand().Select(w.D.HandId).SequenceEqual(new[]{11,12,14}) && AddButton().IsEnabled,
+                            "revert returns all three cards and free slots");
+                        Send("old-change");Send("old-passive");Poll();
+                        Assert(HasText("实际效果 · 跳高") && HasText("实际效果 · 成功") && !w.Dirty,"old version mismatch shown without automatic changes");
+                        Image("HandMismatch");Click("按牌面修复");
+                        Assert(w.Dirty && HasText("前进 6 格") && HasText("自动 · 抵消绝望格"),"repair draft uses visible card names");
+                        Send("old-effects");Click("预览并应用");Image("HandRepair");
+                        Assert(Descendants<TextBlock>(w.ModalContent).Count(t=>t.Text.Contains("修复效果"))==2,"show both repair rows");
+                        Click("确认应用到游戏");Click("知道了");Send("fixed-effects");Send("check-cards");
+                        Assert(!w.Dirty && !w.D.OccupiedHand().Any(w.D.EffectMismatch),"repair read back after confirmation");
+                        Send("six-drawn");Poll();
+                        Assert(w.D.ResolvingDraw && !w.D.ValidHand && Descendants<TextBlock>(w.Body).Any(t=>t.Text.Contains("额外抽到的牌")),
+                            "give specific message while selecting five of six cards");
+                        Send("three-cards");Poll();
+                        Click("添加手牌");Pick(9);Send("draw-card");Poll();
+                        Assert(w.stale && w.Dirty && !w.reviewButton.IsEnabled,"game draw invalidates the old hand draft");
+                        Click("重新读取");Click("放弃草稿");
+                        Assert(!w.stale && !w.Dirty && w.D.HandId(3)==13,"reloading shows the game's actual new card");
+                        Send("bad-card-link");Poll();
+                        Assert(!w.D.ValidHand && w.D.HasBoard && !Descendants<Button>(w.Body).Any(b=>b.Content as string=="添加手牌"),
+                            "unverified effect link blocks the hand only");
+                        Send("empty-hand");Poll();height=946;
+                        Assert(w.D.NextHandSlot==0 && AddButton().IsEnabled,"empty live hand remains editable");
                         w.Jump(Tab.Board);Send("rpg");Poll();
                         int second=Team+Stride,master=w.D.Master(second);
                         Assert(w.tab==Tab.Dungeon && w.D.InDungeon && HasText("终里赤音") && !HasText("最原终一")
@@ -214,6 +284,10 @@ namespace V3Studio
                             if(w.clock==null || w.clock.ProcessId!=p.Id)throw new InvalidOperationException("Missing isolated test clock");
                             Click("2×");Click("启用倍速");
                         }
+                        w.Jump(Tab.Board);Click("添加手牌");Pick(11);Click("预览并应用");Click("确认应用到游戏");Click("知道了");
+                        Assert(w.D.HandId(0)==11 && w.clock.Target==2,"adding a card preserves speed");
+                        UndoEdit();Assert(w.D.NextHandSlot==0 && w.clock.Target==2,"reverting a card preserves speed");
+                        w.Jump(Tab.Speed);Layout();
                         Assert(ResumeDefault().IsChecked==true,"restore-after-edit defaults on without starting acceleration");
                         Click("3×");BoardReview();
                         Assert(w.pendingResume?.IsChecked==true && w.pendingResume.Content.ToString().Contains("2×")

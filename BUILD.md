@@ -1,4 +1,4 @@
-# V3 育成工坊 1.4.0
+# V3 育成工坊 1.5.0
 
 这是 Windows 64 位的单机游戏数据编辑器。用户操作见同目录的《使用说明》。代码、界面、内置图标与测试放在一个工程目录中，无需外部 NuGet 包。
 
@@ -15,16 +15,18 @@ dotnet build .\V3Studio.csproj -c Release -o .\build
 
 生成的 `build\V3Studio.exe` 是 x64 WPF 应用。构建时生成的运行时说明文件为 SDK 默认配置，不包含用户设置。应用正常启动时只读扫描 Steam 路径，不会自动连接进程、变更玩家数据或联网。
 
-## 复现 1.4.0 发行文件
+## 复现 1.5.0 便携版
 
-从 Git 仓库构建时，SDK 默认可能将当前提交标识写入程序集。1.4.0 发行文件由不含 Git 元数据的源文件构建。要比较 SHA-256，请在 Windows x64 上使用 .NET SDK 9.0.316 和 .NET Framework 4.8 Developer Pack，检出 `v1.4.0` 后运行以下命令。
+从 Git 仓库构建时，SDK 默认可能将当前提交标识写入程序集。便携版构建时关闭了这一选项。要比较 SHA-256，请在 Windows x64 上使用 .NET SDK 9.0.316 和 .NET Framework 4.8 Developer Pack，在这份 1.5.0 源码目录中运行以下命令。
 
 ```powershell
 dotnet build .\V3Studio.csproj -c Release -p:EnableSourceControlManagerQueries=false -o .\build
 Get-FileHash -LiteralPath .\build\V3Studio.exe -Algorithm SHA256
 ```
 
-本次发布的 `V3Studio-1.4.exe` 与便携包内的程序相同，SHA-256 为 `9be1aa75db6be59ab496ee4078606258d0cd1c199ac674e7716f211ab07f02b7`。也可以下载 [SHA256SUMS.txt](https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.4.0/SHA256SUMS.txt) 核对便携包。
+便携包内的 `V3Studio-1.5.exe` 的 SHA-256 为 `4e232f7ac17ac4888f3f03d9217c91e67b01cd868407a8351bd8a5fb49209fee`。
+
+[下载 SHA256SUMS.txt](https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.5.0/SHA256SUMS.txt) 可核对 Windows 便携包和独立 EXE。
 
 ## 自动验证
 
@@ -74,6 +76,13 @@ dotnet build .\Tests\Tests.csproj -c Release -p:GuiChecks=true -o .\ui-test
 - 支持模板和物品名称的短标签用于识别游戏数值。研究时参照了 [V3SaveManager](https://github.com/IndacoSub/V3SaveManager) 的存档字段命名，以及 [Danganronpa-Tools](https://github.com/yukinogatari/Danganronpa-Tools/tree/master/drv3) 与 [danganronpa-v3-tools](https://github.com/wdominik/danganronpa-v3-tools) 中的格式资料。存档目录按本机 Steam 安装和 [PCGamingWiki 的存档位置资料](https://www.pcgamingwiki.com/wiki/Danganronpa_V3:_Killing_Harmony) 核对。
 - 除本机存档副本外，还使用了 [Savegame.pro 样本](https://savegame.pro/pc-danganronpa-v3-killing-harmony-savegame/) 和 [3DM 样本](https://dl.3dmgame.com/patch/116090.html) 进行不同进度的兼容性检查。样本文件和任何第三方程序均不随工程分发。
 
+## 1.5 版变更
+
+- 「本局手牌」显示 5 个可用位置。支持零手牌起步、重复牌、下拉换牌和逐张预览。发牌过程中暂时超过持有上限时，界面提示先在游戏内选牌。使用中或无法核对的记录不会被当作空位。
+- 1.4 实时换牌只更新编号，游戏可能仍使用原来的效果。1.5 将编号、持有状态和本局对应的效果作为一条记录处理，回读同时验证三者。只允许使用本局已核对的效果。已知的错配可手动修复，未知引用会停用手牌编辑。
+- 离线对局只修改文件已有的编号和状态字段，保留其他字节。实时效果只存在于工坊的实时快照中。实时写入失败时，逐项核对后撤回，避免覆盖游戏自己刚更新的内容。
+- `Tests/HandChecks.cs` 与 `Tests/BoardChecks.cs` 覆盖 16 种牌、240 种不同卡牌间的替换与回退、步数、自动触发牌、旧版错配、占用保护、发牌冲突与中途失败。界面测试覆盖空手与满手、添加面板、应用与修复预览、恢复倍速和小窗口。`--read-live` 仅查看当前牌名和效果是否相符。
+
 ## 1.4 版变更
 
 - 实时应用和回退共用一条处理路径。确认后记下实际运行的倍率，等调速线程完全停止再执行修改。只有数据回读通过、游戏进程和计时对象仍一致、帧计数没有倒退时，才会按确认选项恢复原倍率。计时恢复失败会单独提示，保留已核对的修改和相应的回退状态。
@@ -97,4 +106,4 @@ dotnet build .\Tests\Tests.csproj -c Release -p:GuiChecks=true -o .\ui-test
 
 ## 测试边界
 
-实机只读核对了当前棋盘的角色、等级、学年、月份、八项属性、五个空技能槽和三色碎片，以及迷宫当前队员、发言力和集中力变化、技能与装备、钱包、最深层变化及正常运行时的逻辑帧率。也在已有工坊窗口启用倍速时只读核对了多窗口提示。写入、回退、角色变化、不同档位的速度和自动恢复使用独立测试进程。未对真实游戏执行加速或写入。实机效果可能受场景、驱动和机器负载影响。
+实机只读核对了当前棋盘的角色、等级、学年、月份、八项属性、五个技能槽、三色碎片、手牌及 16 种牌对应的效果和参数，以及迷宫当前队员、发言力和集中力变化、技能与装备、钱包、最深层变化及正常运行时的逻辑帧率。也在已有工坊窗口启用倍速时只读核对了多窗口提示。写入、回退、角色变化、不同档位的速度和自动恢复使用独立测试进程。未对真实游戏执行加速或写入。实机效果可能受场景、驱动和机器负载影响。

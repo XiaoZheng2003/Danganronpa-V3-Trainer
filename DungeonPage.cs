@@ -166,7 +166,7 @@ namespace V3Studio
             var back=Quick("回到本学年 4 月","重设本学年月份",g=>g.SetTurn(baseMonth),"small").Gap(8);
             var area=Box(Col(Pair(Subtitle("育成进度"),Row(more,back)),fields.Gap(0,13),
                 Note("月份仅限同一学年，调整可能影响事件。修改前请核对角色与进度。").Gap(0,10)));
-            return Scroll(Col(area.Gap(0,0,0,12),CharacterEditor(Student,true),BoardExtras().Gap(0,12)));
+            return Scroll(Col(area.Gap(0,0,0,12),BoardHand().Gap(0,0,0,12),CharacterEditor(Student,true),BoardExtras().Gap(0,12)));
         }
     }
 }

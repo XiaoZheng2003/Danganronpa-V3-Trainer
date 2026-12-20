@@ -25,7 +25,7 @@ namespace V3Studio
             {
                 image=Process.GetCurrentProcess().MainModule.BaseAddress.ToInt64();
                 origin=start;slot=start+GameLink.Length+32;
-                host=slot+0x100; task=slot+0x200; student=slot+0x400;deck=slot+0x2400;
+                host=slot+0x100; task=slot+0x200; student=slot+0x400;deck=slot+0x6000;
                 Put64(slot+8,host);Put64(host,image+GameLink.HostTable);Put64(host+8,task);
                 Put64(task,image+GameLink.BoardTable);
                 Copy(Encoding.ASCII.GetBytes("SuccessMainTask\0"),0,task+8,16);
@@ -41,15 +41,58 @@ namespace V3Studio
                     Put(student+0x1BD8+8*j,j);
                     Copy(data,Shards+4*j,student+0x1BDC+8*j,4);
                 }
-                for(int j=0;j<10;j++)
-                {
-                    long cell=deck+0x100+0x10*j;
-                    Put64(deck+8*j,cell);Put(cell,-1);Put(cell+4,0);
-                }
+                InitCards();
                 // The shadow intentionally disagrees with the running game.
                 Put(origin+0x20000,0);
                 Put(origin+0x20040,16);Put(origin+0x20044,1);Put(origin+0x20048,0);
                 original=Shadow();
+            }
+            private long Cell(int index)=>deck+0x4300+32*index;
+            private long Definition(int id)=>deck+80+1044*id;
+            private void SetCard(int index,int id,int state)
+            {
+                long cell=Cell(index);
+                Put64(deck+8*index,cell);Put(cell,id);Put(cell+4,state);
+                Put64(cell+8,id<0?0:Definition(id));
+                Put64(cell+16,0x12345678);
+            }
+            private void InitCards()
+            {
+                int[] effects={1,1,1,1,1,1,1,2,65536,4,5,6,7,8,131072,3};
+                int[] steps={0,1,2,3,4,5,6,196607,65535,65535,65535,65535,65535,65535,65535,196607};
+                for(int i=0;i<effects.Length;i++)
+                {
+                    Put(Definition(i)+1036,effects[i]);
+                    Put(Definition(i)+1040,steps[i]);
+                }
+                for(int i=0;i<10;i++)SetCard(i,-1,0);
+                Put(deck+0x4190,1);
+            }
+            // Behave like a card consumer: get the action and argument from the
+            // selected definition, without interpreting the face ID as the effect.
+            private bool CanPlay(int slotIndex,int action,int parameter)
+            {
+                long selected=Marshal.ReadInt64((IntPtr)(deck+8*slotIndex));
+                if(selected!=Cell(slotIndex) || Marshal.ReadInt32((IntPtr)(selected+4))!=1)return false;
+                long definition=Marshal.ReadInt64((IntPtr)(selected+8));
+                if(definition<Definition(0) || definition>Definition(15))return false;
+                return Marshal.ReadInt32((IntPtr)(definition+1036))==action &&
+                       Marshal.ReadInt32((IntPtr)(definition+1040))==parameter;
+            }
+            private bool CheckCards()
+            {
+                int held=0;
+                for(int i=0;i<10;i++)
+                {
+                    long cell=Cell(i);
+                    int id=Marshal.ReadInt32((IntPtr)cell),state=Marshal.ReadInt32((IntPtr)(cell+4));
+                    if(Marshal.ReadInt64((IntPtr)(deck+8*i))!=cell ||
+                       Marshal.ReadInt64((IntPtr)(cell+16))!=0x12345678 ||
+                       Marshal.ReadInt64((IntPtr)(cell+8))!=(id<0?0:Definition(id)))return false;
+                    if(state==1)held++;
+                    if(state==0?id!=-1:(id<0 || id>=16 || state>2 || state<0))return false;
+                }
+                return held<=5;
             }
             internal bool Control(string command)
             {
@@ -70,7 +113,24 @@ namespace V3Studio
                         for(int j=0;j<3;j++)Put(student+0x1BDC+8*j,0);
                         break;
                     case "verifyshadow":return Changes.Equal(original,Shadow());
-                    case "deck":Put(deck+0x120,3);Put(deck+0x124,1);Put(deck+0x140,7);Put(deck+0x144,2);break;
+                    case "deck":InitCards();SetCard(2,3,1);SetCard(4,7,2);break;
+                    case "empty-hand":InitCards();break;
+                    case "three-cards":InitCards();SetCard(0,11,1);SetCard(1,12,1);SetCard(2,14,1);break;
+                    case "draw-card":SetCard(3,13,1);break;
+                    case "card-alias":Put64(deck+72,Cell(0));break;
+                    case "six-drawn":InitCards();for(int i=0;i<6;i++)SetCard(i,i,1);break;
+                    case "old-effects":return CanPlay(0,6,65535) && CanPlay(2,131072,65535);
+                    case "fixed-effects":return CanPlay(0,1,6) && CanPlay(2,65536,65535);
+                    case "old-change":Put(Cell(0),6);break; // v1.4 replaced just the ID
+                    case "old-passive":Put(Cell(2),8);break;
+                    case "effect-shift":Put64(Cell(0)+8,Definition(1));break;
+                    case "bad-card-link":Put64(Cell(0)+8,Definition(1)+4);break;
+                    case "nil-card-link":Put64(Cell(0)+8,0);break;
+                    case "bad-steps":Put(Definition(6)+1040,4);break;
+                    case "bad-definition":Put(Definition(8)+1036,4);break;
+                    case "pending-card":SetCard(3,12,3);break;
+                    case "deck-loading":Put(deck+0x4190,0);break;
+                    case "check-cards":return CheckCards();
                     case "move":Put(student+0x1D88,36);break;
                     case "swap":Put(student+0x1B70,111);break;
                     case "transition":Put64(task+0x90,0);break;
@@ -111,6 +171,7 @@ namespace V3Studio
             Ok(b.Skills(Student).SequenceEqual(Catalog.BuildIds[0]),"live skills");
             command("verifyshadow");
             Ok(Changes.Equal(link.Revert().Data,a.Data),"live board revert without touching copy");
+            CheckLiveHand(link,command);
             command("deck");a=link.Snapshot();
             Ok(a.ValidHand && a.OccupiedHand().Single()==2,"non-contiguous hand and reserved card");
             Reject(()=>a.Copy().ChangeHand(4,6),"reserved card");

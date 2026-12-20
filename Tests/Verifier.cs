@@ -49,6 +49,12 @@ namespace V3Studio
                             +"  属性 "+string.Join("/",Enumerable.Range(0,8).Select(j=>a.Effective(GameData.Student,j)))+"  碎片 "+string.Join("/",Enumerable.Range(0,3).Select(j=>a.N(GameData.Shards+4*j)))
                             +"  技能 "+string.Join("/",a.Skills(GameData.Student))+"  可用手牌 "+a.OccupiedHand().Count()
                         : "未检测到当前棋盘，已隔离存档快照。");
+                    if(a.HasBoard)
+                    {
+                        if(!a.ValidHand)Console.WriteLine(a.ResolvingDraw?"等待游戏完成选牌":"手牌数据尚未就绪");
+                        else Console.WriteLine("手牌 "+string.Join("、",a.OccupiedHand().Select(i=>
+                            Catalog.BoardCards[a.HandId(i)]+(a.EffectMismatch(i)?"（实际效果为"+Catalog.BoardCards[a.HandEffect(i)]+"）":" ✓"))));
+                    }
                     Console.WriteLine("Live RPG: "+a.InDungeon);
                     foreach(int t in a.Party())Console.WriteLine("{0} {1} | {2}/{3} {4}/{5} | {6} | {7} | {8}",a.Label(t),a.N(t+4),a.N(t+56),a.Effective(t,0),a.N(t+68),a.Effective(t,1),
                         string.Join("/",Enumerable.Range(2,6).Select(j=>a.Effective(t,j))),string.Join("，",a.Skills(t).Select(Catalog.SkillName)),

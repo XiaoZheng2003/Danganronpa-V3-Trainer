@@ -213,11 +213,26 @@ namespace V3Studio
                 return new GameLink(child.Id,child.StartTime.ToUniversalTime().Ticks,child.MainModule.BaseAddress.ToInt64(),slot,h){testChild=true};
         }
 #endif
+        // The on-disk ID and state are separate fields. In memory they belong to
+        // one record with a board-local definition. Keep it together for undo too.
+        private static IEnumerable<FieldEdit> LiveRecords(GameData before,GameData after,IEnumerable<FieldEdit> logical)
+        {
+            var seen=new bool[HandSlots];
+            foreach(var f in logical)
+            {
+                if(f.Offset<Hand || f.Offset>=LiveHandEnd){yield return f;continue;}
+                int slot=((f.Offset-Hand)/4)%HandSlots;
+                if(seen[slot])continue;
+                seen[slot]=true;
+                yield return new FieldEdit(Hand+4*slot,CardRecord(before,slot),CardRecord(after,slot));
+            }
+        }
         // All addresses and field lengths are derived here. Callers only supply typed snapshots.
         private long AddressOf(FieldEdit f, GameData data)
         {
             var board=data.Board;
-            Check((f.Length==1 || f.Length==4) && f.Offset>=Gold && f.Offset+f.Length<=TeamEnd &&
+            Check((f.Length==1 || f.Length==4 || (IsHandRecord(f.Offset) && f.Length==CardSize)) &&
+                f.Offset>=Gold && f.Offset+f.Length<=TeamEnd &&
                 f.Offset+f.Length<=Origin+Length,"字段不在允许范围。");
             if(InBoard(f.Offset))
             {
@@ -239,6 +254,17 @@ namespace V3Studio
             CheckTarget(h,data,field);
             long pos=AddressOf(field,data);
             Check(bytes.Length==field.Length,"写入长度无效。");
+            if(IsHandRecord(field.Offset))
+            {
+                var expected=ReferenceEquals(bytes,field.Value)?field.Old:field.Value;
+                if(BitConverter.ToInt32(expected,4)==0 && BitConverter.ToInt32(bytes,4)==1)
+                {
+                    int held=0;
+                    foreach(long cell in data.Board.Cards)if(IntAt(h,cell+4)==1)held++;
+                    Check(held<HandLimit,"游戏中已持有 5 张手牌，请重新读取。");
+                }
+                Check(Changes.Equal(Read(h,pos,CardSize),expected),Changed);
+            }
             if(!WriteProcessMemory(h,pos,bytes,(IntPtr)field.Length,out var written) || (int)written!=field.Length)
                 throw new IOException("写入未完成，系统错误 "+Marshal.GetLastWin32Error());
         }
@@ -251,7 +277,7 @@ namespace V3Studio
             }
             Check(ReferenceEquals(a.LiveSession,b.LiveSession) && BoardBinding.Same(a.Board,b.Board)
                 && DungeonBinding.Same(a.Dungeon,b.Dungeon),Changed);
-            Segment(Origin,BagEnd);Segment(BoardFlag,Hand+80);Segment(DungeonLevel,DungeonLevel+8);Segment(Team,TeamEnd);
+            Segment(Origin,BagEnd);Segment(BoardFlag,LiveHandEnd);Segment(DungeonLevel,DungeonLevel+8);Segment(Team,TeamEnd);
         }
         internal GameData Apply(GameData before,GameData after)
         {
@@ -282,6 +308,7 @@ namespace V3Studio
         {
             Check(ReferenceEquals(before.LiveSession,liveSession) && ReferenceEquals(after.LiveSession,liveSession)
                 && BoardBinding.Same(before.Board,after.Board) && DungeonBinding.Same(before.Dungeon,after.Dungeon),Changed);
+            edits=LiveRecords(before,after,edits).ToList();
             foreach(var f in edits)AddressOf(f,before);
             using(var h=Handle(pid,true))
             {

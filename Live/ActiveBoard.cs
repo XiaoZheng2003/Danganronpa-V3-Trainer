@@ -28,6 +28,38 @@ namespace V3Studio
             }
         }
 
+        private const int CardSize=16, DeckSize=0x4198, DefinitionStart=0x50, DefinitionSize=0x414;
+        // Each card refers into this board's own definition table, not the save file.
+        // The low and high words are the active and passive event identifiers.
+        private static readonly int[] CardEvents={1,1,1,1,1,1,1,2,1<<16,4,5,6,7,8,2<<16,3};
+        private static long Definition(long deck,int id)=>deck+DefinitionStart+id*DefinitionSize;
+        private static bool ReadyDeck(SafeProcessHandle h,long deck)
+        {
+            if(!DataPage(h,deck,DeckSize))return false;
+            byte[] table=Read(h,deck,DeckSize);
+            if(BitConverter.ToInt32(table,0x4190)!=1)return false;
+            for(int i=0;i<CardEvents.Length;i++)
+            {
+                int start=DefinitionStart+i*DefinitionSize;
+                // The seven step cards share an event. The next two words choose distance and multiplier.
+                int args=i<=6?i:(i==7 || i==15?0x2FFFF:0xFFFF);
+                if(BitConverter.ToInt32(table,start+0x40C)!=CardEvents[i] ||
+                   BitConverter.ToInt32(table,start+0x410)!=args)return false;
+            }
+            return true;
+        }
+        private static bool IsHandRecord(int offset)=>offset>=Hand && offset<HandStates && (offset-Hand)%4==0;
+        private static byte[] CardRecord(GameData data,int slot)
+        {
+            int id=data.HandId(slot),state=data.HandState(slot),effect=data.HandEffect(slot);
+            Check(data.Board!=null && ValidCard(id,state) && ValidCard(effect,state) && (state==0 || state==1),
+                "只能添加或替换可用手牌。");
+            byte[] bytes=new byte[CardSize];
+            Buffer.BlockCopy(BitConverter.GetBytes(id),0,bytes,0,4);
+            Buffer.BlockCopy(BitConverter.GetBytes(state),0,bytes,4,4);
+            if(state==1)Buffer.BlockCopy(BitConverter.GetBytes(Definition(data.Board.Deck,effect)),0,bytes,8,8);
+            return bytes;
+        }
         internal sealed class BoardBinding
         {
             internal readonly long Host,Task,Actor,Deck;
@@ -49,8 +81,14 @@ namespace V3Studio
             // to the save base when writing into the running game.
             internal long Address(FieldEdit field)
             {
-                Check(field.Length==4,"棋盘数据宽度不匹配。");
                 int offset=field.Offset;
+                if(IsHandRecord(offset))
+                {
+                    int slot=(offset-Hand)/4;
+                    Check(field.Length==CardSize && Cards[slot]!=0,"当前手牌无法核对。");
+                    return Cards[slot];
+                }
+                Check(field.Length==4,"棋盘数据宽度不匹配。");
                 if(offset==MonthIndex)return Task+0x38;
                 if(offset>=Shards && offset<Shards+12 && (offset-Shards)%4==0)
                     return Actor+FragmentValue+(offset-Shards)*2;
@@ -59,12 +97,6 @@ namespace V3Studio
                     int delta=offset-Student;
                     if(delta==4 || delta==8)return Actor+StudentKey+delta;
                     if(delta>=56)return Actor+StudentStats+delta-56;
-                }
-                if(offset>=Hand && offset<Hand+40 && (offset-Hand)%4==0)
-                {
-                    int j=(offset-Hand)/4;
-                    Check(Cards[j]!=0,"当前手牌无法核对。");
-                    return Cards[j];
                 }
                 throw new InvalidDataException("此字段不能在当前棋盘中修改。");
             }
@@ -82,11 +114,12 @@ namespace V3Studio
               && IntAt(h,expected.Actor+StudentKey)==expected.Id && IntAt(h,expected.Actor+StudentKey+12)==-1
               && IntAt(h,expected.Task+0x34)==expected.Year && Pointer(h,expected.Actor+0x1D88)==expected.Position,
               "当前棋盘或角色已经切换，请按 F5 重新读取。");
-            if(field==null || field.Offset<Hand || field.Offset>=Hand+40)return;
-            int index=(field.Offset-Hand)/4;
-            Check(Pointer(h,expected.Task+0xA0)==expected.Deck && DataPage(h,expected.Deck,80)
-              && Pointer(h,expected.Deck+8*index)==expected.Cards[index] && DataPage(h,expected.Cards[index],8)
-              && IntAt(h,expected.Cards[index]+4)==1,"手牌已变化，请按 F5 重新读取。");
+            if(field==null || !IsHandRecord(field.Offset))return;
+            const string changed="手牌已变化，请停在掷骰菜单后按 F5 重新读取。";
+            Check(Pointer(h,expected.Task+0xA0)==expected.Deck && ReadyDeck(h,expected.Deck),changed);
+            var table=Read(h,expected.Deck,8*HandSlots);
+            for(int i=0;i<HandSlots;i++)Check(BitConverter.ToInt64(table,i*8)==expected.Cards[i],changed);
+            Check(DataPage(h,expected.Cards[(field.Offset-Hand)/4],CardSize),changed);
         }
 
         private BoardBinding CaptureBoard(SafeProcessHandle h,byte[] logical)
@@ -117,20 +150,41 @@ namespace V3Studio
             Buffer.BlockCopy(now,StudentKey-StudentStats,logical,Student,16);
             Buffer.BlockCopy(now,StudentGear-StudentStats,logical,Student+16,40);
             Buffer.BlockCopy(now,0,logical,Student+56,92);
-            var cards=new long[10];
-            bool validDeck=DataPage(h,deck,80);
-            for(int n=0;n<10;n++)
+            var cards=new long[HandSlots];
+            bool validDeck=ReadyDeck(h,deck);
+            var entries=validDeck?Read(h,deck,8*HandSlots):null;
+            for(int n=0;n<HandSlots && validDeck;n++)
             {
-                Put(Hand+4*n,-1); Put(Hand+40+4*n,0);
-                if(!validDeck)continue;
-                long entry=Pointer(h,deck+8*n);
-                if(!DataPage(h,entry,8) || Array.IndexOf(cards,entry)>=0){validDeck=false;continue;}
+                long entry=BitConverter.ToInt64(entries,8*n);
+                // Do not treat an overlapping or aliased record as a free hand slot.
+                if(!DataPage(h,entry,CardSize) || (entry<deck+DeckSize && entry+CardSize>deck)
+                    || (entry<actor+ActorSize && entry+CardSize>actor) || (entry<task+0xC0 && entry+CardSize>task)
+                    || (entry<block+Length+HeaderSize && entry+CardSize>block)
+                    || cards.Take(n).Any(old=>Math.Abs(old-entry)<CardSize)){validDeck=false;break;}
+                var bytes=Read(h,entry,CardSize);
+                int card=BitConverter.ToInt32(bytes,0),state=BitConverter.ToInt32(bytes,4);
+                // v1.4 could leave the old definition attached to a changed ID. Only an
+                // exact match to another entry in *this* table is eligible for explicit repair.
+                long pointer=BitConverter.ToInt64(bytes,8);
+                int effect=-1;
+                if(pointer!=0)
+                {
+                    for(int i=0;i<CardEvents.Length;i++)
+                        if(pointer==Definition(deck,i)){effect=i;break;}
+                    if(effect<0){validDeck=false;break;}
+                }
+                if(!ValidCard(card,state) || !ValidCard(effect,state) || (state!=1 && card!=effect))
+                {validDeck=false;break;}
                 cards[n]=entry;
-                Buffer.BlockCopy(Read(h,entry,4),0,logical,Hand+4*n,4);
-                Put(Hand+40+4*n,IntAt(h,entry+4));
+                Put(Hand+4*n,card);Put(HandStates+4*n,state);Put(LiveEffects+4*n,effect);
             }
-            // A deck in transition must not hide a valid student. Its controls are omitted.
-            if(!validDeck){Array.Clear(cards,0,10);Put(Hand+40,-1);}
+            // Leave the rest of the board readable when the game is sorting or using a card.
+            if(!validDeck || !Changes.Equal(entries,Read(h,deck,8*HandSlots)))
+            {
+                Array.Clear(cards,0,HandSlots);
+                Array.Clear(logical,Hand,LiveHandEnd-Hand);
+                Put(HandStates,-1);
+            }
             var map=new BoardBinding(host,task,actor,deck,id,year,BitConverter.ToInt64(logical,BoardPosition),cards);
             CheckBoard(h,map);
             return map;

@@ -53,8 +53,13 @@ namespace V3Studio
     }
     internal sealed class FieldEdit
     {
-        internal int Offset, Length;
-        internal byte[] Old, Value;
+        internal readonly int Offset, Length;
+        internal readonly byte[] Old, Value;
+        internal FieldEdit(int pos,byte[] oldRecord,byte[] newRecord)
+        {
+            GameData.Check(oldRecord.Length==newRecord.Length,"字段长度不一致。");
+            Offset=pos;Length=oldRecord.Length;Old=oldRecord;Value=newRecord;
+        }
         internal FieldEdit(int pos,int count, byte[] before,byte[] after)
         {
             Offset=pos;Length=count;
@@ -126,8 +131,8 @@ namespace V3Studio
                 int d=i-GameData.Student;
                 return a.HasBoard && b.HasBoard && (d==4 || d==8 || d>=56);
             }
-            if(i>=GameData.Hand && i<GameData.Hand+40)
-                return a.ValidHand && b.ValidHand && a.N(i)>=0 && b.N(i)>=0 && a.N(i+40)==1 && b.N(i+40)==1;
+            if(i>=GameData.Hand && i<(a.Live?GameData.LiveHandEnd:GameData.HandEnd))
+                return a.AllowsHandChange(b,((i-GameData.Hand)/4)%GameData.HandSlots);
             if(i==GameData.NextItem)return !a.Live && b.N(i)>=a.N(i);
             if(i>=GameData.Bag+GameData.BagSize && i<GameData.BagEnd)
             {
@@ -191,10 +196,18 @@ namespace V3Studio
             if(b.HasBoard)
             {
                 Character(GameData.Student,"育成 · ");
-                foreach(int ix in a.OccupiedHand())
+                int number=0;
+                foreach(int ix in b.OccupiedHand())
                 {
-                    int h=GameData.Hand+4*ix;
-                    Line("育成手牌","第 "+(ix+1)+" 张",Catalog.BoardCards[a.N(h)],Catalog.BoardCards[b.N(h)]);
+                    number++;
+                    if(a.HandId(ix)==b.HandId(ix) && a.HandState(ix)==b.HandState(ix) && a.HandEffect(ix)==b.HandEffect(ix))continue;
+                    string Face(GameData g)
+                    {
+                        if(g.HandState(ix)==0)return "空位";
+                        var name=Catalog.BoardCards[g.HandId(ix)];
+                        return g.EffectMismatch(ix)?name+"（效果为"+Catalog.BoardCards[g.HandEffect(ix)]+"）":name;
+                    }
+                    Line("育成手牌","手牌 "+number+(a.HandId(ix)==b.HandId(ix)?" · 修复效果":""),Face(a),Face(b));
                 }
                 for(int i=0;i<3;i++)Line("育成",Catalog.Shards[i],a.N(GameData.Shards+4*i),b.N(GameData.Shards+4*i));
                 Line("育成","月份",Month(a.BoardTurn),Month(b.BoardTurn));

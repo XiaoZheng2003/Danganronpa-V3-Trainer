@@ -11,7 +11,7 @@
     <Product>V3 育成工坊</Product>
     <AssemblyTitle>V3 育成工坊</AssemblyTitle>
     <Description>新枪弹辩驳 V3 · 育成计划与绝望迷宫编辑器</Description>
-    <Version>1.4.0</Version>
+    <Version>1.5.0</Version>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Deterministic>true</Deterministic>
     <DebugType>none</DebugType>

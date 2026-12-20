@@ -183,7 +183,7 @@
     </Grid>
     <StackPanel Grid.Column="1" VerticalAlignment="Center">
      <TextBlock Text="育成工坊" FontSize="21" FontWeight="Bold" Foreground="White"/>
-     <TextBlock Text="V3   /   1.4" FontFamily="Segoe UI" FontSize="11" Foreground="#B3B6C7" FontWeight="SemiBold" Margin="1,1,0,0"/>
+     <TextBlock Text="V3   /   1.5" FontFamily="Segoe UI" FontSize="11" Foreground="#B3B6C7" FontWeight="SemiBold" Margin="1,1,0,0"/>
     </StackPanel>
    </Grid>
    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">

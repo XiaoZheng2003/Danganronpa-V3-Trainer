@@ -49,16 +49,31 @@ namespace V3Studio
             }
             if(includeGold && N(Gold)<equip.CraftPrice*count)SetGold(equip.CraftPrice*count);
         }
-        // Card replacement only. Keep occupancy markers and unused hand slots unchanged.
+        // The game has ten backing records. Only state 1 counts toward the five-card hand.
+        // State 2 is reserved by the game. Never reclaim a nonempty or unknown record.
+        internal const int HandSlots=10, HandLimit=5, HandStates=Hand+4*HandSlots, HandEnd=HandStates+4*HandSlots;
+        // Only the editor's synthetic live snapshot uses this extra range.
+        // A suspended file ends its hand at HandEnd. Never touch the following bytes on disk.
+        internal const int LiveEffects=HandEnd, LiveHandEnd=LiveEffects+4*HandSlots;
+        internal int HandEffect(int slot)=>Live?N(LiveEffects+4*Range(slot,0,HandSlots-1,"手牌效果")):HandId(slot);
+        internal bool EffectMismatch(int slot)=>Live && HandState(slot)==1 && HandId(slot)!=HandEffect(slot);
+        internal int HandId(int slot)=>N(Hand+4*Range(slot,0,HandSlots-1,"手牌位置"));
+        internal int HandState(int slot)=>N(HandStates+4*Range(slot,0,HandSlots-1,"手牌位置"));
+        internal static bool ValidCard(int id,int state)=>
+            state==0?id==-1:(state==1 || state==2) && id>=0 && id<Catalog.BoardCards.Length;
+        internal bool ResolvingDraw=>Live && HasBoard && Enumerable.Range(0,HandSlots).Count(i=>HandState(i)==1)>HandLimit;
         internal bool ValidHand
         {
             get
             {
                 if(!HasBoard)return false;
-                for(int i=0;i<10;i++)
+                int count=0;
+                for(int i=0;i<HandSlots;i++)
                 {
-                    int id=N(Hand+4*i),flag=N(Hand+40+4*i);
-                    if(!((flag==0 && id==-1)||((flag==1 || flag==2) && id>=0 && id<Catalog.BoardCards.Length)))return false;
+                    int state=HandState(i);
+                    if(!ValidCard(HandId(i),state) || !ValidCard(HandEffect(i),state)
+                        || (state!=1 && HandId(i)!=HandEffect(i)))return false;
+                    if(state==1 && ++count>HandLimit)return false;
                 }
                 return true;
             }
@@ -66,12 +81,47 @@ namespace V3Studio
         internal IEnumerable<int> OccupiedHand()
         {
             if(!ValidHand)yield break;
-            for(int i=0;i<10;i++)if(N(Hand+4*i)>=0 && N(Hand+40+4*i)==1)yield return i;
+            for(int i=0;i<HandSlots;i++)if(HandState(i)==1)yield return i;
+        }
+        internal int NextHandSlot
+        {
+            get
+            {
+                if(!ValidHand || OccupiedHand().Count()>=HandLimit)return -1;
+                for(int i=0;i<HandSlots;i++)if(HandState(i)==0)return i;
+                return -1;
+            }
+        }
+        internal void AddHand(int id)
+        {
+            Check(ValidHand,"手牌尚未就绪。请停在掷骰菜单后重新读取。");
+            Range(id,0,Catalog.BoardCards.Length-1,"手牌");
+            int slot=NextHandSlot;
+            Check(slot>=0,"当前没有可用空位。最多持有 5 张手牌，满手时可直接换牌。");
+            Put(Hand+4*slot,id);
+            Put(HandStates+4*slot,1);
+            if(Live)Put(LiveEffects+4*slot,id);
         }
         internal void ChangeHand(int slot,int id)
         {
-            Check(OccupiedHand().Contains(slot),"只能替换快照中已有的手牌。");
+            Check(OccupiedHand().Contains(slot),"请选择可替换的手牌。");
             Put(Hand+4*slot,Range(id,0,Catalog.BoardCards.Length-1,"手牌"));
+            if(Live)Put(LiveEffects+4*slot,id);
+        }
+        internal void RepairHand()
+        {
+            Check(Live && ValidHand,"请先读取正在育成的手牌。");
+            foreach(int slot in OccupiedHand().Where(EffectMismatch).ToArray())
+                ChangeHand(slot,HandId(slot));
+        }
+        // Use the same first-empty rule for drafts, previews and direct API calls.
+        internal bool AllowsHandChange(GameData next,int slot)
+        {
+            if(!ValidHand || !next.ValidHand || next.HandState(slot)!=1 || next.EffectMismatch(slot))return false;
+            if(HandState(slot)==1)return true;
+            if(HandState(slot)!=0)return false;
+            for(int i=0;i<slot;i++)if(HandState(i)==0 && next.HandState(i)!=1)return false;
+            return true;
         }
         internal static readonly string[] Sets={"长刀  ·  主攻臂力","黑客枪  ·  主攻智力","长杖  ·  主攻耐力","盾牌  ·  主攻体力"};
         internal static int[] GearSet(int index)=>new[]{1020+20*Range(index,0,3,"装备套装"),1120,1140,1160,1180};

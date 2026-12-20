@@ -89,11 +89,15 @@ namespace V3Studio
             {
                 var original=session.Source;var edited=session.Current;
                 var report=Changes.Report(original,edited);
-                int count=Changes.Fields(original,edited).Count;
+                var fields=Changes.Fields(original,edited);
+                int count=fields.Count;
+                var changedCards=fields.Where(f=>f.Offset>=Hand && f.Offset<(Live?LiveHandEnd:HandEnd))
+                    .Select(f=>((f.Offset-Hand)/4)%HandSlots).Distinct().ToArray();
                 bool locked=!Live && SaveFiles.Running();
                 string target=Live?"Dangan3Win.exe  ·  PID "+connection.ProcessId:selected.File;
                 var warning=Live?Info((D.HasBoard?"当前棋盘 · "+Catalog.Name(D.N(Student))+"  "+Changes.Month(session.Source.BoardTurn)+"。":
-                    D.InDungeon?"「队员」只改出战记录，「毕业」只改角色库。":"")+"请停在静止菜单。"+SpeedNotice()+"遇到异常请退出且不要保存。",true):
+                    D.InDungeon?"「队员」只改出战记录，「毕业」只改角色库。":"")+(changedCards.Length>0?
+                    "请先关闭游戏的「卡片」列表，停在掷骰菜单。":"请停在静止菜单。")+SpeedNotice()+"遇到异常请退出且不要保存。",true):
                     locked?Info("游戏正在运行，暂时不能写回原档。可以导出副本，或退出游戏并等待 Steam 同步后重新预览。",true):
                     Info("会先备份并核对当前文件，写入后再次校验。请等 Steam 云同步完成。新增记录、换装和本局育成属于实验功能。",true);
                 var resume=Live?ResumeChoice():null;
@@ -103,8 +107,16 @@ namespace V3Studio
                     Check(session.Source==original && session.Current==edited,"预览期间草稿发生变化，请重新核对。");
                     if(Live)
                     {
+                        string details="已核对 "+count+" 个字段。请重新打开游戏中的对应菜单检查变化。";
+                        if(changedCards.Length>0)
+                        {
+                            string names=string.Join("、",changedCards.Select(i=>Catalog.BoardCards[edited.HandId(i)]));
+                            details="已回读核对 "+changedCards.Length+" 张手牌的编号和效果（"+names+"）。请在游戏中重新打开「卡片」查看。";
+                            if(changedCards.Any(i=>edited.HandId(i)==8 || edited.HandId(i)==14))
+                                details+="「希望」遇到绝望格时自动触发，「成功」在手术时自动触发。";
+                        }
                         CompleteLiveEdit(()=>connection.Apply(original,edited),resume,"已写入游戏内存并回读核对",
-                            "已核对 "+count+" 个字段。请重新打开游戏中的对应菜单检查变化，需要保留时再在游戏中保存。当前连接内可在「实时连接」回退上一次写入。");
+                            details+"需要保留时再在游戏中保存。当前连接内可在「实时连接」回退上一次写入。");
                     }
                     else
                     {

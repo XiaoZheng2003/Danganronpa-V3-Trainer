@@ -10,6 +10,7 @@ namespace V3Studio
     {
         private static void ExtendedChecks(string dir)
         {
+            CheckSavedHand(dir);
             var sample=Fixture();
             var start=sample.Copy();
             int hero=sample.Graduates().First();

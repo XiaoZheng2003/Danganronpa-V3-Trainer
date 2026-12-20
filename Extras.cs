@@ -94,20 +94,96 @@ namespace V3Studio
                     });
                 }));
         }
+        private static readonly string[] HandEffects={
+            "停在原地","前进 1 格","前进 2 格","前进 3 格","前进 4 格","前进 5 格","前进 6 格","骰子点数翻倍",
+            "抵消绝望格效果","移至有角色的格子","重排其他角色位置","跳到本路线其他格",
+            "跳到另一条路线","直行至转角","确保手术成功","下个格子效果翻倍"
+        };
+        private static string EffectLabel(int id)=>id==8?"自动 · 抵消绝望格":id==14?"自动 · 手术成功":HandEffects[id];
+        private void PickHandCard()
+        {
+            if(!Commit())return;
+            Draw(true);
+            var source=D;
+            if(source.NextHandSlot<0){Alert("无法添加手牌","请重新读取手牌，最多可持有 5 张。");return;}
+            var grid=Tiles(4);
+            for(int i=0;i<Catalog.BoardCards.Length;i++)
+            {
+                int id=i;
+                string name=Catalog.BoardCards[id];
+                bool passive=id==8 || id==14;
+                string tone=passive?Green:id<=7?"#4056AF":Ink;
+                var label=Pair(Txt(name,16,tone,true),passive?Chip("自动", "#E7F8F2",Green,11):null);
+                var tile=ButtonFor(Col(label,Txt(HandEffects[id],12,Muted).Gap(0,5)),()=>
+                {
+                    CloseModal();
+                    if(source!=D || (Live && stale)){Alert("请重新读取","手牌已变化，原选择未添加。");return;}
+                    Modify("添加手牌 · "+name,g=>g.AddHand(id));
+                },"","添加手牌 · "+name+" · "+HandEffects[id]).High(68);
+                tile.Padding=new Thickness(12,6,12,6);
+                tile.HorizontalContentAlignment=HorizontalAlignment.Stretch;
+                grid.Add(tile.Gap(4,4,4,4));
+            }
+            string hint="还可添加 "+(HandLimit-source.OccupiedHand().Count())+" 张。点击一张加入草稿，可重复选择同一种牌。";
+            ModalWindow("添加手牌",hint,grid.Gap(-4,-4,-4,-4),800,Cancel("返回编辑"));
+        }
+        private FrameworkElement BoardHand()
+        {
+            var d=D;
+            if(!d.ValidHand)
+                return Box(Col(Subtitle("本局手牌"),Note(d.ResolvingDraw?
+                    "正在处理额外抽到的牌。请先在游戏里选好保留的 5 张，回到掷骰菜单再修改。":Live?
+                    "暂时无法核对手牌效果。请回到可掷骰的菜单后按 F5。其他育成数据仍可查看。":
+                    "存档中的手牌状态暂时无法识别，已保留原记录。").Gap(0,8)));
+            var indices=d.OccupiedHand().ToArray();
+            int available=HandLimit-indices.Length;
+            bool canAdd=d.NextHandSlot>=0 && !(Live && stale);
+            string tip=Live && stale?"请按 F5 重新读取":available==0?"手牌已满，可下拉换牌":
+                !canAdd?"暂无可用空位":"还可添加 "+available+" 张";
+            var add=ButtonFor("添加手牌",PickHandCard,"soft").High(30);
+            add.MinHeight=30;add.Padding=new Thickness(12,3,12,3);add.IsEnabled=canAdd;
+            var title=Row(Subtitle("本局手牌"),Chip(indices.Length+" / "+HandLimit,"#E6F6F3",Green).Gap(9));
+            var header=Pair(title,Row(Txt(tip,12,Muted).Gap(0,0,12),add));
+            var cards=Tiles(HandLimit);
+            int mismatches=indices.Count(d.EffectMismatch);
+            for(int j=0;j<HandLimit;j++)
+            {
+                if(j>=indices.Length)
+                {
+                    var blank=ButtonFor("＋  空位",PickHandCard,"","选择手牌加入草稿");
+                    blank.IsEnabled=canAdd;blank.Foreground=Paint(Muted);blank.Background=Paint(Soft);
+                    cards.Add(Col(blank).Gap(5,0,5));
+                    continue;
+                }
+                int slot=indices[j],id=d.HandId(slot);
+                var choice=Choose(Catalog.BoardCards,id,"第 "+(j+1)+" 张手牌");
+                var effect=Txt("",11.5,Muted).Gap(1,5);
+                void UpdateEffect()
+                {
+                    int selected=choice.SelectedIndex;
+                    if(selected<0)return;
+                    bool mismatch=d.EffectMismatch(slot) && selected==id;
+                    effect.Text=mismatch?"实际效果 · "+Catalog.BoardCards[d.HandEffect(slot)]:EffectLabel(selected);
+                    effect.Foreground=Paint(mismatch?Accent:Muted);
+                }
+                UpdateEffect();
+                choice.SelectionChanged+=(s,e)=>UpdateEffect();
+                Watch(()=>choice.SelectedIndex!=id,g=>g.ChangeHand(slot,choice.SelectedIndex),choice);
+                cards.Add(Col(choice,effect).Gap(5,0,5));
+            }
+            var panel=Col(header,cards.Gap(-5,12,-5));
+            if(mismatches>0)
+            {
+                var repair=Quick("按牌面修复","修复手牌效果",g=>g.RepairHand(),"soft");
+                repair.IsEnabled=!stale;
+                panel.Add(Rule(10),Pair(Note("有 "+mismatches+" 张牌的编号与实际效果不符。修复会先加入草稿，确认应用后生效。",Accent,12.5),repair.Gap(10)));
+            }
+            return Box(panel);
+        }
         private FrameworkElement BoardExtras()
         {
-            var d=D;var indices=d.OccupiedHand().ToArray();
-            var price=d.NextSkillCost(Student);
-            var cards=Tiles(3);
-            foreach(int i in indices)
-            {
-                int id=d.N(Hand+4*i);
-                var choice=Choose(Catalog.BoardCards,id,"第 "+(i+1)+" 张手牌");
-                Watch(()=>choice.SelectedIndex!=id,g=>g.ChangeHand(i,choice.SelectedIndex),choice);
-                cards.Add(Caption("手牌 "+(i+1),choice).Gap(0,0,8,9));
-            }
+            var price=D.NextSkillCost(Student);
             var panel=Col();
-            if(indices.Length>0)panel.Add(Pair(Subtitle("已有手牌"),Txt("只替换已占用的格子",12,Muted)).Gap(0,0,0,12),cards,Rule(8));
             string materials="红 "+price[0]+"    /    蓝 "+price[1]+"    /    绿 "+price[2];
             var pay=Quick("补齐所需碎片","补齐已有技能所需碎片",g=>
             {
