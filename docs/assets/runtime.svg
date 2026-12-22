@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="20" viewBox="0 0 186 20" role="img" aria-label="runtime .NET Framework 4.8">
+  <title>runtime .NET Framework 4.8</title>
+  <rect width="186" height="20" rx="4" fill="#374151"/>
+  <path d="M58 0h124q4 0 4 4v12q0 4-4 4h-124z" fill="#6444ad"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+    <text x="29" y="14">runtime</text>
+    <text x="122" y="14">.NET Framework 4.8</text>
+  </g>
+</svg>

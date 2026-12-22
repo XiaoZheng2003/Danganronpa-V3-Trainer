@@ -1,88 +1,37 @@
-# 弹丸论破 V3 修改器 · V3 育成工坊
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="docs/zh-CN/README.md">简体中文</a> &nbsp;·&nbsp; <a href="docs/zh-TW/README.md">繁體中文</a> &nbsp;·&nbsp; <a href="docs/ja/README.md">日本語</a>
+</p>
 
-《新枪弹辩驳 V3 大家的自相残杀新学期》（Danganronpa V3: Killing Harmony）的非官方单机工具。支持本篇、红鲑鱼模式、培育计划和绝望迷宫，可编辑离线存档，连接游戏查看和修改当前数据，或单独使用游戏倍速。
+<p align="center">
+  <img src="docs/assets/v3-studio.png" alt="V3 Studio" width="72" height="72">
+</p>
 
-**[下载 Windows x64 便携包](https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.6.0/Danganronpa-V3-Trainer-v1.6.0-win-x64.zip)**　·　[单独下载 EXE](https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.6.0/V3Studio-1.6.exe)　·　[1.6.0 更新说明](https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/tag/v1.6.0)　·　[中文使用说明](使用说明.md)　·　[编译与测试](BUILD.md)
+<h1 align="center">V3 Studio</h1>
+<p align="center">An unofficial save editor and live trainer for <strong>Danganronpa V3: Killing Harmony</strong> on Steam.</p>
 
-[Windows x64 ZIP](https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.6.0/Danganronpa-V3-Trainer-v1.6.0-win-x64.zip) includes the app and an illustrated Chinese guide. Choose English, 日本語, 繁體中文 or 简体中文 in the lower-left language menu.
+<p align="center">
+  <a href="https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/tag/v1.6.0"><img src="docs/assets/release.svg" alt="release v1.6.0" height="20"></a>
+  <img src="docs/assets/platform.svg" alt="platform Windows x64" height="20">
+  <img src="docs/assets/runtime.svg" alt="runtime .NET Framework 4.8" height="20">
+  <a href="LICENSE"><img src="docs/assets/license.svg" alt="license MIT" height="20"></a>
+</p>
 
-**1.6.0** 新增抽卡统计、本篇与审判、礼物背包、红鲑鱼模式，修复了抽卡界面持有 G 与实际可用金额不同步的问题。左下角可切换简体中文、繁體中文、English、日本語。抽卡机等级、概率与逐卡详情可以在「抽卡统计」查看。
+<p align="center">
+  <a href="https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.6.0/Danganronpa-V3-Trainer-v1.6.0-win-x64.zip"><strong>Download ZIP</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.6.0/V3Studio-1.6.exe">Standalone EXE</a> &nbsp;·&nbsp;
+  <a href="https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/tag/v1.6.0">Release notes</a> &nbsp;·&nbsp;
+  <a href="https://github.com/XiaoZheng2003/Danganronpa-V3-Trainer/releases/download/v1.6.0/SHA256SUMS.txt">Checksums</a>
+</p>
 
-## 开始使用
+Adjust Story and Salmon Mode stats, train characters, manage your dungeon party and compare card draws with the machine’s odds. Set game speed up to 4×.
 
-1. 解压 1.6 便携包，运行 `V3Studio-1.6.exe`。需要 Windows x64 和 .NET Framework 4.8，包内附离线图文手册 `使用说明.html`。从旧版本升级前，请先处理草稿、恢复原速并关闭旧窗口。
-2. 使用实时模式时，先在游戏中读档并停留在对应菜单。点击「连接游戏」，核对当前数据后再预览和应用。修改本篇或红鲑鱼时请先离开育成和迷宫，打开游戏手册。
-3. 使用离线模式时，先退出游戏并等 Steam 云同步完成。建议先导出副本。写回原槽位前，工坊会自动备份。
-4. 单独使用「游戏倍速」时，选择倍率并点「启用倍速」。点左下角的「恢复原速」可随时停止，也可启用快捷键 `Alt + F8`。
+## Quick start
 
-> 实时连接适配已核对的 Steam 版 `Dangan3Win.exe`（构建 2186010）。实时写入与倍速属于实验功能。切换场景、战斗、过场或保存时请暂停修改。应用后重新打开游戏菜单核对数值，确认无误后再另存。
+1. Extract the ZIP and run `V3Studio-1.6.exe`. Choose your language in the lower-left corner.
+2. **Offline** — Close the game, let Steam Cloud finish syncing, then select a slot and use **Export copy** first.
+3. **Live** — Load your save, stay in the relevant menu and select **Connect**. Check the values before applying edits.
 
-## 抽卡页面怎么用
+> [!IMPORTANT]
+> Live editing and speed control are experimental and require Steam build `2186010`. Back up your save first.
 
-1. 从培育计划或迷宫进入抽卡界面，停在选择抽卡次数的菜单，连接后打开「抽卡统计」。
-2. 查看抽卡机等级、普通 G 抽卡的 N / S / U 概率和价格。三处 G 不一致时，可选「按钱包同步」或直接输入目标金额，再「预览并应用」。确认、动画或保存期间禁止修改。
-3. 抽卡前先等工坊显示当前抽卡机。核对扣款后的单抽和十连会自动记录。筛选等级、支付方式、稀有度、角色等条件，可查看逐卡顺序、新卡、重复卡、折算素材和消费，或导出 CSV。
-
-![机器等级、G 概率与实际抽卡统计](docs/images/gacha.png)
-
-上方是机器的普通 G 概率。下方的「实抽」是筛选范围内的样本比例，包含所选范围内的用券抽卡。只想比较同一档位的概率时，选择该等级并将支付方式设为 G。此前未观察到扣款的历史无法补录。
-
-## 功能速览
-
-| 页面 | 可操作的内容 |
-| --- | --- |
-| 本局育成 | 当前学生的等级、八项属性、技能、三色碎片与学年内月份。可新增、替换手牌，检查和修复旧版的效果错配 |
-| 育成角色与角色卡片 | 管理毕业记录、批量强化、设置技能和解锁卡片 |
-| 绝望迷宫 | 查看实际出战队伍及装备加成，恢复队员状态，调整持有 G |
-| 抽卡统计 | 同步可用 G、钱包和显示，查看抽卡机等级、概率和逐卡记录 |
-| 本篇与审判 | 黑白熊徽章、赌场代币、羁绊碎片、主角等级与经验、双主角羁绊、难度和辩论技能 |
-| 礼物背包 | 按编号或名称搜索 116 项礼物与消耗品，添加和批量补给 |
-| 红鲑鱼模式 | 分别调整 15 人好感度，补充外出票、黑白维他命 V3 和爱情钥匙 |
-| 素材与装备 | 查看配方和库存，离线补齐物品 |
-| 游戏倍速 | 提供 1.25× 至 4× 六档速度，显示实测逻辑帧率，可在修改或回退成功后恢复原倍率 |
-| 备份与恢复 | 导出副本、回退上次实时写入、检查与恢复离线存档备份 |
-
-## 在棋盘上添加和修复手牌
-
-1. 在游戏里关闭「卡片」列表，停在掷骰菜单，回到工坊的「本局育成」。
-2. 点击「添加手牌」或空位，从 16 种牌中选择。最多保留 5 张，允许重复。满手时可直接下拉换牌。
-3. 如果有红字显示实际效果和牌面不符，可点「按牌面修复」。修复仅加入草稿，也可手动换成其他牌。
-4. 选「预览并应用」，核对后确认。工坊回读编号和效果后，再到游戏里重新打开「卡片」。「希望」与「成功」会在满足条件时自动触发。
-
-## 界面预览
-
-以下界面使用独立测试进程中的演示数据。游戏内的出战记录与毕业角色分别编辑。
-
-<details>
-<summary>逐卡明细、本篇与红鲑鱼模式</summary>
-
-![十连的等级、概率与折算素材](docs/images/gacha-detail.png)
-
-![主角成长与审判难度](docs/images/story.png)
-
-![外出物品与各角色好感度](docs/images/salmon.png)
-
-![英文版抽卡记录](docs/images/gacha-en.png)
-
-</details>
-
-![绝望迷宫的当前出战队伍与状态](docs/images/dungeon.png)
-
-<details>
-<summary>本局育成与游戏倍速</summary>
-
-![本局育成的当前学生与三个已占用的牌位](docs/images/development.png)
-
-![从 16 种手牌中挑选一张](docs/images/hand-picker.png)
-
-![检查旧版留下的两张效果错配的手牌](docs/images/hand-repair.png)
-
-![游戏倍速、自动恢复选项与实测帧率](docs/images/speed.png)
-
-</details>
-
-## 开发与验证
-
-使用 C#、WPF 和 .NET Framework 4.8 构建。仓库包含应用源码、独立进程测试及中文文档。实际游戏只做了读取验证，写入、回退和六档倍速使用独立测试进程验证。详见[构建步骤、适配记录与测试边界](BUILD.md)。
-
-本项目不包含游戏本体、玩家存档或游戏图像和音频文件。游戏名称和相关商标归各自权利人所有。
+**[Illustrated user guide](docs/en/guide.md)** · [Build & test](docs/en/build.md) · [Documentation](docs/README.md)
